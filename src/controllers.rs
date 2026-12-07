@@ -32,9 +32,16 @@ pub fn parse_services(output: &str) -> Vec<Controller> {
             let block = output
                 .split("\n\n")
                 .find(|block| block.lines().any(|line| line == format!("Id={unit}")));
-            let state = block
-                .and_then(|b| b.lines().find_map(|l| l.strip_prefix("ActiveState=")))
-                .unwrap_or("unknown");
+            // A unit that does not exist is "not installed", not "inactive": it cannot own any setting.
+            let not_installed =
+                block.is_some_and(|b| b.lines().any(|l| l == "LoadState=not-found"));
+            let state = if not_installed {
+                "not-installed"
+            } else {
+                block
+                    .and_then(|b| b.lines().find_map(|l| l.strip_prefix("ActiveState=")))
+                    .unwrap_or("unknown")
+            };
             Controller {
                 unit: (*unit).into(),
                 state: state.into(),
@@ -105,7 +112,9 @@ pub fn blockers(request: &ControlRequest, controllers: &[Controller]) -> Vec<Str
             "nbfc_service.service",
             "vantaged.service",
         ],
-        ControlRequest::Brightness { .. } | ControlRequest::TrackPoint { .. } => &[],
+        ControlRequest::Brightness { .. }
+        | ControlRequest::TrackPoint { .. }
+        | ControlRequest::BiosOption { .. } => &[],
     };
     owners
         .iter()
@@ -116,7 +125,7 @@ pub fn blockers(request: &ControlRequest, controllers: &[Controller]) -> Vec<Str
                 .map(|c| c.state.as_str())
                 .unwrap_or("unknown");
             match state {
-                "inactive" | "failed" => None,
+                "inactive" | "failed" | "not-installed" => None,
                 "unknown" => Some(format!(
                     "Cannot determine whether {unit} owns this setting; direct write blocked"
                 )),
@@ -169,7 +178,18 @@ mod tests {
                 .find(|c| c.unit == "tlp.service")
                 .unwrap()
                 .state,
-            "inactive"
+            "not-installed"
         );
+    }
+
+    #[test]
+    fn missing_units_are_reported_as_not_installed_and_never_block() {
+        let state = parse_services("Id=tuned.service\nLoadState=loaded\nActiveState=inactive\n\nId=thinkfan.service\nLoadState=not-found\nActiveState=inactive\n");
+        let find = |unit: &str| state.iter().find(|c| c.unit == unit).unwrap().state.clone();
+        assert_eq!(find("tuned.service"), "inactive");
+        assert_eq!(find("thinkfan.service"), "not-installed");
+        assert!(blockers(&ControlRequest::FanAuto {}, &state)
+            .iter()
+            .all(|s| !s.contains("thinkfan")));
     }
 }

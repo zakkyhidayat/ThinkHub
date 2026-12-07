@@ -35,6 +35,91 @@ pub enum ControlRequest {
         profile: String,
     },
     FanAuto {},
+    /// A choice-based BIOS option exposed by the kernel's think-lmi driver. Changes are queued
+    /// by the firmware and take effect after a restart. See `BIOS_OPTIONS` for the allowlist.
+    BiosOption {
+        name: String,
+        value: String,
+    },
+}
+
+/// BIOS options ThinkHub may change. Security, boot-order, password, TPM and pointing-device options
+/// are excluded: disabling the only pointing device can leave the laptop unusable without a restart.
+pub const BIOS_OPTIONS: &[&str] = &[
+    "FnCtrlKeySwap",
+    "FnKeyAsPrimary",
+    "FnSticky",
+    "AlwaysOnUSB",
+    "WakeOnLAN",
+    "IntegratedCameraAccess",
+    "MicrophoneAccess",
+    "AdaptiveThermalManagementAC",
+    "AdaptiveThermalManagementBattery",
+];
+
+const THINKLMI: &str = "class/firmware-attributes/thinklmi";
+
+fn bios_attributes(sys: &Path) -> PathBuf {
+    sys.join(THINKLMI).join("attributes")
+}
+
+fn bios_pending(sys: &Path) -> bool {
+    read(bios_attributes(sys).join("pending_reboot")).as_deref() == Some("1")
+}
+
+/// Validates one BIOS option change without writing. The current value is only readable by root;
+/// unprivileged previews show it as unknown and the helper re-checks it before writing.
+fn bios_change(sys: &Path, name: &str, value: &str) -> Result<Option<Change>> {
+    component(name)?;
+    ensure!(
+        BIOS_OPTIONS.contains(&name),
+        "ThinkHub does not offer this BIOS option"
+    );
+    let base = bios_attributes(sys).join(name);
+    ensure!(
+        base.is_dir(),
+        "This BIOS option is not present on this ThinkPad"
+    );
+    ensure!(
+        read(base.join("type")).as_deref() == Some("enumeration"),
+        "Only choice-based BIOS options are supported"
+    );
+    let choices = read(base.join("possible_values")).context("BIOS choices cannot be read")?;
+    ensure!(
+        choices.split(';').any(|c| c == value),
+        "{value} is not one of the BIOS choices: {choices}"
+    );
+    for entry in directories(sys.join(THINKLMI).join("authentication")) {
+        let enabled = read(entry.join("is_enabled"))
+            .context("Cannot verify whether a BIOS password is set")?;
+        ensure!(
+            enabled == "0",
+            "A BIOS {} password is set. ThinkHub does not handle BIOS passwords; change this option in BIOS setup.",
+            entry.file_name().unwrap_or_default().to_string_lossy()
+        );
+    }
+    let before = read(base.join("current_value"))
+        .unwrap_or_else(|| "unknown until administrator authorization".into());
+    Ok((before != value).then(|| Change {
+        attribute: format!("{THINKLMI}/attributes/{name}/current_value"),
+        before,
+        after: value.into(),
+    }))
+}
+
+fn bios_plan(sys: &Path, request: ControlRequest, name: &str, value: &str) -> Result<Plan> {
+    let mut notes = vec![
+        "Preview only. No settings changed.".into(),
+        "BIOS changes are queued by the firmware and take effect after a restart. ThinkHub cannot confirm the new value until then.".into(),
+    ];
+    if bios_pending(sys) {
+        notes.push("Another BIOS change is already waiting for a restart.".into());
+    }
+    Ok(Plan {
+        request,
+        changes: bios_change(sys, name, value)?.into_iter().collect(),
+        notes,
+    })
 }
 
 #[derive(Debug, Serialize)]
@@ -97,6 +182,10 @@ fn change(sys: &Path, path: PathBuf, after: String) -> Result<Option<Change>> {
 
 /// Read-only validation. Interface presence is not a guarantee of firmware acceptance.
 pub fn plan(sys: &Path, request: ControlRequest) -> Result<Plan> {
+    if let ControlRequest::BiosOption { name, value } = &request {
+        let (name, value) = (name.clone(), value.clone());
+        return bios_plan(sys, request, &name, &value);
+    }
     let mut paths: Vec<(PathBuf, String)> = vec![];
     let mut notes = vec![
         "Preview only. No settings changed.".into(),
@@ -200,6 +289,7 @@ pub fn plan(sys: &Path, request: ControlRequest) -> Result<Plan> {
             );
             paths.push((sys.join("firmware/acpi/platform_profile"), profile.clone()));
         }
+        ControlRequest::BiosOption { .. } => unreachable!("handled before path planning"),
         ControlRequest::FanAuto {} => {
             let candidates: Vec<_> = directories(sys.join("class/hwmon"))
                 .into_iter()
@@ -245,6 +335,9 @@ fn execute_with(
     request: ControlRequest,
     mut write: impl FnMut(&Path, &str) -> Result<()>,
 ) -> Result<ApplyReport> {
+    if let ControlRequest::BiosOption { .. } = &request {
+        return execute_bios(sys, request, write);
+    }
     let validated = plan(sys, request)?;
     let mut applied = vec![];
     for c in validated.changes {
@@ -311,6 +404,36 @@ fn execute_with(
     Ok(ApplyReport {
         applied,
         verified: true,
+    })
+}
+
+/// BIOS options are confirmed only after a restart, so the result is never reported as verified.
+fn execute_bios(
+    sys: &Path,
+    request: ControlRequest,
+    mut write: impl FnMut(&Path, &str) -> Result<()>,
+) -> Result<ApplyReport> {
+    let validated = plan(sys, request)?;
+    let Some(change) = validated.changes.into_iter().next() else {
+        return Ok(ApplyReport {
+            applied: vec![],
+            verified: true,
+        });
+    };
+    let path = sys.join(&change.attribute);
+    let current = control_value(&path).context(
+        "Cannot read the current BIOS value even with administrator access; nothing was written",
+    )?;
+    ensure!(
+        current == change.before,
+        "BIOS option changed since validation; scan again"
+    );
+    write(&path, &change.after).context(
+        "Firmware rejected the BIOS option change; check the option in BIOS setup before retrying",
+    )?;
+    Ok(ApplyReport {
+        applied: vec![change],
+        verified: false,
     })
 }
 
@@ -500,5 +623,106 @@ mod tests {
             .unwrap_err()
             .to_string()
             .contains("changed since validation"));
+    }
+}
+
+#[cfg(test)]
+mod bios_tests {
+    use super::*;
+
+    fn fixture() -> tempfile::TempDir {
+        let root = tempfile::tempdir().unwrap();
+        let attributes = root.path().join(THINKLMI).join("attributes");
+        let option = attributes.join("FnCtrlKeySwap");
+        fs::create_dir_all(&option).unwrap();
+        fs::write(option.join("type"), "enumeration\n").unwrap();
+        fs::write(option.join("possible_values"), "Disable;Enable\n").unwrap();
+        fs::write(option.join("current_value"), "Disable\n").unwrap();
+        fs::write(attributes.join("pending_reboot"), "0\n").unwrap();
+        let auth = root.path().join(THINKLMI).join("authentication");
+        for name in ["Admin", "System"] {
+            fs::create_dir_all(auth.join(name)).unwrap();
+            fs::write(auth.join(name).join("is_enabled"), "0\n").unwrap();
+        }
+        root
+    }
+
+    fn request(name: &str, value: &str) -> ControlRequest {
+        ControlRequest::BiosOption {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+
+    #[test]
+    fn previews_an_allowed_choice_without_writing() {
+        let root = fixture();
+        let plan = plan(root.path(), request("FnCtrlKeySwap", "Enable")).unwrap();
+        assert_eq!(plan.changes.len(), 1);
+        assert_eq!(plan.changes[0].after, "Enable");
+        assert_eq!(
+            fs::read_to_string(
+                root.path()
+                    .join(THINKLMI)
+                    .join("attributes/FnCtrlKeySwap/current_value")
+            )
+            .unwrap(),
+            "Disable\n"
+        );
+    }
+
+    #[test]
+    fn rejects_options_outside_the_allowlist() {
+        let root = fixture();
+        let error = plan(root.path(), request("SecureBoot", "Disable")).unwrap_err();
+        assert!(error.to_string().contains("does not offer"));
+    }
+
+    #[test]
+    fn excludes_pointing_device_options() {
+        let root = fixture();
+        assert!(plan(root.path(), request("TouchPad", "Disable")).is_err());
+        assert!(plan(root.path(), request("TrackPoint", "Disable")).is_err());
+    }
+
+    #[test]
+    fn rejects_values_the_firmware_does_not_list() {
+        let root = fixture();
+        let error = plan(root.path(), request("FnCtrlKeySwap", "Maybe")).unwrap_err();
+        assert!(error.to_string().contains("not one of the BIOS choices"));
+    }
+
+    #[test]
+    fn refuses_when_a_bios_password_is_set() {
+        let root = fixture();
+        fs::write(
+            root.path()
+                .join(THINKLMI)
+                .join("authentication/Admin/is_enabled"),
+            "1\n",
+        )
+        .unwrap();
+        let error = plan(root.path(), request("FnCtrlKeySwap", "Enable")).unwrap_err();
+        assert!(error.to_string().contains("password is set"));
+    }
+
+    #[test]
+    fn execution_reports_queued_change_as_unverified() {
+        let root = fixture();
+        let report = execute_with(
+            root.path(),
+            request("FnCtrlKeySwap", "Enable"),
+            |p, value| {
+                fs::write(p, format!("{value}\n"))?;
+                fs::write(
+                    root.path().join(THINKLMI).join("attributes/pending_reboot"),
+                    "1\n",
+                )?;
+                Ok(())
+            },
+        )
+        .unwrap();
+        assert_eq!(report.applied.len(), 1);
+        assert!(!report.verified);
     }
 }

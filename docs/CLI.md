@@ -95,7 +95,7 @@ thinkpad-dashboard doctor
 ```
 
 This creates root-owned copies of the CLI at `/usr/local/bin/thinkpad-dashboard` and the helper
-at `/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper`, plus a polkit action. It does not
+at `/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper`, plus a polkit action. It does not
 start a background daemon. For packaging tests, `scripts/install-local.sh --destdir /absolute/staging`
 installs into a temporary tree without needing root.
 
@@ -289,3 +289,23 @@ They are not a graphical release package, and the local installer currently inst
 native build from `target/release/`. Optional system integrations still require the distro's
 polkit, busctl/power service or fwupd components. Removing the glibc dependency does not establish
 hardware, security-policy or runtime compatibility on every distro. ARM/32-bit builds are separate work.
+
+## BIOS options and diagnostic report
+
+- `thinkpad-dashboard firmware bios` lists BIOS options. Current values usually need administrator
+  access (`firmware bios --authorized`). Options show `editable` when ThinkHub may change them.
+- Preview a BIOS change (read-only; the current value is unknown without administrator access):
+
+  ```sh
+  thinkpad-dashboard plan '{"kind":"bios_option","name":"FnCtrlKeySwap","value":"Enable"}'
+  ```
+
+- Applying writes through the root helper after polkit authorization. The firmware applies the change
+  after a restart, so ThinkHub reports it as **not verified** until then. Only an allowlist of
+  choice-based options is accepted (`BIOS_OPTIONS` in `src/control.rs`). Requests are refused when a
+  BIOS password is set; ThinkHub never handles passwords.
+- `thinkpad-dashboard report` prints a JSON diagnostic report for sharing. Names of programs that hold
+  power modes are redacted. The output lists what it contains. Nothing is uploaded.
+
+The ThinkPad switches reported under `thinkpad_features` (palm sensor, double-tap, Bluetooth, lap mode)
+are raw kernel values. Their meaning is not confirmed on every model, so the UI shows them as read-only.

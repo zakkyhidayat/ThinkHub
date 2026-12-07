@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ThinkHub
+GenericName=ThinkPad dashboard
+Comment=See your ThinkPad's battery, temperatures and settings
+Exec=thinkhub-qt
+Icon=io.github.thinkhub.ThinkHub
+Terminal=false
+Categories=System;Monitor;

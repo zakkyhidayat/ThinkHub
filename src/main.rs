@@ -5,7 +5,7 @@ use thinkpad_dashboard::{
     settings, ControlRequest,
 };
 
-const HELP: &str = "ThinkPad Dashboard — hardware backend\n\nCommands:\n  scan          Read hardware and print a summary (default)\n  scan --json   Read hardware as JSON\n  status        Complete hardware, service and preferences report\n  devices       Display, input and desktop-session information\n  display brightness-plan <device> <percent> (preview only)\n  test-trackpoint Reversible, authorized one-step sensitivity test\n  battery presets | preset <name> <battery> (preview only)\n  firmware bios [--authorized] | scan | bios-plan (read-only)\n  monitor <n>   Print n JSON status samples, one second apart (1..60)\n  power show | set <profile> | test\n  settings show | save '<JSON>' | plan\n  overview      CPU, memory, graphics, drives and OS information as JSON\n  doctor        Check helper installation and competing controllers\n  capabilities  List detected controls as JSON\n  plan '<JSON>' Validate a control request without changing anything\n  apply '<JSON>' Request administrator authorization and apply a control\n  test-keyboard Request authorization, briefly change keyboard lighting, then restore it\n\nExamples:\n  thinkpad-dashboard plan '{\"kind\":\"battery_thresholds\",\"battery\":\"BAT0\",\"start\":75,\"end\":80}'\n  thinkpad-dashboard apply '{\"kind\":\"brightness\",\"device\":\"tpacpi::kbd_backlight\",\"value\":1}'\n";
+const HELP: &str = "ThinkPad Dashboard — hardware backend\n\nCommands:\n  scan          Read hardware and print a summary (default)\n  scan --json   Read hardware as JSON\n  status        Complete hardware, service and preferences report\n  report        Diagnostic report for sharing (program names that hold power modes are redacted)\n  devices       Display, input and desktop-session information\n  display brightness-plan <device> <percent> (preview only)\n  test-trackpoint Reversible, authorized one-step sensitivity test\n  battery presets | preset <name> <battery> (preview only)\n  firmware bios [--authorized] | scan | bios-plan (read-only)\n  monitor <n>   Print n JSON status samples, one second apart (1..60)\n  power show | set <profile> | test\n  settings show | save '<JSON>' | plan\n  overview      CPU, memory, graphics, drives and OS information as JSON\n  doctor        Check helper installation and competing controllers\n  capabilities  List detected controls as JSON\n  plan '<JSON>' Validate a control request without changing anything\n  apply '<JSON>' Request administrator authorization and apply a control\n  test-keyboard Request authorization, briefly change keyboard lighting, then restore it\n\nExamples:\n  thinkpad-dashboard plan '{\"kind\":\"battery_thresholds\",\"battery\":\"BAT0\",\"start\":75,\"end\":80}'\n  thinkpad-dashboard apply '{\"kind\":\"brightness\",\"device\":\"tpacpi::kbd_backlight\",\"value\":1}'\n";
 
 fn run() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
@@ -31,6 +31,7 @@ fn run() -> Result<()> {
             ))?
         ),
         "status" if args.len() == 1 => println!("{}", serde_json::to_string_pretty(&status())?),
+        "report" if args.len() == 1 => println!("{}", serde_json::to_string_pretty(&report())?),
         "devices" if args.len() == 1 => println!("{}", serde_json::to_string_pretty(&serde_json::json!({"hardware":devices::scan(sys, Path::new("/run/udev/data")),"session":desktop::current()}))?),
         "display" if args.len() == 4 && args[1] == "brightness-plan" => {
             let percent: u8 = args[3].parse().context("Brightness percentage must be 0..100")?;
@@ -145,10 +146,31 @@ fn status() -> serde_json::Value {
     serde_json::json!({
         "schema_version":1,"app_version":env!("CARGO_PKG_VERSION"),"hardware":scan(Path::new("/sys")),
         "overview":inventory::scan(Path::new("/sys"), Path::new("/proc"), Path::new("/etc/os-release")),
-        "power":power::status(), "controllers":controllers::discover(),
+        "power":power::status(), "controllers":controllers::discover(), "battery_presets":battery::presets(), "thinkpad_features":thinkpad_dashboard::thinkpad::features(Path::new("/sys")),
         "devices":devices::scan(Path::new("/sys"), Path::new("/run/udev/data")),"desktop":desktop::current(),
         "firmware":{"client_installed":firmware::client_available(),"bios":firmware::bios_info(Path::new("/sys")),"update_scan":"Run firmware scan explicitly; status never queries fwupd"},
         "preferences":preferences.as_ref().ok(),"preferences_error":preferences.err().map(|e| format!("{e:#}"))
+    })
+}
+/// Diagnostic report for sharing. Program names that hold power modes are redacted; the report
+/// lists what it contains so the user can review it before sending.
+fn report() -> serde_json::Value {
+    let mut status = status();
+    if let Some(holds) = status
+        .pointer_mut("/power/state/holds")
+        .and_then(serde_json::Value::as_array_mut)
+    {
+        for hold in holds.iter_mut() {
+            *hold = serde_json::json!({"redacted": true});
+        }
+    }
+    serde_json::json!({
+        "report_type": "thinkhub_diagnostics",
+        "report_version": 1,
+        "contains": ["machine type and model", "BIOS and component versions", "sensor readings", "service states", "saved preferences"],
+        "redacted": ["names of programs holding power modes"],
+        "not_included": ["serial numbers", "unique hardware identifiers", "passwords", "network identifiers"],
+        "status": status
     })
 }
 fn settings_plan(preferences: &settings::Preferences) -> serde_json::Value {
@@ -179,5 +201,26 @@ fn main() {
     if let Err(error) = run() {
         eprintln!("Error: {error:#}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn report_redacts_power_hold_programs_and_lists_contents() {
+        let mut value = report();
+        assert_eq!(value["report_type"], "thinkhub_diagnostics");
+        assert!(value["status"]["power"]["state"]["holds"].is_array());
+        if let Some(holds) = value
+            .pointer_mut("/status/power/state/holds")
+            .and_then(serde_json::Value::as_array_mut)
+        {
+            assert!(holds
+                .iter()
+                .all(|h| h == &serde_json::json!({"redacted": true})));
+        }
+        assert!(!value["status"].to_string().contains("serial"));
     }
 }

@@ -34,7 +34,7 @@ use `--format deb --baseline debian12`, `--format rpm --baseline fedora43`, or
 Never build a release GUI with the developer `/usr/local/bin` backend path.
 
 Native packages use `/usr/bin/thinkhub`, `/usr/bin/thinkpad-dashboard`,
-`/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper` and the restricted polkit action.
+`/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper` and the restricted polkit action.
 They install icons and the launcher under `/usr/share`. No ThinkHub service is installed.
 
 Packages are unsigned in this first preview. A release checksum manifest detects mismatched

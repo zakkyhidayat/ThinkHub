@@ -7,6 +7,6 @@ if [ "$#" -ne 0 ] || [ "$(id -u)" -ne 0 ]; then
     echo 'Usage: run uninstall-local.sh with administrator authorization' >&2
     exit 1
 fi
-rm -f /usr/local/bin/thinkpad-dashboard /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper /usr/share/polkit-1/actions/io.github.thinkpaddashboard.control.policy
-rmdir /usr/lib/thinkpad-dashboard 2>/dev/null || true
+rm -f /usr/local/bin/thinkpad-dashboard /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper /usr/share/polkit-1/actions/io.github.thinkpaddashboard.control.policy
+rmdir /usr/libexec/thinkpad-dashboard 2>/dev/null || true
 echo 'Removed local ThinkPad Dashboard integration'

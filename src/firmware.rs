@@ -5,6 +5,7 @@ use serde::Serialize;
 use serde_json::Value;
 use std::{path::Path, time::Duration};
 
+/// Options shown even when the kernel exposes more. Others are listed by name only.
 const BIOS_FIELDS: &[&str] = &[
     "SecureBoot",
     "SecurityChip",
@@ -13,6 +14,7 @@ const BIOS_FIELDS: &[&str] = &[
     "HyperThreadingTechnology",
     "FnCtrlKeySwap",
     "FnKeyAsPrimary",
+    "FnSticky",
     "AlwaysOnUSB",
     "WakeOnLAN",
     "WakeOnLANDock",
@@ -20,6 +22,8 @@ const BIOS_FIELDS: &[&str] = &[
     "TrackPoint",
     "IntegratedCameraAccess",
     "MicrophoneAccess",
+    "AdaptiveThermalManagementAC",
+    "AdaptiveThermalManagementBattery",
     "ThunderboltSecurityLevel",
     "BootMode",
     "WindowsUEFIFirmwareUpdate",
@@ -27,20 +31,36 @@ const BIOS_FIELDS: &[&str] = &[
 #[derive(Debug, Serialize)]
 pub struct BiosSetting {
     pub name: String,
+    pub display_name: Option<String>,
     pub value: Option<String>,
     pub possible_values: Option<String>,
+    /// Whether this user could read the current value. Most values need administrator authorization.
     pub readable: bool,
+    /// Whether ThinkHub may change it through the helper (allowlisted choice-based option).
+    pub editable: bool,
 }
 #[derive(Debug, Serialize)]
 pub struct BiosInfo {
     pub interface_present: bool,
+    pub attribute_count: usize,
+    /// True when any BIOS password is set. ThinkHub never handles passwords.
+    pub password_set: Option<bool>,
     pub settings: Vec<BiosSetting>,
     pub pending_reboot: Option<bool>,
     pub editing_supported: bool,
 }
 pub fn bios_info(sys: &Path) -> BiosInfo {
     let base = sys.join("class/firmware-attributes/thinklmi/attributes");
-    let settings = BIOS_FIELDS
+    let names: Vec<String> = {
+        let mut names: Vec<String> = BIOS_FIELDS.iter().map(|n| (*n).to_string()).collect();
+        for option in crate::control::BIOS_OPTIONS {
+            if !names.iter().any(|n| n == option) {
+                names.push((*option).to_string());
+            }
+        }
+        names
+    };
+    let settings: Vec<BiosSetting> = names
         .iter()
         .filter_map(|name| {
             let p = base.join(name);
@@ -48,23 +68,46 @@ pub fn bios_info(sys: &Path) -> BiosInfo {
                 return None;
             }
             let value = read(p.join("current_value"));
+            let choice_based = read(p.join("type")).as_deref() == Some("enumeration");
             Some(BiosSetting {
-                name: (*name).into(),
+                name: name.clone(),
+                display_name: read(p.join("display_name")),
                 readable: value.is_some(),
                 value,
                 possible_values: read(p.join("possible_values")),
+                editable: choice_based && crate::control::BIOS_OPTIONS.contains(&name.as_str()),
             })
         })
         .collect();
+    let editing_supported = settings.iter().any(|s| s.editable);
+    let passwords: Vec<Option<String>> =
+        crate::probe::directories(sys.join("class/firmware-attributes/thinklmi/authentication"))
+            .iter()
+            .map(|dir| read(dir.join("is_enabled")))
+            .collect();
+    let password_set = if passwords.is_empty() || passwords.iter().any(Option::is_none) {
+        None
+    } else {
+        Some(passwords.iter().any(|v| v.as_deref() == Some("1")))
+    };
     BiosInfo {
         interface_present: base.is_dir(),
+        attribute_count: std::fs::read_dir(&base)
+            .map(|entries| {
+                entries
+                    .flatten()
+                    .filter(|entry| entry.path().is_dir())
+                    .count()
+            })
+            .unwrap_or(0),
+        password_set,
         settings,
         pending_reboot: read(base.join("pending_reboot")).and_then(|v| match v.as_str() {
             "0" => Some(false),
             "1" => Some(true),
             _ => None,
         }),
-        editing_supported: false,
+        editing_supported,
     }
 }
 

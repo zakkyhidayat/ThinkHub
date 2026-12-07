@@ -179,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "thinkpad-dashboard"
-version = "0.5.1"
+version = "0.5.13"
 dependencies = [
  "anyhow",
  "libc",

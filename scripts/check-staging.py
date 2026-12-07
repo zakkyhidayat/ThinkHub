@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory(prefix="thinkpad-dashboard-staging-") as tempor
     subprocess.run(["sh", str(project / "scripts/install-local.sh"), "--destdir", str(root)], check=True)
     for binary, relative in [
         ("thinkpad-dashboard", "usr/local/bin/thinkpad-dashboard"),
-        ("thinkpad-dashboard-helper", "usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper"),
+        ("thinkpad-dashboard-helper", "usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper"),
     ]:
         installed = root / relative
         assert installed.is_file() and not installed.is_symlink()
@@ -22,6 +22,6 @@ with tempfile.TemporaryDirectory(prefix="thinkpad-dashboard-staging-") as tempor
     assert policy.find(".//allow_active").text == "auth_admin"
     assert policy.find(".//allow_any").text == "no"
     assert policy.find(".//allow_inactive").text == "no"
-    assert policy.find(".//annotate").text == "/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper"
+    assert policy.find(".//annotate").text == "/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper"
     assert not list(root.rglob("*.service"))
 print("Staged CLI, helper and restrictive polkit policy verified; no daemon installed.")

@@ -10,7 +10,7 @@ use std::{
     process::Command,
 };
 
-pub const HELPER: &str = "/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper";
+pub const HELPER: &str = "/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper";
 pub const POLICY: &str = "/usr/share/polkit-1/actions/io.github.thinkpaddashboard.control.policy";
 
 #[derive(Debug, Serialize)]

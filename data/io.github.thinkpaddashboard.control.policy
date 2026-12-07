@@ -10,6 +10,6 @@
       <allow_inactive>no</allow_inactive>
       <allow_active>auth_admin</allow_active>
     </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper</annotate>
   </action>
 </policyconfig>

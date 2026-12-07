@@ -28,18 +28,18 @@ fi
 for binary in thinkpad-dashboard thinkpad-dashboard-helper; do
     test -x "$project/target/release/$binary" || { echo 'Run cargo build --release --locked first' >&2; exit 1; }
 done
-install -d -m 0755 "$destination/usr/lib/thinkpad-dashboard" "$destination/usr/local/bin" "$destination/usr/share/polkit-1/actions"
+install -d -m 0755 "$destination/usr/libexec/thinkpad-dashboard" "$destination/usr/local/bin" "$destination/usr/share/polkit-1/actions"
 # install makes fresh root-owned copies in the real installation, never symlinks to a user build.
 install -m 0755 "$project/target/release/thinkpad-dashboard" "$destination/usr/local/bin/thinkpad-dashboard"
-install -m 0755 "$project/target/release/thinkpad-dashboard-helper" "$destination/usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper"
+install -m 0755 "$project/target/release/thinkpad-dashboard-helper" "$destination/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper"
 install -m 0644 "$project/data/io.github.thinkpaddashboard.control.policy" "$destination/usr/share/polkit-1/actions/io.github.thinkpaddashboard.control.policy"
 echo "Installed ThinkPad Dashboard CLI, helper and polkit action under ${destination:-/}"
 if [ "$verify_keyboard" = true ]; then
-    /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper --test-keyboard
+    /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper --test-keyboard
 fi
 if [ "$verify_bios" = true ]; then
-    /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper --bios-info
+    /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper --bios-info
 fi
 if [ "$verify_trackpoint" = true ]; then
-    /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper --test-trackpoint
+    /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper --test-trackpoint
 fi

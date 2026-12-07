@@ -78,9 +78,9 @@ jobs:
           fi
           desktop-file-validate /usr/share/applications/io.github.thinkhub.ThinkHub.desktop
           /usr/bin/thinkpad-dashboard scan --json >/tmp/thinkhub-scan.json
-          /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper --version
+          /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper --version
           python3 -c "import json; json.load(open('/tmp/thinkhub-scan.json'))"
-          test "$(stat -c '%u:%a' /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper)" = '0:755'
+          test "$(stat -c '%u:%a' /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper)" = '0:755'
           # No apply, authentication, firmware refresh or hardware writes in CI.
       - name: Smoke-test installed GUI without hardware changes
         shell: bash
@@ -146,7 +146,7 @@ jobs:
           fi
           test ! -e /usr/bin/thinkhub
           test ! -e /usr/bin/thinkpad-dashboard
-          test ! -e /usr/lib/thinkpad-dashboard/thinkpad-dashboard-helper
+          test ! -e /usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper
           test ! -e /usr/share/polkit-1/actions/io.github.thinkpaddashboard.control.policy
           test ! -e /usr/share/applications/io.github.thinkhub.ThinkHub.desktop
       - name: Upload native package
