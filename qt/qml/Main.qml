@@ -732,33 +732,45 @@ QQC2.ApplicationWindow {
     }
 
     // Shown when the user leaves the battery page, or closes the window, with edits not applied.
+    // Same wording and layout as the KDE System Settings "Apply Settings" window.
     Kirigami.PromptDialog {
         id: leaveBattery
-        title: "Battery changes not applied"
-        subtitle: "You changed battery settings but have not applied them."
-        standardButtons: Kirigami.Dialog.Apply | Kirigami.Dialog.Discard | Kirigami.Dialog.Cancel
-
-        QQC2.Label {
-            Layout.fillWidth: true
-            wrapMode: Text.Wrap
-            opacity: 0.8
-            text: "Apply: confirm and change them now.\nDiscard: forget the changes.\nCancel: stay here and keep editing."
-        }
-
-        onApplied: {
-            leaveBattery.close()
-            const action = window.afterLeave
-            window.afterLeave = null
-            window.startBatteryApply(action)
-        }
-        onDiscarded: {
-            leaveBattery.close()
-            window.pendingBattery = ({})
-            window.sliderReset++
-            const action = window.afterLeave
-            window.afterLeave = null
-            if (action) action()
-        }
+        title: "Apply Settings"
+        subtitle: "The current page has unsaved changes. Apply the changes or discard them?"
+        dialogType: Kirigami.PromptDialog.Warning
+        standardButtons: Kirigami.Dialog.NoButton
+        customFooterActions: [
+            Kirigami.Action {
+                text: "Apply"
+                icon.name: "dialog-ok-apply"
+                onTriggered: {
+                    leaveBattery.close()
+                    const action = window.afterLeave
+                    window.afterLeave = null
+                    window.startBatteryApply(action)
+                }
+            },
+            Kirigami.Action {
+                text: "Discard"
+                icon.name: "edit-delete"
+                onTriggered: {
+                    leaveBattery.close()
+                    window.pendingBattery = ({})
+                    window.sliderReset++
+                    const action = window.afterLeave
+                    window.afterLeave = null
+                    if (action) action()
+                }
+            },
+            Kirigami.Action {
+                text: "Cancel"
+                icon.name: "dialog-cancel"
+                onTriggered: {
+                    leaveBattery.close()
+                    window.afterLeave = null
+                }
+            }
+        ]
         onRejected: window.afterLeave = null
     }
 
