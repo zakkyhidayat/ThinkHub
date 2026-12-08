@@ -5,8 +5,10 @@
 use super::*;
 use crate::selftest::Handles;
 
+type Action = Box<dyn Fn(&Rc<Ui>, &Handles)>;
+
 struct Shot {
-    action: Box<dyn Fn(&Rc<Ui>, &Handles)>,
+    action: Action,
     capture: Option<String>,
     popover: bool,
 }
@@ -115,7 +117,8 @@ fn scenes(theme: appearance::Theme, name: &str) -> Vec<Shot> {
     s.push(shot(
         |ui, h| {
             close_everything(ui, h);
-            let _ = gtk::prelude::WidgetExt::activate_action(&ui.window, "win.show-help-overlay", None);
+            let _ =
+                gtk::prelude::WidgetExt::activate_action(&ui.window, "win.show-help-overlay", None);
         },
         n("windowed-8-keyboard-shortcuts"),
         false,
@@ -192,7 +195,12 @@ fn scenes(theme: appearance::Theme, name: &str) -> Vec<Shot> {
     s
 }
 
-fn render(ui: &Rc<Ui>, directory: &std::path::Path, name: &str, with_popover: bool) -> Result<(), String> {
+fn render(
+    ui: &Rc<Ui>,
+    directory: &std::path::Path,
+    name: &str,
+    with_popover: bool,
+) -> Result<(), String> {
     let (w, h) = (ui.window.width() as f64, ui.window.height() as f64);
     let snapshot = gtk::Snapshot::new();
     gtk::WidgetPaintable::new(Some(&ui.window)).snapshot(&snapshot, w, h);
@@ -261,7 +269,11 @@ pub fn run(ui: Rc<Ui>, handles: Handles, directory: std::path::PathBuf) {
         } else {
             if let Some(name) = &current.capture {
                 match render(&ui, &directory, name, current.popover) {
-                    Ok(()) => println!("saved {name}.png ({}x{})", ui.window.width(), ui.window.height()),
+                    Ok(()) => println!(
+                        "saved {name}.png ({}x{})",
+                        ui.window.width(),
+                        ui.window.height()
+                    ),
                     Err(e) => println!("FAILED {name}: {e}"),
                 }
             }

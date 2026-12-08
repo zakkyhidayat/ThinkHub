@@ -95,13 +95,11 @@ impl Appearance {
             css.push_str(&format!("@define-color {n} {v};\n"));
         }
         let base = rgb(accent).unwrap_or([217, 35, 59]);
-        let ink = ink_override.unwrap_or(
-            if contrast(base, [255; 3]) >= contrast(base, [0; 3]) {
-                "#ffffff"
-            } else {
-                "#000000"
-            },
-        );
+        let ink = ink_override.unwrap_or(if contrast(base, [255; 3]) >= contrast(base, [0; 3]) {
+            "#ffffff"
+        } else {
+            "#000000"
+        });
         let surface = rgb(palette[if self.theme == Theme::Dark { 8 } else { 6 }]).unwrap();
         let toward = if self.theme == Theme::Dark {
             [255; 3]
@@ -254,7 +252,9 @@ pub fn save(path: &Path, value: &Appearance) -> Result<(), String> {
         })
         .and_then(|_| source.as_file().sync_all())
         .map_err(|e| e.to_string())?;
-    source.persist(source_path(path)).map_err(|e| e.to_string())?;
+    source
+        .persist(source_path(path))
+        .map_err(|e| e.to_string())?;
     Ok(())
 }
 #[cfg(test)]

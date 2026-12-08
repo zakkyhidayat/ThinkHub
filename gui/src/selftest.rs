@@ -50,7 +50,8 @@ fn ensure(ok: bool, message: impl Into<String>) -> Result<Outcome, String> {
     }
 }
 fn activate(ui: &Rc<Ui>, action: &str) -> Result<(), String> {
-    gtk::prelude::WidgetExt::activate_action(&ui.window, action, None).map_err(|e| format!("{action}: {e}"))
+    gtk::prelude::WidgetExt::activate_action(&ui.window, action, None)
+        .map_err(|e| format!("{action}: {e}"))
 }
 fn visible_pages(ui: &Rc<Ui>) -> Vec<usize> {
     ui.nav
@@ -110,7 +111,9 @@ fn review_step(label_text: &'static str, page: usize) -> Step {
             ui.nav[page].emit_clicked();
             close_extra_windows(ui);
             let Some(button) = button_labelled(ui.content.upcast_ref(), label_text) else {
-                return Ok(Outcome::Skip(format!("no '{label_text}' control on this hardware")));
+                return Ok(Outcome::Skip(format!(
+                    "no '{label_text}' control on this hardware"
+                )));
             };
             if !button.is_sensitive() {
                 return Ok(Outcome::Skip("control is disabled on this hardware".into()));
@@ -125,7 +128,10 @@ fn review_step(label_text: &'static str, page: usize) -> Step {
             let apply = button_labelled(window.upcast_ref(), "Apply change");
             let cancel = button_labelled(window.upcast_ref(), "Cancel")
                 .ok_or("review dialog has no Cancel button")?;
-            ensure(apply.is_some(), "review dialog has no 'Apply change' button")?;
+            ensure(
+                apply.is_some(),
+                "review dialog has no 'Apply change' button",
+            )?;
             cancel.emit_clicked();
             Ok(Outcome::Pass)
         },
@@ -136,33 +142,49 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
     let mut steps: Vec<Step> = vec![];
 
     // ---- navigation -------------------------------------------------------------------
-    steps.push(step("pages: every nav button shows its page and title", |ui, _| {
-        for i in 0..FEEDBACK_PAGE {
-            ui.nav[i].emit_clicked();
-            if ui.page.get() != i {
-                return Err(format!("nav {i} left page at {}", ui.page.get()));
+    steps.push(step(
+        "pages: every nav button shows its page and title",
+        |ui, _| {
+            for i in 0..FEEDBACK_PAGE {
+                ui.nav[i].emit_clicked();
+                if ui.page.get() != i {
+                    return Err(format!("nav {i} left page at {}", ui.page.get()));
+                }
+                if ui.content_page.title() != PAGES[i] {
+                    return Err(format!(
+                        "header title '{}' != '{}'",
+                        ui.content_page.title(),
+                        PAGES[i]
+                    ));
+                }
+                if ui.content.first_child().is_none() {
+                    return Err(format!("page {i} rendered nothing"));
+                }
             }
-            if ui.content_page.title() != PAGES[i] {
-                return Err(format!("header title '{}' != '{}'", ui.content_page.title(), PAGES[i]));
+            Ok(Outcome::Pass)
+        },
+    ));
+    steps.push(step(
+        "pages: Feedback entry is hidden from the sidebar",
+        |ui, _| {
+            ensure(
+                !ui.nav[FEEDBACK_PAGE].is_visible(),
+                "Feedback is still in the sidebar",
+            )
+        },
+    ));
+    steps.push(step(
+        "shortcuts: Alt+1…7 actions switch pages",
+        |ui, _| {
+            for i in (0..FEEDBACK_PAGE).rev() {
+                activate(ui, &format!("win.page-{i}"))?;
+                if ui.page.get() != i {
+                    return Err(format!("win.page-{i} gave page {}", ui.page.get()));
+                }
             }
-            if ui.content.first_child().is_none() {
-                return Err(format!("page {i} rendered nothing"));
-            }
-        }
-        Ok(Outcome::Pass)
-    }));
-    steps.push(step("pages: Feedback entry is hidden from the sidebar", |ui, _| {
-        ensure(!ui.nav[FEEDBACK_PAGE].is_visible(), "Feedback is still in the sidebar")
-    }));
-    steps.push(step("shortcuts: Alt+1…7 actions switch pages", |ui, _| {
-        for i in (0..FEEDBACK_PAGE).rev() {
-            activate(ui, &format!("win.page-{i}"))?;
-            if ui.page.get() != i {
-                return Err(format!("win.page-{i} gave page {}", ui.page.get()));
-            }
-        }
-        Ok(Outcome::Pass)
-    }));
+            Ok(Outcome::Pass)
+        },
+    ));
     steps.push(step("shortcuts: accelerators are registered", |_, h| {
         for (action, accel) in [
             ("win.search", "<Control>f"),
@@ -181,32 +203,38 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
     }));
 
     // ---- system integration -------------------------------------------------------------
-    steps.push(step("system accent: the app reads the desktop's accent colour", |ui, _| {
-        let c = adw::StyleManager::default().accent_color_rgba();
-        let hex = format!(
-            "#{:02x}{:02x}{:02x}",
-            (c.red() * 255.).round() as u8,
-            (c.green() * 255.).round() as u8,
-            (c.blue() * 255.).round() as u8
-        );
-        println!("INFO  desktop accent seen by the app: {hex}");
-        let css = appearance_css(&ui.appearance.borrow());
-        ensure(
-            ui.appearance.borrow().accent_source == appearance::AccentSource::System,
-            "default accent source is not System",
-        )?;
-        ensure(
-            css.lines().any(|l| l.starts_with(&format!("@define-color accent {hex};"))),
-            format!("stylesheet does not use the desktop accent {hex}"),
-        )?;
-        match std::env::var("THINKHUB_EXPECT_ACCENT") {
-            Ok(expected) if !expected.eq_ignore_ascii_case(&hex) => {
-                Err(format!("desktop accent is {expected}, the app sees {hex}"))
+    steps.push(step(
+        "system accent: the app reads the desktop's accent colour",
+        |ui, _| {
+            let c = adw::StyleManager::default().accent_color_rgba();
+            let hex = format!(
+                "#{:02x}{:02x}{:02x}",
+                (c.red() * 255.).round() as u8,
+                (c.green() * 255.).round() as u8,
+                (c.blue() * 255.).round() as u8
+            );
+            println!("INFO  desktop accent seen by the app: {hex}");
+            let css = appearance_css(&ui.appearance.borrow());
+            ensure(
+                ui.appearance.borrow().accent_source == appearance::AccentSource::System,
+                "default accent source is not System",
+            )?;
+            ensure(
+                css.lines()
+                    .any(|l| l.starts_with(&format!("@define-color accent {hex};"))),
+                format!("stylesheet does not use the desktop accent {hex}"),
+            )?;
+            match std::env::var("THINKHUB_EXPECT_ACCENT") {
+                Ok(expected) if !expected.eq_ignore_ascii_case(&hex) => {
+                    Err(format!("desktop accent is {expected}, the app sees {hex}"))
+                }
+                Ok(_) => Ok(Outcome::Pass),
+                Err(_) => Ok(Outcome::Skip(format!(
+                    "no expected value given; app sees {hex}"
+                ))),
             }
-            Ok(_) => Ok(Outcome::Pass),
-            Err(_) => Ok(Outcome::Skip(format!("no expected value given; app sees {hex}"))),
-        }
-    }));
+        },
+    ));
 
     // ---- search -----------------------------------------------------------------------
     for (query, expected) in [
@@ -228,7 +256,10 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
             },
             move |ui, _| {
                 let got = visible_pages(ui);
-                ensure(got == expected_check, format!("visible {got:?}, expected {expected_check:?}"))
+                ensure(
+                    got == expected_check,
+                    format!("visible {got:?}, expected {expected_check:?}"),
+                )
             },
         ));
     }
@@ -240,7 +271,10 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
         },
         |ui, h| {
             h.search_entry.emit_activate();
-            ensure(ui.page.get() == 4, format!("Enter landed on page {}", ui.page.get()))
+            ensure(
+                ui.page.get() == 4,
+                format!("Enter landed on page {}", ui.page.get()),
+            )
         },
     ));
     steps.push(step2(
@@ -262,29 +296,43 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
     ));
 
     // ---- menu and dialogs ---------------------------------------------------------------
-    steps.push(step("menu: primary menu lists its four entries", |ui, _| {
-        let button = descendants(ui.window.upcast_ref())
-            .into_iter()
-            .find_map(|w| w.downcast::<gtk::MenuButton>().ok())
-            .ok_or("no menu button")?;
-        let model = button.menu_model().ok_or("menu button has no model")?;
-        let mut labels = vec![];
-        for section in 0..model.n_items() {
-            let Some(items) = model.item_link(section, "section") else {
-                continue;
-            };
-            for i in 0..items.n_items() {
-                if let Some(value) = items.item_attribute_value(i, "label", Some(glib::VariantTy::STRING)) {
-                    labels.push(value.get::<String>().unwrap_or_default());
+    steps.push(step(
+        "menu: primary menu lists its four entries",
+        |ui, _| {
+            let button = descendants(ui.window.upcast_ref())
+                .into_iter()
+                .find_map(|w| w.downcast::<gtk::MenuButton>().ok())
+                .ok_or("no menu button")?;
+            let model = button.menu_model().ok_or("menu button has no model")?;
+            let mut labels = vec![];
+            for section in 0..model.n_items() {
+                let Some(items) = model.item_link(section, "section") else {
+                    continue;
+                };
+                for i in 0..items.n_items() {
+                    if let Some(value) =
+                        items.item_attribute_value(i, "label", Some(glib::VariantTy::STRING))
+                    {
+                        labels.push(value.get::<String>().unwrap_or_default());
+                    }
                 }
             }
-        }
-        ensure(
-            labels == ["Send Feedback…", "Report an Issue", "Keyboard Shortcuts", "About ThinkHub"],
-            format!("menu labels were {labels:?}"),
-        )
-    }));
-    for (action, name) in [("win.show-help-overlay", "Keyboard Shortcuts"), ("win.about", "About")] {
+            ensure(
+                labels
+                    == [
+                        "Send Feedback…",
+                        "Report an Issue",
+                        "Keyboard Shortcuts",
+                        "About ThinkHub",
+                    ],
+                format!("menu labels were {labels:?}"),
+            )
+        },
+    ));
+    for (action, name) in [
+        ("win.show-help-overlay", "Keyboard Shortcuts"),
+        ("win.about", "About"),
+    ] {
         steps.push(step2(
             &format!("dialog: {name} opens"),
             move |ui, _| {
@@ -294,18 +342,21 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
             |ui, _| ensure(ui.window.visible_dialog().is_some(), "no dialog is showing"),
         ));
         if action == "win.about" {
-            steps.push(step("dialog: About lists only the Author and License rows", |ui, _| {
-                let dialog = ui.window.visible_dialog().ok_or("About is not showing")?;
-                let titles: Vec<String> = descendants(dialog.upcast_ref())
-                    .into_iter()
-                    .filter_map(|w| w.downcast::<adw::ActionRow>().ok())
-                    .map(|r| r.title().to_string())
-                    .collect();
-                ensure(
-                    titles == ["Author", "License"],
-                    format!("rows were {titles:?}"),
-                )
-            }));
+            steps.push(step(
+                "dialog: About lists only the Author and License rows",
+                |ui, _| {
+                    let dialog = ui.window.visible_dialog().ok_or("About is not showing")?;
+                    let titles: Vec<String> = descendants(dialog.upcast_ref())
+                        .into_iter()
+                        .filter_map(|w| w.downcast::<adw::ActionRow>().ok())
+                        .map(|r| r.title().to_string())
+                        .collect();
+                    ensure(
+                        titles == ["Author", "License"],
+                        format!("rows were {titles:?}"),
+                    )
+                },
+            ));
             steps.push(step2(
                 "dialog: About closes",
                 |ui, _| {
@@ -314,7 +365,12 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
                     }
                     Ok(Outcome::Pass)
                 },
-                |ui, _| ensure(ui.window.visible_dialog().is_none(), "About is still showing"),
+                |ui, _| {
+                    ensure(
+                        ui.window.visible_dialog().is_none(),
+                        "About is still showing",
+                    )
+                },
             ));
             steps.push(step2(
                 "menu: Send Feedback… opens the Feedback dialog",
@@ -323,8 +379,14 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
                     Ok(Outcome::Pass)
                 },
                 |ui, _| {
-                    let dialog = ui.window.visible_dialog().ok_or("no dialog after Send Feedback")?;
-                    ensure(dialog.title() == "Send Feedback", format!("showing '{}'", dialog.title()))
+                    let dialog = ui
+                        .window
+                        .visible_dialog()
+                        .ok_or("no dialog after Send Feedback")?;
+                    ensure(
+                        dialog.title() == "Send Feedback",
+                        format!("showing '{}'", dialog.title()),
+                    )
                 },
             ));
             continue;
@@ -337,34 +399,55 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
                 }
                 Ok(Outcome::Pass)
             },
-            |ui, _| ensure(ui.window.visible_dialog().is_none(), "dialog is still showing"),
+            |ui, _| {
+                ensure(
+                    ui.window.visible_dialog().is_none(),
+                    "dialog is still showing",
+                )
+            },
         ));
     }
-    steps.push(step("dialog: Feedback form has its fields and validates input", |ui, _| {
-        let dialog = ui.window.visible_dialog().ok_or("Feedback dialog is not showing")?;
-        let all = descendants(dialog.upcast_ref());
-        ensure(all.iter().any(|w| w.is::<gtk::DropDown>()), "no category dropdown")?;
-        let entry = all
-            .iter()
-            .find_map(|w| w.clone().downcast::<gtk::Entry>().ok())
-            .ok_or("no subject entry")?;
-        let text = all
-            .iter()
-            .find_map(|w| w.clone().downcast::<gtk::TextView>().ok())
-            .ok_or("no message box")?;
-        ensure(all.iter().any(|w| w.is::<gtk::CheckButton>()), "no system-details checkbox")?;
-        let review = button_labelled(dialog.upcast_ref(), "Review feedback").ok_or("no Review button")?;
-        // Empty draft must be refused: no review window opens.
-        entry.set_text("");
-        text.buffer().set_text("");
-        review.emit_clicked();
-        ensure(extra_window(ui).is_none(), "an empty draft opened a review window")?;
-        // A valid draft opens the review window (never the email app).
-        entry.set_text("Self-test subject");
-        text.buffer().set_text("Self-test message body.");
-        review.emit_clicked();
-        Ok(Outcome::Pass)
-    }));
+    steps.push(step(
+        "dialog: Feedback form has its fields and validates input",
+        |ui, _| {
+            let dialog = ui
+                .window
+                .visible_dialog()
+                .ok_or("Feedback dialog is not showing")?;
+            let all = descendants(dialog.upcast_ref());
+            ensure(
+                all.iter().any(|w| w.is::<gtk::DropDown>()),
+                "no category dropdown",
+            )?;
+            let entry = all
+                .iter()
+                .find_map(|w| w.clone().downcast::<gtk::Entry>().ok())
+                .ok_or("no subject entry")?;
+            let text = all
+                .iter()
+                .find_map(|w| w.clone().downcast::<gtk::TextView>().ok())
+                .ok_or("no message box")?;
+            ensure(
+                all.iter().any(|w| w.is::<gtk::CheckButton>()),
+                "no system-details checkbox",
+            )?;
+            let review = button_labelled(dialog.upcast_ref(), "Review feedback")
+                .ok_or("no Review button")?;
+            // Empty draft must be refused: no review window opens.
+            entry.set_text("");
+            text.buffer().set_text("");
+            review.emit_clicked();
+            ensure(
+                extra_window(ui).is_none(),
+                "an empty draft opened a review window",
+            )?;
+            // A valid draft opens the review window (never the email app).
+            entry.set_text("Self-test subject");
+            text.buffer().set_text("Self-test message body.");
+            review.emit_clicked();
+            Ok(Outcome::Pass)
+        },
+    ));
     steps.push(step2(
         "dialog: valid feedback opens a review window (email is not sent)",
         |_, _| Ok(Outcome::Pass),
@@ -403,69 +486,108 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
     steps.push(review_step("balanced", 2));
 
     // ---- customize ----------------------------------------------------------------------
-    steps.push(step("customize: Light theme restyles and is saved", |ui, _| {
-        ui.nav[6].emit_clicked();
-        toggle_labelled(ui.content.upcast_ref(), "Light").ok_or("no Light button")?.set_active(true);
-        ensure(!adw::StyleManager::default().is_dark(), "still dark after choosing Light")?;
-        let saved = read(&config_file("appearance.json")?);
-        ensure(saved.contains("\"theme\": \"light\""), "appearance.json does not say light")
-    }));
-    steps.push(step("customize: Dark theme restyles and is saved", |ui, _| {
-        ui.nav[6].emit_clicked();
-        toggle_labelled(ui.content.upcast_ref(), "Dark").ok_or("no Dark button")?.set_active(true);
-        ensure(adw::StyleManager::default().is_dark(), "not dark after choosing Dark")?;
-        let saved = read(&config_file("appearance.json")?);
-        ensure(saved.contains("\"theme\": \"dark\""), "appearance.json does not say dark")
-    }));
-    steps.push(step("customize: Custom accent is stored beside appearance.json", |ui, _| {
-        ui.nav[6].emit_clicked();
-        toggle_labelled(ui.content.upcast_ref(), "Custom accent")
-            .ok_or("no Custom accent button")?
-            .set_active(true);
-        ensure(
-            read(&config_file("accent-source")?).trim() == "custom",
-            "accent-source is not 'custom'",
-        )?;
-        ensure(
-            !read(&config_file("appearance.json")?).contains("accent_source"),
-            "appearance.json carries accent_source (older builds would reject it)",
-        )?;
-        let dropdown = descendants(ui.content.upcast_ref())
-            .into_iter()
-            .find_map(|w| w.downcast::<gtk::DropDown>().ok())
-            .ok_or("no preset dropdown")?;
-        ensure(dropdown.is_sensitive(), "presets are disabled in Custom mode")?;
-        dropdown.set_selected(1);
-        ensure(
-            read(&config_file("appearance.json")?).to_lowercase().contains("#2875d9"),
-            "preset 'Blue' was not saved",
-        )
-    }));
-    steps.push(step("customize: System accent disables the custom controls", |ui, _| {
-        ui.nav[6].emit_clicked();
-        toggle_labelled(ui.content.upcast_ref(), "System accent")
-            .ok_or("no System accent button")?
-            .set_active(true);
-        ensure(
-            read(&config_file("accent-source")?).trim() == "system",
-            "accent-source is not 'system'",
-        )?;
-        let dropdown = descendants(ui.content.upcast_ref())
-            .into_iter()
-            .find_map(|w| w.downcast::<gtk::DropDown>().ok())
-            .ok_or("no preset dropdown")?;
-        ensure(!dropdown.is_sensitive(), "presets stay enabled in System mode")
-    }));
-    steps.push(step("customize: Restore default appearance resets everything", |ui, _| {
-        ui.nav[6].emit_clicked();
-        button_labelled(ui.content.upcast_ref(), "Restore default appearance")
-            .ok_or("no Restore button")?
-            .emit_clicked();
-        ensure(
-            *ui.appearance.borrow() == appearance::Appearance::default(),
-            "appearance is not the default after Restore",
-        )
-    }));
+    steps.push(step(
+        "customize: Light theme restyles and is saved",
+        |ui, _| {
+            ui.nav[6].emit_clicked();
+            toggle_labelled(ui.content.upcast_ref(), "Light")
+                .ok_or("no Light button")?
+                .set_active(true);
+            ensure(
+                !adw::StyleManager::default().is_dark(),
+                "still dark after choosing Light",
+            )?;
+            let saved = read(&config_file("appearance.json")?);
+            ensure(
+                saved.contains("\"theme\": \"light\""),
+                "appearance.json does not say light",
+            )
+        },
+    ));
+    steps.push(step(
+        "customize: Dark theme restyles and is saved",
+        |ui, _| {
+            ui.nav[6].emit_clicked();
+            toggle_labelled(ui.content.upcast_ref(), "Dark")
+                .ok_or("no Dark button")?
+                .set_active(true);
+            ensure(
+                adw::StyleManager::default().is_dark(),
+                "not dark after choosing Dark",
+            )?;
+            let saved = read(&config_file("appearance.json")?);
+            ensure(
+                saved.contains("\"theme\": \"dark\""),
+                "appearance.json does not say dark",
+            )
+        },
+    ));
+    steps.push(step(
+        "customize: Custom accent is stored beside appearance.json",
+        |ui, _| {
+            ui.nav[6].emit_clicked();
+            toggle_labelled(ui.content.upcast_ref(), "Custom accent")
+                .ok_or("no Custom accent button")?
+                .set_active(true);
+            ensure(
+                read(&config_file("accent-source")?).trim() == "custom",
+                "accent-source is not 'custom'",
+            )?;
+            ensure(
+                !read(&config_file("appearance.json")?).contains("accent_source"),
+                "appearance.json carries accent_source (older builds would reject it)",
+            )?;
+            let dropdown = descendants(ui.content.upcast_ref())
+                .into_iter()
+                .find_map(|w| w.downcast::<gtk::DropDown>().ok())
+                .ok_or("no preset dropdown")?;
+            ensure(
+                dropdown.is_sensitive(),
+                "presets are disabled in Custom mode",
+            )?;
+            dropdown.set_selected(1);
+            ensure(
+                read(&config_file("appearance.json")?)
+                    .to_lowercase()
+                    .contains("#2875d9"),
+                "preset 'Blue' was not saved",
+            )
+        },
+    ));
+    steps.push(step(
+        "customize: System accent disables the custom controls",
+        |ui, _| {
+            ui.nav[6].emit_clicked();
+            toggle_labelled(ui.content.upcast_ref(), "System accent")
+                .ok_or("no System accent button")?
+                .set_active(true);
+            ensure(
+                read(&config_file("accent-source")?).trim() == "system",
+                "accent-source is not 'system'",
+            )?;
+            let dropdown = descendants(ui.content.upcast_ref())
+                .into_iter()
+                .find_map(|w| w.downcast::<gtk::DropDown>().ok())
+                .ok_or("no preset dropdown")?;
+            ensure(
+                !dropdown.is_sensitive(),
+                "presets stay enabled in System mode",
+            )
+        },
+    ));
+    steps.push(step(
+        "customize: Restore default appearance resets everything",
+        |ui, _| {
+            ui.nav[6].emit_clicked();
+            button_labelled(ui.content.upcast_ref(), "Restore default appearance")
+                .ok_or("no Restore button")?
+                .emit_clicked();
+            ensure(
+                *ui.appearance.borrow() == appearance::Appearance::default(),
+                "appearance is not the default after Restore",
+            )
+        },
+    ));
 
     // ---- preferences --------------------------------------------------------------------
     steps.push(step2(
@@ -501,20 +623,26 @@ pub fn run(ui: Rc<Ui>, handles: Handles) {
             if ui.window.width() > 600 {
                 return Ok(Outcome::Skip("compositor did not resize the window".into()));
             }
-            ensure(h.split.is_collapsed(), "split view is not collapsed at 480px")?;
+            ensure(
+                h.split.is_collapsed(),
+                "split view is not collapsed at 480px",
+            )?;
             ensure(h.split.has_css_class("compact"), "compact class missing")
         },
     ));
-    steps.push(step("compact: choosing a page shows it; back returns to the list", |ui, h| {
-        if !h.split.is_collapsed() {
-            return Ok(Outcome::Skip("not collapsed".into()));
-        }
-        h.split.set_show_content(false);
-        ui.nav[1].emit_clicked();
-        ensure(h.split.shows_content(), "page did not open")?;
-        h.split.set_show_content(false);
-        ensure(!h.split.shows_content(), "back did not return to the list")
-    }));
+    steps.push(step(
+        "compact: choosing a page shows it; back returns to the list",
+        |ui, h| {
+            if !h.split.is_collapsed() {
+                return Ok(Outcome::Skip("not collapsed".into()));
+            }
+            h.split.set_show_content(false);
+            ui.nav[1].emit_clicked();
+            ensure(h.split.shows_content(), "page did not open")?;
+            h.split.set_show_content(false);
+            ensure(!h.split.shows_content(), "back did not return to the list")
+        },
+    ));
     steps.push(step2(
         "compact: wide window restores the two-pane layout",
         |ui, _| {

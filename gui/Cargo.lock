@@ -721,7 +721,7 @@ dependencies = [
 
 [[package]]
 name = "thinkhub"
-version = "0.5.1"
+version = "0.6.1"
 dependencies = [
  "gtk4",
  "libadwaita",
@@ -733,7 +733,7 @@ dependencies = [
 
 [[package]]
 name = "thinkpad-dashboard"
-version = "0.5.1"
+version = "0.6.1"
 dependencies = [
  "anyhow",
  "libc",

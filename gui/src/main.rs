@@ -1,8 +1,10 @@
 //! Unprivileged native frontend. All mutations go through the installed CLI.
 mod appearance;
 mod feedback;
+mod plain;
 mod selftest;
 mod shots;
+mod staged;
 use adw::prelude::*;
 use gtk::{gio, glib};
 use serde_json::{json, Value};
@@ -43,6 +45,8 @@ const PAGES: [&str; 8] = [
     "Feedback",
 ];
 type Binding = (gtk::Label, Box<dyn Fn(&Value) -> String>);
+/// Work to run after a page or dialog decision, given the app state.
+type Continuation = Rc<dyn Fn(&Rc<Ui>)>;
 
 enum Event {
     Status(Result<Value, String>),
@@ -50,6 +54,9 @@ enum Event {
     Finished(String, Result<String, String>),
     BiosPlan(Result<BiosPlan, String>),
     BiosFinished(Result<String, String>),
+    BatteryStep(Result<String, String>),
+    BiosRead(Result<Value, String>),
+    ReportReady(Result<String, String>),
 }
 
 struct Ui {
@@ -73,6 +80,21 @@ struct Ui {
     tx: mpsc::Sender<Event>,
     nav: Vec<gtk::Button>,
     content_page: adw::NavigationPage,
+    // Battery edits waiting for Apply, the commands still to run, and what to do after they succeed.
+    pending: RefCell<staged::Pending>,
+    battery_queue: RefCell<std::collections::VecDeque<Vec<String>>>,
+    battery_after: RefCell<Option<Box<dyn Fn()>>>,
+    apply_bar: gtk::ActionBar,
+    apply_btn: gtk::Button,
+    apply_hint: gtk::Label,
+    // Set while the widgets are changed by code, so that does not count as a user edit.
+    syncing: Cell<bool>,
+    rerender_on_status: Cell<bool>,
+    low_notified: Cell<bool>,
+    full_notified: Cell<bool>,
+    last_percent: Cell<Option<f64>>,
+    // BIOS values read with administrator approval; None until the user asks.
+    bios_values: RefCell<Option<Value>>,
 }
 
 fn main() -> glib::ExitCode {
@@ -272,6 +294,17 @@ fn build(app: &adw::Application) {
     let content_toolbar = adw::ToolbarView::new();
     content_toolbar.add_top_bar(&content_header);
     content_toolbar.set_content(Some(&scroll));
+    // Battery edits are applied from here, bottom right, and only on the Batteries page.
+    let apply_btn = gtk::Button::with_label("Apply");
+    apply_btn.add_css_class("suggested-action");
+    apply_btn.set_sensitive(false);
+    let apply_hint = gtk::Label::new(None);
+    apply_hint.add_css_class("dim-label");
+    let apply_bar = gtk::ActionBar::new();
+    apply_bar.pack_start(&apply_hint);
+    apply_bar.pack_end(&apply_btn);
+    apply_bar.set_visible(false);
+    content_toolbar.add_bottom_bar(&apply_bar);
     content_toolbar.add_bottom_bar(&status_bar);
     let content_page = adw::NavigationPage::new(&content_toolbar, PAGES[0]);
     let sidebar_page = adw::NavigationPage::new(&side_toolbar, "ThinkHub");
@@ -328,10 +361,42 @@ fn build(app: &adw::Application) {
         tx,
         nav,
         content_page,
+        pending: RefCell::new(Default::default()),
+        battery_queue: RefCell::new(std::collections::VecDeque::new()),
+        battery_after: RefCell::new(None),
+        apply_bar: apply_bar.clone(),
+        apply_btn: apply_btn.clone(),
+        apply_hint: apply_hint.clone(),
+        syncing: Cell::new(false),
+        rerender_on_status: Cell::new(false),
+        low_notified: Cell::new(false),
+        full_notified: Cell::new(false),
+        last_percent: Cell::new(None),
+        bios_values: RefCell::new(None),
     });
     let weak = Rc::downgrade(&ui);
-    ui.window.connect_close_request(move |_|{
-        if let Some(ui)=weak.upgrade(){if ui.bios_installing.get(){ui.dialog("BIOS preparation in progress","Wait for fwupd to finish. Keep AC connected and do not power off or suspend the computer.",None);return glib::Propagation::Stop;}}
+    ui.apply_btn.connect_clicked(move |_| {
+        if let Some(ui) = weak.upgrade() {
+            ui.apply_battery(None);
+        }
+    });
+    let weak = Rc::downgrade(&ui);
+    ui.window.connect_close_request(move |window| {
+        if let Some(ui) = weak.upgrade() {
+            if ui.bios_installing.get() {
+                ui.dialog("BIOS preparation in progress", "Wait for fwupd to finish. Keep AC connected and do not power off or suspend the computer.", None);
+                return glib::Propagation::Stop;
+            }
+            if ui.pending.borrow().is_dirty() {
+                let window = window.downgrade();
+                ui.ask_unapplied(Rc::new(move |_: &Rc<Ui>| {
+                    if let Some(window) = window.upgrade() {
+                        window.close();
+                    }
+                }));
+                return glib::Propagation::Stop;
+            }
+        }
         glib::Propagation::Proceed
     });
     for (i, b) in ui.nav.iter().enumerate() {
@@ -340,11 +405,16 @@ fn build(app: &adw::Application) {
         let scroll = scroll.clone();
         b.connect_clicked(move |_| {
             if let Some(ui) = weak.upgrade() {
-                ui.page.set(i);
-                ui.render();
-                // A new page starts at the top, as in GNOME Settings.
-                scroll.vadjustment().set_value(0.0);
-                split.set_show_content(true);
+                let split = split.clone();
+                let scroll = scroll.clone();
+                let go: Continuation = Rc::new(move |ui: &Rc<Ui>| {
+                    ui.page.set(i);
+                    ui.render();
+                    // A new page starts at the top, as in GNOME Settings.
+                    scroll.vadjustment().set_value(0.0);
+                    split.set_show_content(true);
+                });
+                ui.leave_battery_then(i, go);
             }
         });
     }
@@ -485,7 +555,8 @@ fn build(app: &adw::Application) {
                         ui.window.width() as f64,
                         ui.window.height() as f64,
                     );
-                    if let (Some(node), Some(renderer)) = (snapshot.to_node(), ui.window.renderer()) {
+                    if let (Some(node), Some(renderer)) = (snapshot.to_node(), ui.window.renderer())
+                    {
                         let _ = std::fs::create_dir_all(&directory);
                         let _ = renderer
                             .render_texture(&node, None)
@@ -602,6 +673,7 @@ fn build(app: &adw::Application) {
 }
 
 /// Inline field captions such as "Start %" must stay on one line.
+#[allow(dead_code)]
 fn short_label(text: &str) -> gtk::Label {
     let l = label(text, "muted");
     l.set_wrap(false);
@@ -672,7 +744,11 @@ fn show_about(parent: &adw::ApplicationWindow) {
     let list = gtk::ListBox::new();
     list.add_css_class("boxed-list");
     list.set_selection_mode(gtk::SelectionMode::None);
-    let author = about_row("Author", "marioyordanov20039-debug", "adw-external-link-symbolic");
+    let author = about_row(
+        "Author",
+        "marioyordanov20039-debug",
+        "adw-external-link-symbolic",
+    );
     author.connect_activated(|_| open_link(AUTHOR_URL));
     list.append(&author);
     let license = about_row("License", "MIT", "adw-external-link-symbolic");
@@ -1017,7 +1093,11 @@ impl Ui {
                 *self.data.borrow_mut() = v;
                 self.healthy.set(true);
                 self.scanning.set(false);
-                if !self.loaded.replace(true) || topology_changed {
+                self.notify_battery(&self.data.borrow());
+                if !self.loaded.replace(true)
+                    || topology_changed
+                    || self.rerender_on_status.replace(false)
+                {
                     self.render();
                 }
                 let data = self.data.borrow();
@@ -1025,15 +1105,52 @@ impl Ui {
                     label.set_text(&format(&data));
                 }
                 if !self.busy.get() {
-                    self.status.set_text("Live local data · refreshes every 5 seconds · changes require an explicit action");
+                    self.set_status("Live local data · refreshes every 5 seconds · changes require an explicit action", false);
                 }
             }
             Event::Status(Err(e)) => {
                 self.healthy.set(false);
                 self.scanning.set(false);
-                self.status.set_text(&format!(
-                    "Live data unavailable; displayed values may be stale. {e}"
-                ));
+                self.set_status(
+                    &format!("Live data unavailable; displayed values may be stale. {e}"),
+                    true,
+                );
+            }
+            Event::BatteryStep(result) => {
+                self.busy.set(false);
+                match result {
+                    Ok(_) => self.run_next_battery(),
+                    Err(e) => {
+                        // Keep the staged edits so the user can fix the cause and press Apply again.
+                        self.battery_queue.borrow_mut().clear();
+                        self.battery_after.replace(None);
+                        self.set_status(&plain::friendly_error(&e), true);
+                        self.update_apply_bar();
+                    }
+                }
+            }
+            Event::BiosRead(result) => {
+                self.busy.set(false);
+                match result {
+                    Ok(values) => {
+                        self.bios_values.replace(Some(values));
+                        self.set_status(
+                            "BIOS values read. They show until you close the app.",
+                            false,
+                        );
+                        if self.page.get() == 4 {
+                            self.render();
+                        }
+                    }
+                    Err(e) => self.set_status(&plain::friendly_error(&e), true),
+                }
+            }
+            Event::ReportReady(result) => {
+                self.busy.set(false);
+                match result {
+                    Ok(json) => self.save_report(json),
+                    Err(e) => self.set_status(&plain::friendly_error(&e), true),
+                }
             }
             Event::Plan(request, result) => {
                 self.busy.set(false);
@@ -1065,7 +1182,9 @@ impl Ui {
                         };
                         self.dialog(&title, &message, None);
                     }
-                    Err(e) => self.dialog("Action did not complete", &e, None),
+                    Err(e) => {
+                        self.dialog("Action did not complete", &plain::friendly_error(&e), None)
+                    }
                 }
                 self.refresh();
             }
@@ -1149,6 +1268,339 @@ impl Ui {
             4 => self.firmware(&v),
             _ => self.preferences(&v),
         }
+        self.update_apply_bar();
+    }
+    fn set_status(&self, text: &str, error: bool) {
+        self.status.set_text(text);
+        if error {
+            self.status.add_css_class("error");
+        } else {
+            self.status.remove_css_class("error");
+        }
+    }
+    fn update_apply_bar(&self) {
+        let dirty = self.pending.borrow().is_dirty();
+        self.apply_bar.set_visible(self.page.get() == 1);
+        self.apply_btn.set_sensitive(dirty && !self.busy.get());
+        self.apply_hint
+            .set_text(if dirty { "Changes not applied yet" } else { "" });
+    }
+    /// Runs `go` now, or first asks what to do with unapplied battery edits when leaving that page.
+    fn leave_battery_then(self: &Rc<Self>, target: usize, go: Continuation) {
+        if self.page.get() == 1 && target != 1 && self.pending.borrow().is_dirty() {
+            self.ask_unapplied(go);
+        } else {
+            go(self);
+        }
+    }
+    /// The "Apply Settings" question: apply, discard, or cancel. `then` runs once the choice is done.
+    fn ask_unapplied(self: &Rc<Self>, then: Continuation) {
+        let dialog = adw::AlertDialog::new(
+            Some("Apply Settings"),
+            Some("The current page has unsaved changes. Apply the changes or discard them?"),
+        );
+        dialog.add_responses(&[
+            ("cancel", "Cancel"),
+            ("discard", "Discard"),
+            ("apply", "Apply"),
+        ]);
+        dialog.set_response_appearance("discard", adw::ResponseAppearance::Destructive);
+        dialog.set_response_appearance("apply", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("apply"));
+        dialog.set_close_response("cancel");
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(ui) = weak.upgrade() else { return };
+            match response {
+                "apply" => {
+                    let weak_then = Rc::downgrade(&ui);
+                    let then = then.clone();
+                    ui.apply_battery(Some(Box::new(move || {
+                        if let Some(ui) = weak_then.upgrade() {
+                            then(&ui);
+                        }
+                    })));
+                }
+                "discard" => {
+                    ui.pending.replace(Default::default());
+                    ui.update_apply_bar();
+                    then(&ui);
+                }
+                _ => {}
+            }
+        });
+        dialog.present(Some(&self.window));
+    }
+    /// Confirms the staged battery commands, then runs them one by one. `after` runs on success.
+    fn apply_battery(self: &Rc<Self>, after: Option<Box<dyn Fn()>>) {
+        let steps = staged::plan(&self.pending.borrow());
+        if steps.is_empty() {
+            if let Some(after) = after {
+                after();
+            }
+            return;
+        }
+        let body = format!(
+            "{}\n\nYour system will ask for administrator approval for each change.",
+            steps
+                .iter()
+                .map(|s| s.summary.as_str())
+                .collect::<Vec<_>>()
+                .join("\n")
+        );
+        let dialog = adw::AlertDialog::new(Some("Apply battery settings?"), Some(&body));
+        dialog.add_responses(&[("cancel", "Cancel"), ("apply", "Apply")]);
+        dialog.set_response_appearance("apply", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("apply"));
+        dialog.set_close_response("cancel");
+        self.battery_after.replace(after);
+        let weak = Rc::downgrade(self);
+        dialog.connect_response(None, move |_, response| {
+            let Some(ui) = weak.upgrade() else { return };
+            if response == "apply" {
+                ui.battery_queue
+                    .replace(steps.iter().map(|s| s.args.clone()).collect());
+                ui.run_next_battery();
+            } else {
+                ui.battery_after.replace(None);
+            }
+        });
+        dialog.present(Some(&self.window));
+    }
+    fn run_next_battery(self: &Rc<Self>) {
+        let next = self.battery_queue.borrow_mut().pop_front();
+        let Some(args) = next else {
+            self.pending.replace(Default::default());
+            // The new values arrive with the next reading; redraw the editors then.
+            self.rerender_on_status.set(true);
+            self.set_status("Done. The battery page shows the new values.", false);
+            self.update_apply_bar();
+            self.refresh();
+            let after = self.battery_after.take();
+            if let Some(after) = after {
+                after();
+            }
+            return;
+        };
+        if self.busy.replace(true) {
+            return;
+        }
+        self.set_status("Working…", false);
+        self.update_apply_bar();
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let _ = tx.send(Event::BatteryStep(command(&args, true)));
+        });
+    }
+    fn limit_handler(
+        self: &Rc<Self>,
+        id: &str,
+        from: (u8, u8),
+        start: &gtk::Scale,
+        end: &gtk::Scale,
+        summary: &gtk::Label,
+    ) -> impl Fn(&gtk::Scale) + 'static {
+        let weak = Rc::downgrade(self);
+        let id = id.to_owned();
+        let (start, end, summary) = (start.clone(), end.clone(), summary.clone());
+        move |_| {
+            if let Some(ui) = weak.upgrade() {
+                ui.limits_changed(&id, from, &start, &end, &summary);
+            }
+        }
+    }
+    /// Snaps both handles to 5% steps, keeps the 5% gap, and stages the result.
+    fn limits_changed(
+        &self,
+        id: &str,
+        from: (u8, u8),
+        start: &gtk::Scale,
+        end: &gtk::Scale,
+        summary: &gtk::Label,
+    ) {
+        if self.syncing.get() {
+            return;
+        }
+        let snap = |value: f64| ((value / 5.0).round() * 5.0).clamp(0.0, 100.0) as u8;
+        let (s, e) = staged::clamp(snap(start.value()), snap(end.value()));
+        self.syncing.set(true);
+        start.set_value(f64::from(s));
+        end.set_value(f64::from(e));
+        self.syncing.set(false);
+        summary.set_text(&limit_text(s, e));
+        staged::stage_range(&mut self.pending.borrow_mut(), id, from, s, e);
+        self.update_apply_bar();
+    }
+    fn charge_limit_editor(
+        self: &Rc<Self>,
+        card: &gtk::Box,
+        id: &str,
+        from: (u8, u8),
+        staged_range: Option<&staged::Range>,
+    ) {
+        let (start, end) = staged_range.map_or(from, |r| (r.start, r.end));
+        let summary = label(&limit_text(start, end), "dim-label");
+        let start_scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 5.0);
+        let end_scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 5.0);
+        for scale in [&start_scale, &end_scale] {
+            scale.set_digits(0);
+            // The numbers are in the sentence above the handles; the marks show the scale.
+            scale.set_draw_value(false);
+            scale.set_hexpand(true);
+            // A mark every 10%, as on the Qt bar.
+            for mark in (0..=100).step_by(10) {
+                scale.add_mark(
+                    f64::from(mark),
+                    gtk::PositionType::Bottom,
+                    Some(&mark.to_string()),
+                );
+            }
+        }
+        self.syncing.set(true);
+        start_scale.set_value(f64::from(start));
+        end_scale.set_value(f64::from(end));
+        self.syncing.set(false);
+        start_scale.connect_value_changed(self.limit_handler(
+            id,
+            from,
+            &start_scale,
+            &end_scale,
+            &summary,
+        ));
+        end_scale.connect_value_changed(self.limit_handler(
+            id,
+            from,
+            &start_scale,
+            &end_scale,
+            &summary,
+        ));
+        let editor = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        editor.append(&label("Charge limit", "muted"));
+        editor.append(&label("Start charging below", "dim-label"));
+        editor.append(&start_scale);
+        editor.append(&label("Stop charging at", "dim-label"));
+        editor.append(&end_scale);
+        editor.append(&summary);
+        editor.append(&label(
+            "Lower values reduce wear. Drag the handles, then press Apply.",
+            "muted",
+        ));
+        card.append(&editor);
+    }
+    fn charging_mode_editor(
+        self: &Rc<Self>,
+        card: &gtk::Box,
+        id: &str,
+        current: &str,
+        staged_mode: Option<&staged::Mode>,
+    ) {
+        let options = ["auto", "inhibit-charge"];
+        let labels: Vec<String> = options
+            .iter()
+            .map(|m| plain::charge_mode_label(m))
+            .collect();
+        let refs: Vec<&str> = labels.iter().map(String::as_str).collect();
+        let dropdown = gtk::DropDown::from_strings(&refs);
+        let shown = staged_mode.map_or(current, |m| m.value.as_str());
+        dropdown.set_selected(options.iter().position(|o| *o == shown).unwrap_or(0) as u32);
+        let row = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        row.append(&label("Charging mode", "muted"));
+        row.append(&dropdown);
+        row.append(&label(
+            "Normal charges as usual. Paused stops charging while the charger is connected.",
+            "muted",
+        ));
+        card.append(&row);
+        let weak = Rc::downgrade(self);
+        let id = id.to_owned();
+        let current = current.to_owned();
+        dropdown.connect_selected_notify(move |d| {
+            let Some(ui) = weak.upgrade() else { return };
+            if ui.syncing.get() {
+                return;
+            }
+            let value = options[d.selected() as usize];
+            staged::stage_mode(&mut ui.pending.borrow_mut(), &id, &current, value);
+            ui.update_apply_bar();
+        });
+    }
+    fn notify_battery(&self, v: &Value) {
+        let Some(percent) = v["hardware"]["battery_overview"]["percent"].as_f64() else {
+            return;
+        };
+        let external = list(v, "/hardware/power_sources")
+            .iter()
+            .any(|p| p["online"] == true);
+        let last = self.last_percent.replace(Some(percent));
+        if !external && percent <= 15.0 && !self.low_notified.get() {
+            self.low_notified.set(true);
+            self.send_notification(
+                "Battery low",
+                &format!("Battery is at {}%. Connect the charger.", percent.round()),
+            );
+        }
+        if external || percent > 20.0 {
+            self.low_notified.set(false);
+        }
+        if external
+            && percent >= 100.0
+            && last.is_some_and(|l| l < 100.0)
+            && !self.full_notified.get()
+        {
+            self.full_notified.set(true);
+            self.send_notification("Battery fully charged", "You can unplug the charger.");
+        }
+        if !external || percent < 100.0 {
+            self.full_notified.set(false);
+        }
+    }
+    fn send_notification(&self, title: &str, body: &str) {
+        if let Some(app) = self.window.application() {
+            let notification = gio::Notification::new(title);
+            notification.set_body(Some(body));
+            app.send_notification(Some("thinkhub-battery"), &notification);
+        }
+    }
+    fn read_bios(self: &Rc<Self>) {
+        if self.busy.replace(true) {
+            return;
+        }
+        self.set_status("Waiting for administrator approval…", false);
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let result = command(
+                &["firmware".into(), "bios".into(), "--authorized".into()],
+                true,
+            )
+            .and_then(|s| serde_json::from_str::<Value>(&s).map_err(|e| e.to_string()));
+            let _ = tx.send(Event::BiosRead(result));
+        });
+    }
+    fn request_report(self: &Rc<Self>) {
+        if self.busy.replace(true) {
+            return;
+        }
+        self.set_status("Creating the report…", false);
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let _ = tx.send(Event::ReportReady(command(&["report".into()], false)));
+        });
+    }
+    fn save_report(self: &Rc<Self>, json: String) {
+        let dialog = gtk::FileDialog::new();
+        dialog.set_title("Save diagnostic report");
+        dialog.set_initial_name(Some("thinkhub-report.json"));
+        let weak = Rc::downgrade(self);
+        dialog.save(Some(&self.window), gio::Cancellable::NONE, move |result| {
+            let Some(ui) = weak.upgrade() else { return };
+            match result.ok().and_then(|file| file.path()) {
+                Some(path) => match write_private(&path, json.as_bytes()) {
+                    Ok(()) => ui.set_status("Report saved. Review it before you share it.", false),
+                    Err(e) => ui.set_status(&format!("Could not save the report: {e}"), true),
+                },
+                None => ui.set_status("Report not saved.", false),
+            }
+        });
     }
     fn card(&self, title: &str) -> gtk::Box {
         // GNOME-settings pattern: a small heading above a boxed group of rows.
@@ -1320,6 +1772,14 @@ impl Ui {
         parent.append(&button);
     }
     fn overview(&self, v: &Value) {
+        if let Some(banner) = plain::summary(v) {
+            let class = match banner.level {
+                plain::Level::Positive => "success",
+                plain::Level::Warning => "warning",
+                plain::Level::Error => "error",
+            };
+            self.content.append(&label(&banner.text, class));
+        }
         let card = self.card(&field(&v["hardware"]["system"], "model"));
         self.path(&card, "System", "/overview/os_name");
         self.path(&card, "Processor", "/overview/cpu_model");
@@ -1396,148 +1856,168 @@ impl Ui {
         self.note(&card,"Only capabilities detected on this machine are exposed. Support varies with model, firmware and kernel.");
     }
     fn batteries(self: &Rc<Self>, v: &Value) {
-        if list(v, "/hardware/batteries").is_empty() {
-            self.note(&self.card("Batteries"), "No battery was detected.");
+        let found = list(v, "/hardware/batteries");
+        if found.is_empty() {
+            self.note(
+                &self.card("Battery"),
+                "No battery was detected on this laptop.",
+            );
+            return;
         }
-        for (i, b) in list(v, "/hardware/batteries").iter().enumerate() {
+        let staged_now = self.pending.borrow().clone();
+        for (i, b) in found.iter().enumerate() {
             let id = field(b, "id");
-            let card = self.card(&format!("{id} · {}", field(b, "model")));
+            let title = if found.len() > 1 {
+                format!("Battery {}", i + 1)
+            } else {
+                "Battery".to_owned()
+            };
+            let card = self.card(&title);
             if b["present"] != true {
-                self.note(&card, "Battery is not present.");
+                self.note(&card, "This battery is not inserted.");
                 continue;
             }
             self.bound(&card, "Charge", move |v| {
+                let b = &v["hardware"]["batteries"][i];
                 format!(
                     "{} · {}",
-                    number(&v["hardware"]["batteries"][i]["percent"], "%"),
-                    field(&v["hardware"]["batteries"][i], "status")
+                    number(&b["percent"], "%"),
+                    plain::charging_state(&field(b, "status"))
                 )
             });
-            self.bound(&card, "Battery health", move |v| {
+            self.bound(&card, "Health", move |v| {
                 number(
                     &v["hardware"]["batteries"][i]["health_percent"],
-                    "% of design capacity",
+                    "% of original",
                 )
             });
             self.bound(&card, "Capacity", move |v| {
+                let b = &v["hardware"]["batteries"][i];
                 format!(
-                    "{} full / {} design",
-                    number(&v["hardware"]["batteries"][i]["energy_full_wh"], " Wh"),
-                    number(&v["hardware"]["batteries"][i]["energy_design_wh"], " Wh")
+                    "{} now, {} when new",
+                    number(&b["energy_full_wh"], " Wh"),
+                    number(&b["energy_design_wh"], " Wh")
                 )
             });
-            self.path(&card, "Cycles", &format!("/hardware/batteries/{i}/cycles"));
-            self.bound(&card, "Current thresholds", move |v| {
-                format!(
-                    "{}–{}%",
-                    field(&v["hardware"]["batteries"][i], "charge_start_percent"),
-                    field(&v["hardware"]["batteries"][i], "charge_end_percent")
-                )
+            self.bound(&card, "Charge cycles", move |v| {
+                text(&v["hardware"]["batteries"][i]["cycles"])
             });
-            if let (Some(start), Some(end)) = (
+            match (
                 b["charge_start_percent"].as_u64(),
                 b["charge_end_percent"].as_u64(),
             ) {
-                let controls = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-                let a = gtk::SpinButton::with_range(0., 99., 1.);
-                a.set_value(start as f64);
-                let z = gtk::SpinButton::with_range(1., 100., 1.);
-                z.set_value(end as f64);
-                controls.append(&short_label("Start %"));
-                controls.append(&a);
-                controls.append(&short_label("Stop %"));
-                controls.append(&z);
-                card.append(&controls);
-                let sample =
-                    json!({"kind":"battery_thresholds","battery":id,"start":start,"end":end});
-                let battery = id.clone();
-                self.preview_button(&card,v,&sample,move ||json!({"kind":"battery_thresholds","battery":battery,"start":a.value_as_int(),"end":z.value_as_int()}));
+                (Some(start), Some(end)) => {
+                    let staged = staged_now.range.as_ref().filter(|r| r.battery == id);
+                    self.charge_limit_editor(&card, &id, (start as u8, end as u8), staged);
+                }
+                _ => self.note(&card, &format!("Charge limit: {}", plain::NOT_DETECTED)),
             }
-            self.path(
-                &card,
-                "Charge mode",
-                &format!("/hardware/batteries/{i}/charge_modes/active"),
-            );
-            let modes: Vec<&str> = b["charge_modes"]["available"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .filter(|s| matches!(*s, "auto" | "inhibit-charge"))
+            let modes: Vec<String> = list(b, "/charge_modes/available")
+                .iter()
+                .filter_map(|m| m.as_str().map(str::to_owned))
                 .collect();
-            if !modes.is_empty() {
-                let dropdown = gtk::DropDown::from_strings(&modes);
-                dropdown.set_selected(
-                    modes
-                        .iter()
-                        .position(|m| Some(*m) == b["charge_modes"]["active"].as_str())
-                        .unwrap_or(0) as u32,
-                );
-                card.append(&dropdown);
-                let owned: Vec<String> = modes.iter().map(|s| s.to_string()).collect();
-                let sample = json!({"kind":"battery_charge_mode","battery":id,"mode":owned[0]});
-                self.preview_button(&card,v,&sample,move ||json!({"kind":"battery_charge_mode","battery":id,"mode":owned[dropdown.selected() as usize]}));
+            if modes.iter().any(|m| m == "auto") && modes.iter().any(|m| m == "inhibit-charge") {
+                let active = text(&b["charge_modes"]["active"]);
+                let staged = staged_now.mode.as_ref().filter(|m| m.battery == id);
+                self.charging_mode_editor(&card, &id, &active, staged);
             }
         }
     }
     fn power(self: &Rc<Self>, v: &Value) {
-        let card = self.card("Power profile");
-        self.path(&card, "Active profile", "/power/state/active");
         let profiles: Vec<String> = list(v, "/power/state/profiles")
             .iter()
             .filter_map(|p| p["id"].as_str().map(str::to_owned))
             .collect();
+        let card = self.card("Performance mode");
+        self.note(
+            &card,
+            "Controls how hard the processor works. Balanced suits everyday use.",
+        );
+        self.bound(&card, "Current mode", |v| {
+            plain::mode_name(&text(&v["power"]["state"]["active"]))
+        });
         if profiles.is_empty() {
             self.note(
                 &card,
-                &format!(
-                    "Power profile service unavailable. {}",
-                    field(&v["power"], "reason")
-                ),
+                "The power profile service is not running, so modes cannot be changed.",
             );
         }
-        let profile_group = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        profile_group.add_css_class("linked");
-        profile_group.set_halign(gtk::Align::Start);
-        let has_profiles = !profiles.is_empty();
+        let group = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        group.add_css_class("linked");
+        group.set_halign(gtk::Align::Start);
         for profile in profiles {
-            let b = gtk::Button::with_label(&profile);
+            let b = gtk::Button::with_label(&plain::mode_name(&profile));
             let weak = Rc::downgrade(self);
-            b.connect_clicked(move |_|if let Some(ui)=weak.upgrade(){ui.dialog("Change power profile",&format!("Switch to {profile}? The power service will check for active holds and policy restrictions."),Some(vec!["power".into(),"set".into(),profile.clone()]));});
-            profile_group.append(&b);
+            b.connect_clicked(move |_| {
+                if let Some(ui) = weak.upgrade() {
+                    ui.dialog(
+                        "Change performance mode",
+                        &format!(
+                            "Switch to {}? The power service will check for active holds and policy restrictions.",
+                            plain::mode_name(&profile)
+                        ),
+                        Some(vec!["power".into(), "set".into(), profile.clone()]),
+                    );
+                }
+            });
+            group.append(&b);
         }
-        if has_profiles {
-            card.append(&profile_group);
+        if !group.first_child().is_none() {
+            card.append(&group);
         }
-        self.bound(&card, "Active holds", |v| {
-            serde_json::to_string(&v["power"]["state"]["holds"]).unwrap_or_default()
-        });
-        let card = self.card("Thermals");
+        let holds = list(v, "/power/state/holds");
+        let mode_changes = if holds.is_empty() {
+            "Allowed".to_owned()
+        } else {
+            let who: Vec<&str> = holds
+                .iter()
+                .map(|h| {
+                    h["reason"]
+                        .as_str()
+                        .or(h["app_id"].as_str())
+                        .or(h["application"].as_str())
+                        .unwrap_or("a program")
+                })
+                .collect();
+            format!("Blocked by {}", who.join(", "))
+        };
+        self.row(&card, "Mode changes", &mode_changes);
+
+        let card = self.card("Temperatures and fan");
         self.note(
             &card,
-            "Cooling is monitored here. Manual fan curves are not available in this prototype.",
+            "Readings from sensors inside your ThinkPad. ThinkHub only monitors these; manual fan control is not offered yet.",
         );
         for (i, s) in list(v, "/hardware/sensors").iter().enumerate() {
-            if s["driver"] == "thinkpad"
-                && s["label"].as_str().is_some_and(|n| n.starts_with("temp"))
+            let driver = field(s, "driver");
+            let label_text = field(s, "label");
+            let unit = field(s, "unit");
+            if driver == "thinkpad"
+                && label_text.starts_with("temp")
                 && s["value"].as_f64() == Some(0.)
             {
                 continue;
             }
-            let name = format!("{} · {}", field(s, "driver"), field(s, "label"));
-            let unit = field(s, "unit");
+            let (name, suffix) = if unit == "RPM" {
+                ("Cooling fan".to_owned(), " RPM".to_owned())
+            } else {
+                (plain::sensor_name(&driver, &label_text), format!(" {unit}"))
+            };
             self.bound(&card, &name, move |v| {
-                number(&v["hardware"]["sensors"][i]["value"], &format!(" {unit}"))
+                number(&v["hardware"]["sensors"][i]["value"], &suffix)
             });
         }
-        let card = self.card("Other power controllers");
-        for c in list(v, "/controllers") {
-            self.row(&card, &field(c, "unit"), &field(c, "state"));
-        }
+
+        let card = self.card("Other power tools");
         self.note(
             &card,
-            "Settings owned by another controller are blocked. This app does not stop services.",
+            "Tools such as TLP can also change power settings. Running several at once can cause conflicts. If a tool is running, ThinkHub avoids changing the settings that tool manages.",
         );
+        for c in list(v, "/controllers") {
+            let unit = field(c, "unit");
+            let name = plain::tool_name(&unit).map_or(unit.clone(), str::to_owned);
+            self.row(&card, &name, plain::tool_state(&field(c, "state")));
+        }
     }
     fn devices(self: &Rc<Self>, v: &Value) {
         let card = self.card("Connected displays");
@@ -1813,11 +2293,21 @@ impl Ui {
         let card = self.card("System firmware");
         self.path(&card, "BIOS version", "/hardware/system/bios_version");
         self.path(&card, "BIOS date", "/hardware/system/bios_date");
-        self.path(
-            &card,
-            "BIOS settings pending restart",
-            "/firmware/bios/pending_reboot",
-        );
+        self.bound(&card, "Restart needed", |v| {
+            match v["firmware"]["bios"]["pending_reboot"].as_bool() {
+                Some(true) => "Yes".to_owned(),
+                Some(false) => "No".to_owned(),
+                None => plain::NOT_DETECTED.to_owned(),
+            }
+        });
+        self.bound(&card, "BIOS password", |v| {
+            match v["firmware"]["bios"]["password_set"].as_bool() {
+                Some(true) => "Set".to_owned(),
+                Some(false) => "Not set".to_owned(),
+                None => plain::NOT_DETECTED.to_owned(),
+            }
+        });
+        self.note(&card,"ThinkHub does not handle BIOS passwords. Options are hidden or refused while one is set.");
         self.note(&card,"Read cached fwupd device and update information. Metadata freshness is unknown. This does not refresh metadata, download, flash firmware or reboot.");
         let b = gtk::Button::with_label("Read firmware update information");
         b.set_sensitive(v["firmware"]["client_installed"] == true);
@@ -1831,34 +2321,53 @@ impl Ui {
             }
         });
         card.append(&b);
-        let card = self.card("BIOS settings · read only");
-        let read = gtk::Button::with_label("Read protected BIOS information…");
+
+        let card = self.card("BIOS options");
+        self.note(&card, "Options stored in the BIOS, such as Fn key behaviour and USB charging. Reading the current values asks for your administrator password.");
+        let read = gtk::Button::with_label("Read current values…");
+        read.set_halign(gtk::Align::Start);
         read.set_sensitive(v["firmware"]["bios"]["interface_present"] == true);
         let weak = Rc::downgrade(self);
         read.connect_clicked(move |_| {
             if let Some(ui) = weak.upgrade() {
-                ui.run(
-                    "BIOS information",
-                    vec!["firmware".into(), "bios".into(), "--authorized".into()],
-                );
+                ui.read_bios();
             }
         });
         card.append(&read);
-        for s in list(v, "/firmware/bios/settings") {
-            self.row(
-                &card,
-                &field(s, "name"),
-                if s["readable"] == true {
-                    s["value"].as_str().unwrap_or("Unavailable")
-                } else {
-                    "Administrator read required"
-                },
-            );
+        let read_values = self.bios_values.borrow().clone();
+        let settings: Vec<Value> = match &read_values {
+            Some(values) => list(values, "/settings").to_vec(),
+            None => list(v, "/firmware/bios/settings").to_vec(),
+        };
+        if settings.is_empty() {
+            self.note(&card, "No BIOS options were reported.");
         }
-        self.note(
-            &card,
-            "BIOS editing is not available. Password settings are never queried.",
-        );
+        for setting in &settings {
+            let raw = field(setting, "name");
+            let name = raw
+                .chars()
+                .enumerate()
+                .flat_map(|(i, c)| {
+                    if i > 0
+                        && c.is_uppercase()
+                        && raw.chars().nth(i - 1).is_some_and(|p| p.is_lowercase())
+                    {
+                        vec![' ', c]
+                    } else {
+                        vec![c]
+                    }
+                })
+                .collect::<String>();
+            let value = if read_values.is_none() {
+                "Not read yet".to_owned()
+            } else if setting["readable"] == true {
+                text(&setting["value"])
+            } else {
+                "Needs administrator access to read".to_owned()
+            };
+            self.row(&card, &name, &value);
+        }
+        self.note(&card, "Options that can be changed are applied with the command line: thinkpad-dashboard apply. Changes take effect after a restart.");
     }
     fn set_appearance(&self, value: appearance::Appearance, feedback: &gtk::Label) {
         configure_theme(value.theme);
@@ -1875,6 +2384,7 @@ impl Ui {
             }
         }
     }
+    #[allow(deprecated)]
     fn customize(self: &Rc<Self>) {
         let current = self.appearance.borrow().clone();
         let feedback = label(
@@ -2037,89 +2547,112 @@ impl Ui {
         self.content.append(&reset);
     }
     fn preferences(self: &Rc<Self>, v: &Value) {
-        let card = self.card("Saved preferences");
-        self.note(&card,"Saving records a preference only. It does not apply hardware changes or install startup automation.");
-        card.append(&label("Preferred power profile", "muted"));
-        let profiles = ["No saved profile", "power-saver", "balanced", "performance"];
-        let profile = gtk::DropDown::from_strings(&profiles);
-        profile.set_selected(
-            profiles
-                .iter()
-                .position(|p| Some(*p) == v["preferences"]["power_profile"].as_str())
-                .unwrap_or(0) as u32,
-        );
-        card.append(&profile);
-        let mut ids = std::collections::BTreeSet::new();
-        for battery in list(v, "/hardware/batteries") {
-            if let Some(id) = battery["id"].as_str() {
-                ids.insert(id.to_owned());
+        let card = self.card("Features");
+        self.note(&card, "What ThinkHub found on this ThinkPad.");
+        let mut seen = std::collections::BTreeSet::new();
+        for c in list(v, "/hardware/capabilities") {
+            let id = field(c, "id");
+            let key = id.split(':').next().unwrap_or("").to_owned();
+            if !seen.insert(key) {
+                continue;
+            }
+            let (name, help) = plain::feature(&id);
+            let name = if name.is_empty() {
+                id.clone()
+            } else {
+                name.to_owned()
+            };
+            self.row(
+                &card,
+                &name,
+                if c["status"] == "detected" {
+                    "Available"
+                } else {
+                    "Not available"
+                },
+            );
+            if !help.is_empty() {
+                self.note(&card, help);
             }
         }
-        if let Some(saved) = v["preferences"]["battery_thresholds"].as_object() {
-            ids.extend(saved.keys().cloned());
+
+        let card = self.card("Notices");
+        self.note(
+            &card,
+            "Things ThinkHub could not read. Most of them are harmless.",
+        );
+        let notices = list(v, "/hardware/diagnostics");
+        if notices.is_empty() {
+            self.note(&card, "Everything ThinkHub checked could be read.");
         }
-        let mut editors = vec![];
-        for id in ids {
-            let enabled = gtk::CheckButton::with_label(&format!("Save charge thresholds for {id}"));
-            let saved = &v["preferences"]["battery_thresholds"][&id];
-            enabled.set_active(saved.is_object());
-            card.append(&enabled);
-            let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-            let start = gtk::SpinButton::with_range(0., 99., 1.);
-            start.set_value(saved["start"].as_f64().unwrap_or(75.));
-            let end = gtk::SpinButton::with_range(1., 100., 1.);
-            end.set_value(saved["end"].as_f64().unwrap_or(80.));
-            row.append(&short_label("Start %"));
-            row.append(&start);
-            row.append(&short_label("Stop %"));
-            row.append(&end);
-            row.set_sensitive(enabled.is_active());
-            let weak = row.downgrade();
-            enabled.connect_toggled(move |b| {
-                if let Some(row) = weak.upgrade() {
-                    row.set_sensitive(b.is_active());
-                }
-            });
-            card.append(&row);
-            editors.push((id, enabled, start, end));
+        for (i, d) in notices.iter().enumerate() {
+            let t = text(d);
+            match t.strip_prefix("Cannot read sensor ") {
+                Some(sensor) => self.row(&card, "Sensor not readable", sensor),
+                None => self.row(&card, &format!("Notice {}", i + 1), &t),
+            }
         }
-        let b = gtk::Button::with_label("Save preferences");
+
+        let card = self.card("Your saved settings");
+        self.note(
+            &card,
+            "Preferences you saved in ThinkHub. They are not applied to the laptop automatically.",
+        );
+        if let Some(error) = v["preferences_error"].as_str() {
+            self.note(
+                &card,
+                &format!("Your saved settings could not be read: {error}"),
+            );
+        } else {
+            let limit = v["preferences"]["battery_thresholds"]
+                .as_object()
+                .and_then(|m| m.iter().next())
+                .map(|(id, t)| {
+                    format!(
+                        "{id}: start {}%, stop {}%",
+                        t["start"].as_u64().unwrap_or(0),
+                        t["end"].as_u64().unwrap_or(0)
+                    )
+                })
+                .unwrap_or_else(|| "Not set".to_owned());
+            self.row(&card, "Battery charge limit", &limit);
+            let profile = match v["preferences"]["power_profile"].as_str() {
+                Some(p) => plain::mode_name(p),
+                None => "Not set".to_owned(),
+            };
+            self.row(&card, "Preferred performance mode", &profile);
+        }
+
+        let card = self.card("Share with support");
+        self.note(&card, "Save a report to review before sending. It includes your model, software versions and sensor readings. Names of programs that hold power modes are removed.");
+        let b = gtk::Button::with_label("Save report…");
         b.set_halign(gtk::Align::Start);
         let weak = Rc::downgrade(self);
         b.connect_clicked(move |_| {
             if let Some(ui) = weak.upgrade() {
-                let selected=profile.selected() as usize;
-                let power=if selected==0 {Value::Null} else {json!(profiles[selected])};
-                let mut thresholds=serde_json::Map::new();
-                for (id,enabled,start,end) in &editors {if enabled.is_active(){thresholds.insert(id.clone(),json!({"start":start.value_as_int(),"end":end.value_as_int()}));}}
-                let value=json!({"schema_version":1,"power_profile":power,"battery_thresholds":thresholds}).to_string();
-                ui.run(
-                    "Preferences saved",
-                    vec!["settings".into(), "save".into(), value],
-                );
+                ui.request_report();
             }
         });
         card.append(&b);
-        if !v["preferences_error"].is_null() {
-            self.note(&card, &field(v, "preferences_error"));
-        }
-        let card = self.card("Detected capabilities");
-        for c in list(v, "/hardware/capabilities") {
-            self.row(
-                &card,
-                &field(c, "id"),
-                &format!("{} · {}", field(c, "status"), field(c, "reason")),
-            );
-        }
-        let card = self.card("Diagnostics");
-        for s in list(v, "/hardware/diagnostics")
-            .iter()
-            .chain(list(v, "/desktop/diagnostics"))
-        {
-            self.note(&card, &text(s));
-        }
-        self.note(&card,"This is an early public preview. Feature support varies by model, kernel and firmware. Use Feedback to report your experience.");
     }
+}
+
+/// "Start charging below X%, stop at Y%", the same sentence the Qt app shows.
+fn limit_text(start: u8, end: u8) -> String {
+    format!("Start charging below {start}%, stop at {end}%")
+}
+
+/// Writes a file that only the owner can read, for reports that describe the machine.
+fn write_private(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o600)
+        .open(path)?;
+    file.write_all(bytes)
 }
 
 fn topology(v: &Value) -> Value {
