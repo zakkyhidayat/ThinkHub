@@ -54,21 +54,23 @@ QT_QPA_PLATFORM=offscreen THINKHUB_QT_CAPTURE_DIR=/abs/output/dir ./qt/build/thi
 
 ## Pages and shortcuts
 
-Quick Settings, Batteries, Power & Thermals, Display & Monitor, Mouse & Keyboard,
-About this System, Firmware, Diagnostics. `Alt+1`…`Alt+8` switch pages, `Ctrl+F` searches, `F5`
-refreshes, `Ctrl+W` closes and `Ctrl+Q` quits.
+Home, Battery, Performance & Temperature, Screen & Input, About This ThinkPad, BIOS & Updates,
+Health Check. `Alt+1`…`Alt+7` switch pages, `Ctrl+F` searches, `F5` refreshes, `Ctrl+W` closes
+and `Ctrl+Q` quits.
 
-Colours, theme and accent follow the desktop.
+Battery settings (charge limit, charging mode) are staged. **Apply** confirms them and asks for
+administrator approval. Leaving the page with unapplied changes asks you to apply, discard, or cancel.
+Performance mode changes ask for confirmation first and then for administrator approval.
+
+Colours, theme and accent follow the desktop. Saved preferences are stored in ThinkHub only and are
+never applied to the laptop automatically.
 
 ## What is not in the Qt version yet
 
-This version is read-only. The following GTK features are not ported:
-
-- Battery charge thresholds and charge modes (preview and apply)
-- Power-profile switching and the reversible power test
 - Backlight and keyboard-light controls, TrackPoint settings
 - BIOS update checks and guarded preparation (fwupd)
-- Send Feedback dialog, compact narrow layout, theme and accent choice
+- Send Feedback dialog, compact narrow layout, custom accent colours
+- Writing BIOS options from the GUI (the CLI can change choice-based options)
 
-Hardware changes stay available through the GTK app and the `thinkpad-dashboard` CLI, which
-require a fresh preview, validation and administrator authorization.
+Hardware changes that are not listed above stay available through the GTK app and the
+`thinkpad-dashboard` CLI, which require a fresh preview, validation and administrator authorization.

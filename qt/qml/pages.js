@@ -247,7 +247,7 @@ function batteries(s) {
             row("Health", measure(b.health_percent, "% of original"), "How much charge it can hold compared with when it was new. Below 80% means it is wearing out."),
             row("Capacity", measure(b.energy_full_wh, " Wh") + " now, " + measure(b.energy_design_wh, " Wh") + " when new", "The maximum charge the battery can hold."),
             row("Charge cycles", typeof b.cycles === "number" ? String(b.cycles) : NA, "How many full charges it has been through. Many batteries are rated for around 1000."),
-            row("Charge limit", limit, "Charging starts below the first value and stops at the second. Drag a slider, then confirm. Lower values reduce wear.", rangeSlider(b)),
+            row("Charge limit", limit, "Charging starts again below the first handle and stops at the second. Drag the handles, then press Apply.", rangeSlider(b)),
             row("Charging mode", has(mode) ? (chargeModes[mode] || mode) : NA, "Normal charges as usual. Paused stops charging while the charger is connected.", chargeModeChoice(b))
         ])
     })
