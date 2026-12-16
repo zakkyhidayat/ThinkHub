@@ -38,6 +38,7 @@ PlasmoidItem {
     property int pendingProfile: -1
     property int pendingStart: -1
     property int pendingEnd: -1
+    property bool syncingRange: false
     property int pendingMode: -1
     property bool awaitingStatus: false
 
@@ -451,6 +452,21 @@ PlasmoidItem {
         implicitWidth: Kirigami.Units.gridUnit * 22
         implicitHeight: body.implicitHeight + Kirigami.Units.largeSpacing * 2
 
+        // Puts the charge limit handles back on the laptop's values, without treating it as a user change.
+        function syncRange() {
+            root.syncingRange = true
+            rangeSlider.first.value = root.startValue
+            rangeSlider.second.value = root.endValue
+            root.syncingRange = false
+        }
+
+        Connections {
+            target: root
+            function onStartValueChanged() { if (root.pendingStart < 0) syncRange() }
+            function onEndValueChanged() { if (root.pendingStart < 0) syncRange() }
+            function onPendingStartChanged() { if (root.pendingStart < 0) syncRange() }
+        }
+
         // Each section has its icon in a left column and its content in a right column, like the applet.
         ColumnLayout {
             id: body
@@ -602,27 +618,17 @@ PlasmoidItem {
                         to: 100
                         stepSize: 5
                         snapMode: QQC2.RangeSlider.SnapAlways
-                        Binding {
-                            target: rangeSlider.first
-                            property: "value"
-                            value: root.startValue
-                            when: root.pendingStart < 0
-                        }
-                        Binding {
-                            target: rangeSlider.second
-                            property: "value"
-                            value: root.endValue
-                            when: root.pendingStart < 0
-                        }
-                        // Moving the handles only stages the values; Apply sends them.
+                        Component.onCompleted: syncRange()
+                        // Moving a handle only stages the values, and only the handle the user moved
+                        // decides what is staged; Apply sends them. Programmatic moves are ignored.
                         first.onValueChanged: {
-                            if (first.value !== root.startValue || root.pendingStart >= 0) {
+                            if (!root.syncingRange) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
                             }
                         }
                         second.onValueChanged: {
-                            if (second.value !== root.endValue || root.pendingStart >= 0) {
+                            if (!root.syncingRange) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
                             }
