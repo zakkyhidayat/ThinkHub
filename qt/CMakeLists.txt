@@ -44,5 +44,5 @@ endif()
 
 install(TARGETS thinkhub-qt RUNTIME DESTINATION bin)
 install(FILES io.github.thinkhub.ThinkHub.desktop DESTINATION share/applications)
-install(FILES ../gui/assets/io.github.thinkhub.ThinkHub.svg
+install(FILES ../data/icons/io.github.thinkhub.ThinkHub.svg
         DESTINATION share/icons/hicolor/scalable/apps)

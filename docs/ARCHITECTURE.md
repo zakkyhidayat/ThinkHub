@@ -24,11 +24,9 @@
   No shell execution or background service. The helper cannot elevate itself.
 - `tests/hardware.rs`: temporary sysfs-like fixtures for older/newer and partial hardware.
 
-`gui/` is the unprivileged ThinkHub GTK4 frontend. It reuses typed controller/request validation
-from the library and communicates with the fixed installed CLI on background workers. GTK objects
-stay on the main thread. See [GUI.md](GUI.md) for its polling, draft and authorization behavior.
-`gui/src/appearance.rs` validates and atomically stores app-only appearance, generates named
-theme colors and derives readable accent foregrounds. It is independent of hardware preferences.
+`qt/` is the unprivileged ThinkHub Qt 6 frontend. It runs the fixed installed CLI on a timer for
+snapshots and on request for changes, and never runs as root. `qt/applet/` is the KDE Plasma system
+tray applet, which talks to the same CLI and to the session's sleep-inhibit services.
 
 Local installation makes root-owned helper/CLI copies and
 installs the named `io.github.thinkpaddashboard.control` polkit action. The policy uses

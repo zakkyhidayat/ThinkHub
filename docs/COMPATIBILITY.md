@@ -29,7 +29,6 @@ tested physical model or installed distro.
 | PS/2 controls | Sensitivity 200 and speed 97 discovered; request preview passed; live sensitivity test 200 → 201 → 200 passed; speed unchanged at 97 |
 | Helper compatibility | Older helper rejected before authorization; installed helper 0.5 matches app 0.5; query requires no authorization |
 | Status monitoring | Two complete JSON samples captured successfully |
-| ThinkHub native GUI | Rust 1.85 GTK4 build, nine GUI tests and Clippy passed; eight pages including Feedback; local Hyprland/T480 validation |
 | Firmware fan auto | Interface detected; no-op preview succeeded because firmware auto was already set |
 | CPU policies / radio state | Read-only discovery succeeded |
 | CPU / RAM / graphics / drives / OS | Expanded inventory read successfully |
@@ -50,7 +49,7 @@ package were checked separately on 2026-11-13. Only read-only paths were exercis
 | --- | --- |
 | Model | Lenovo ThinkPad X13 Gen 2i (Intel Core i5-1145G7, 15.3 GiB RAM, Intel i915 graphics, one NVMe drive) |
 | OS / session | Solus 4.9 Serenity, kernel 7.2.15-371.current, GNOME session on Wayland |
-| Toolkit | Rust 1.98, GTK 4.24.1, libadwaita 1.10.0 |
+| Toolkit | Rust 1.98, Qt 6 with Kirigami and KDE Frameworks 6 |
 | Read-only backend | `scan`, `capabilities`, `overview`, `doctor`, `power show`, `status`, `monitor`, `battery presets`, `firmware bios`, `firmware scan`, `devices` and the change previews all succeeded without root; invalid input was rejected |
 | Battery | One battery (BAT0); charge, health (about 75%) and 345 cycles read; threshold and charge-mode interfaces detected, previews validated, no writes |
 | Sensors / fan | `thinkpad`, `coretemp`, `nvme` and `iwlwifi` temperature sensors and the fan discovered dynamically |

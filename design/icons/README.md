@@ -2,7 +2,7 @@
 
 Three original geometric TH monograms, authored as SVG paths without a font dependency.
 The revised B monogram was selected as the default ThinkHub icon. Its production SVG is
-`gui/assets/io.github.thinkhub.ThinkHub.svg`, with PNG launcher sizes in `gui/assets/icons/`.
+`data/icons/io.github.thinkhub.ThinkHub.svg`, with PNG launcher sizes in `data/icons/`.
 The installer installs these under the app ID `io.github.thinkhub.ThinkHub` for all new installs.
 
 - A — TrackPoint: graphite tile, white TH and a red pointing-stick accent in the H.

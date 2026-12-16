@@ -1,9 +1,9 @@
 # ThinkHub — Qt 6 frontend
 
-A Qt 6 version of the ThinkHub dashboard, built with Kirigami and the KDE desktop style and laid
-out like KDE System Settings. It is a second frontend for the same Rust backend that the GTK4 app
-uses: it runs the unprivileged `thinkpad-dashboard status` command every five seconds and shows the
-JSON snapshot. It never runs as root and does not change any hardware setting.
+The ThinkHub dashboard, built with Kirigami and the KDE desktop style and laid out like KDE System
+Settings. It runs the unprivileged `thinkpad-dashboard status` command every five seconds and shows
+the JSON snapshot. It never runs as root and does not change any hardware setting. The Plasma system
+tray applet in `applet/` uses the same backend.
 
 ## Requirements
 
@@ -16,8 +16,8 @@ JSON snapshot. It never runs as root and does not change any hardware setting.
 cargo build --release --locked          # from the repository root
 ```
 
-Install the backend the way the GTK app expects (`scripts/install-local.sh`), or point the Qt
-app at a build with `THINKHUB_CLI` (see below).
+Point the app at a build with `THINKHUB_CLI` (see below), or install the packaged backend in
+`/usr/bin/thinkpad-dashboard`.
 
 ## Build
 
@@ -38,13 +38,12 @@ sudo zypper install cmake gcc-c++ qt6-quick-devel qt6-widgets-devel kf6-kirigami
 THINKHUB_CLI="$PWD/target/release/thinkpad-dashboard" ./qt/build/thinkhub-qt
 ```
 
-Without `THINKHUB_CLI` the app uses `/usr/local/bin/thinkpad-dashboard`, the same fixed path as
-the GTK app.
+Without `THINKHUB_CLI` the app uses `/usr/local/bin/thinkpad-dashboard`.
 
 | Variable | Purpose |
 | --- | --- |
 | `THINKHUB_CLI` | Backend binary to run (default `/usr/local/bin/thinkpad-dashboard`) |
-| `THINKHUB_QT_CAPTURE_DIR` | Render each page to `page-N.png` in this directory after the first reading, then exit (a visual smoke check, like the GTK `THINKPAD_DASHBOARD_CAPTURE_DIR`) |
+| `THINKHUB_QT_CAPTURE_DIR` | Render each page to `page-N.png` in this directory after the first reading, then exit (a visual smoke check) |
 
 Headless smoke test:
 
@@ -69,8 +68,8 @@ never applied to the laptop automatically.
 
 - Backlight and keyboard-light controls, TrackPoint settings
 - BIOS update checks and guarded preparation (fwupd)
-- Send Feedback dialog, compact narrow layout, custom accent colours
+- Send Feedback dialog, compact narrow layout, custom accent colours, light/dark theme choice
 - Writing BIOS options from the GUI (the CLI can change choice-based options)
 
-Hardware changes that are not listed above stay available through the GTK app and the
-`thinkpad-dashboard` CLI, which require a fresh preview, validation and administrator authorization.
+Hardware changes that are not listed above stay available through the `thinkpad-dashboard` CLI,
+which requires a fresh preview, validation and administrator authorization.

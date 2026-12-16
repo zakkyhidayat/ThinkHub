@@ -269,7 +269,7 @@ using `pkexec ./scripts/install-local.sh --verify-trackpoint`.
 Percentage brightness is converted to the discovered hardware range with rounding, and the
 command only previews a normal brightness request. It does not alter resolution or scale.
 
-See [input/display design](INPUT_AND_DISPLAY.md) and [backend readiness](READINESS.md).
+See [input/display design](INPUT_AND_DISPLAY.md).
 
 ## Experimental portable backend build
 

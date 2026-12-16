@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "ThinkHub contributors"
+            }
+        ],
+        "Description": "Power profile, battery level, and charge limit for ThinkPads, shown in the system tray.",
+        "Icon": "battery-080",
+        "Id": "org.thinkhub.tray",
+        "License": "MIT",
+        "Name": "ThinkHub Power & Battery",
+        "Version": "0.6.1",
+        "Website": "https://github.com/zakkyhidayat/ThinkHub"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-NotificationArea": true,
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

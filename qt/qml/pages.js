@@ -216,7 +216,7 @@ function home(s) {
         row("Performance mode", modeName(at(s, "power/state/active")), "The balance between speed and power use. Change it in your system's power settings."),
         row("Processor temperature", measure(cpuTemp(s), " °C"), "A typical range is about 40–70 °C. Higher readings are normal under heavy load."),
         row("Cooling fan", fans.length ? fans.join(", ") : NA, "0 RPM means the fan is off, which is normal when the laptop is cool.")
-    ], "ThinkHub only shows information. To change settings, use the GTK app or the command line.")]
+    ])]
 }
 
 function batteries(s) {
@@ -397,7 +397,7 @@ function bios(s, authorized) {
             row("Restart needed", text(at(s, "firmware/bios/pending_reboot")), "A BIOS change is waiting for a restart."),
             row("BIOS password", passwordSet === true ? "Set" : passwordSet === false ? "Not set" : NA,
                 "ThinkHub does not handle BIOS passwords. Options are hidden or refused while one is set.")
-        ], "ThinkHub does not install BIOS updates. You will be warned first when you check and prepare them in the GTK app or with the command line."),
+        ], "ThinkHub does not install BIOS updates. You will be warned first when you check and prepare them with the command line."),
         section("BIOS options", "Options stored in the BIOS, such as Fn key behaviour and USB charging. Reading the current values asks for your administrator password.", settings,
                 settings.length ? "" : "No BIOS options were reported.")
     ]

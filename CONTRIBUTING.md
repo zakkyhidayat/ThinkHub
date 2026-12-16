@@ -14,7 +14,7 @@ sysfs paths, shell commands, permissive polkit rules or guessed model-specific w
 writes and firmware flashing are never required to run the tests.
 
 Run the tests, Clippy and formatting commands in README.md. Add meaningful fixture tests for
-behavior changes, especially validation, failure paths and restoration. Keep UI work on the GTK
+behavior changes, especially validation, failure paths and restoration. Keep UI work on the Qt
 main thread and blocking work off it. Package changes should pass all distro builds.
 
 Submit a pull request explaining the problem, resulting behavior and validation. Keep unrelated

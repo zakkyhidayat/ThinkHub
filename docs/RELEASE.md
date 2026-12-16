@@ -21,21 +21,20 @@ check, and CI's empty virtual hardware is not a physical compatibility result.
 
 ## Reproduce native package builds
 
-Use the distro prerequisites and Rust setup in [packages.yml](../.github/workflows/packages.yml).
-Build the backend with `cargo build --release --locked`, then the GUI with:
+Install the Qt, KDE and Rust prerequisites listed in [INSTALL.md](INSTALL.md#1-build-the-rpm).
+Build the backend with `cargo build --release --locked`, then the Qt app with:
 
 ```sh
-THINKHUB_CLI_PATH=/usr/bin/thinkpad-dashboard cargo build --manifest-path gui/Cargo.toml --release --locked
+cmake -S qt -B dist/qt-build -DCMAKE_BUILD_TYPE=Release -DTHINKHUB_CLI_PATH=/usr/bin/thinkpad-dashboard
+cmake --build dist/qt-build -j
 ```
 
-Run `python3 scripts/package-native.py --format deb --baseline ubuntu22.04` on Ubuntu 22.04;
-use `--format deb --baseline debian12`, `--format rpm --baseline fedora43`, or
-`--format arch --baseline arch` on those actual distributions. Outputs go to ignored `dist/`.
-Never build a release GUI with the developer `/usr/local/bin` backend path.
+Run `python3 scripts/package-native.py --baseline tumbleweed` on openSUSE Tumbleweed (or `--baseline fedora43`
+on Fedora 43). Outputs go to ignored `dist/`. Never build a release app with the developer `/usr/local/bin` backend path.
 
-Native packages use `/usr/bin/thinkhub`, `/usr/bin/thinkpad-dashboard`,
+Native packages use `/usr/bin/thinkhub-qt`, `/usr/bin/thinkpad-dashboard`,
 `/usr/libexec/thinkpad-dashboard/thinkpad-dashboard-helper` and the restricted polkit action.
-They install icons and the launcher under `/usr/share`. No ThinkHub service is installed.
+They install icons, the launcher and the Plasma tray applet under `/usr/share`. No ThinkHub service is installed.
 
 Packages are unsigned in this first preview. A release checksum manifest detects mismatched
 files but is not an independently authenticated signature. Reproducible byte-for-byte builds,

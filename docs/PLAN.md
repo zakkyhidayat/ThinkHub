@@ -45,8 +45,8 @@ services for firmware updates and desktop-owned settings.
 4. **Interface design and implementation — in progress:** first native ThinkHub prototype
    implemented after backend validation. Refine the layout with actual use. The GUI reuses
    backend validation and calls the installed CLI; the ordinary app stays unprivileged.
-5. **Preview packaging:** `.deb`, `.rpm`, Arch packaging and container install/reinstall/remove
-   and GUI checks. Broader upgrade, X11/Wayland and physical desktop testing remain.
+5. **Preview packaging:** RPM packaging for the Qt app. Container install/reinstall/remove checks and
+   broader upgrade, X11/Wayland and physical desktop testing remain.
 6. **First public preview:** ThinkHub, MIT license, documented limits, screenshots, native
    release packages and checksums. This is a starting point for wider model reports, not universal support.
 
