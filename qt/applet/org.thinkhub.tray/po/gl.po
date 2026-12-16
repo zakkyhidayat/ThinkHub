@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: gl\n"
+
+msgid "Battery at %1%"
+msgstr "Batería ao %1%"
+
+msgid "%1 remaining"
+msgstr "%1 restantes"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "A suspensión e o bloqueo de pantalla automáticos están desactivados. Faga un clic central para activalos."
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Performance"
+msgstr "Rendemento"
+
+msgid "Charging"
+msgstr "Cargándose"
+
+msgid "Discharging"
+msgstr "Descargándose"
+
+msgid "Fully Charged"
+msgstr "Carga completa"
+
+msgid "Not Charging"
+msgstr "Sen cargar"
+
+msgid "Time To Full:"
+msgstr "Tempo ata cargarse:"
+
+msgid "Remaining Time:"
+msgstr "Tempo restante:"
+
+msgid "Show Energy Information…"
+msgstr "Mostrar información da enerxía…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Amosar a porcentaxe de batería sobre a icona cando a carga non estea completa"
+
+msgid "Configure Power Management…"
+msgstr "Configurar a xestión de enerxía…"
+
+msgid "Power Profile"
+msgstr "Perfil de enerxía"
+
+msgid "Battery Health:"
+msgstr "Capacidade da batería:"
+
+msgid "Unblock"
+msgstr "Desbloquear"

@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eo\n"
+
+msgid "Battery at %1%"
+msgstr "Baterio ĉe %1%"
+
+msgid "%1 remaining"
+msgstr "%1 restanta"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Aŭtomata dormo kaj ekranŝlosado estas malŝaltitaj; mezklaku por reŝalti"
+
+msgid "Balanced"
+msgstr "Balancita"
+
+msgid "Performance"
+msgstr "Rendimento"
+
+msgid "Charging"
+msgstr "Ŝarganta"
+
+msgid "Discharging"
+msgstr "Malŝarganta"
+
+msgid "Fully Charged"
+msgstr "Plene Ŝargita"
+
+msgid "Not Charging"
+msgstr "Ne Ŝarganta"
+
+msgid "Time To Full:"
+msgstr "Tempo por Plenigi:"
+
+msgid "Remaining Time:"
+msgstr "Restanta tempo:"
+
+msgid "Show Energy Information…"
+msgstr "Montri Energiinformon…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Montri Baterian Procenton sur Piktogramo Kiam Ne Plene Ŝarĝita"
+
+msgid "Configure Power Management…"
+msgstr "Agordi Energimastrumadon…"
+
+msgid "Power Profile"
+msgstr "Energioprofilo"
+
+msgid "Battery Health:"
+msgstr "Bateria Sano:"
+
+msgid "Unblock"
+msgstr "Malbloki"

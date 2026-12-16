@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nn\n"
+
+msgid "Battery at %1%"
+msgstr "Batterinivå: %1 %"
+
+msgid "Power & Battery"
+msgstr "Straum og batteri"
+
+msgid "%1 remaining"
+msgstr "%1 att"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatisk skjermlåsing og kvilemodus er slått av – midtklikk for å slå på"
+
+msgid "Unknown reason."
+msgstr "Ukjend grunn."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 ønskjer å blokkera skjermlåsing og kvilemodus. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 ønskjer å blokkera skjermlåsing. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 ønskjer å blokkera kvilemodus. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 hindrar òg skjermlåsing og kvilemodus. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 hindrar òg skjermlåsing. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 hindrar òg kvilemodus. (%2)"
+
+msgid "Balanced"
+msgstr "Balansert"
+
+msgid "Performance"
+msgstr "Yting"
+
+msgid "Charging"
+msgstr "Ladar"
+
+msgid "Discharging"
+msgstr "Ladar ut"
+
+msgid "Fully Charged"
+msgstr "Ferdig ladd"
+
+msgid "Not Charging"
+msgstr "Ladar ikkje"
+
+msgid "Time To Full:"
+msgstr "Tid til ferdig lada:"
+
+msgid "Remaining Time:"
+msgstr "Tid att:"
+
+msgid "Unknown"
+msgstr "Ukjent"
+
+msgid "Show Energy Information…"
+msgstr "Vis energiinformasjon …"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Vis batteriprosent på ikonet viss ikkje fullada"
+
+msgid "Configure Power Management…"
+msgstr "Set opp straumstyring …"
+
+msgid "Power Profile"
+msgstr "Straumprofil"
+
+msgid "Battery Health:"
+msgstr "Batterihelse:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Blokker automatisk skjermlåsing og kvilemodus"
+
+msgid "This will result in higher energy consumption."
+msgstr "Dette fører til høgare energiforbruk."
+
+msgid "Unblock"
+msgstr "Avblokker"
+
+msgid "Allow"
+msgstr "Tillat"

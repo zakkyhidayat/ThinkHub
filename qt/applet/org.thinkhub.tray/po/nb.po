@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
+
+msgid "Battery at %1%"
+msgstr "Batterinivå: %1 %"
+
+msgid "%1 remaining"
+msgstr "%1 gjenstår"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatisk skjermlåsing og hvilemodus er slått av – midtklikk for å slå på"
+
+msgid "Balanced"
+msgstr "Balansert"
+
+msgid "Performance"
+msgstr "Ytelse"
+
+msgid "Charging"
+msgstr "Lader"
+
+msgid "Discharging"
+msgstr "Lader ut"
+
+msgid "Fully Charged"
+msgstr "Ferdig ladet"
+
+msgid "Not Charging"
+msgstr "Lader ikke"
+
+msgid "Time To Full:"
+msgstr "Tid til ferdig ladet:"
+
+msgid "Remaining Time:"
+msgstr "Gjenværende tid:"
+
+msgid "Show Energy Information…"
+msgstr "Vis energiinformasjon …"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Vis batteriprosent på ikonet hvis ikke fulladet"
+
+msgid "Configure Power Management…"
+msgstr "Sett opp strømstyring …"
+
+msgid "Power Profile"
+msgstr "Strømprofil"
+
+msgid "Battery Health:"
+msgstr "Batterihelse:"
+
+msgid "Unblock"
+msgstr "Avblokker"

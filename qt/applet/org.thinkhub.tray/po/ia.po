@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ia\n"
+
+msgid "Battery at %1%"
+msgstr "Batteria a  %1%"
+
+msgid "Power & Battery"
+msgstr "Energia (Power) & Batteria"
+
+msgid "%1 remaining"
+msgstr "%1 remanente"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Somno automatic e bloco de schermo es dishabilitate: pulsa in le medie per re-habilitar"
+
+msgid "Unknown reason."
+msgstr "Motivation incognite."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 vole blocar somno e bloco de schermo (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1vole blocar bloco de schermo (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 vole blocar somno. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 es anque blocante somno e bloco de schermo (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 es anque blocante bloco de schermo (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 es anque blocante somno  (%2)"
+
+msgid "Balanced"
+msgstr "Balanciate"
+
+msgid "Performance"
+msgstr "Prestation"
+
+msgid "Charging"
+msgstr "Cargante"
+
+msgid "Discharging"
+msgstr "Discargante"
+
+msgid "Fully Charged"
+msgstr "Completemente cargate"
+
+msgid "Not Charging"
+msgstr "Non cargante"
+
+msgid "Time To Full:"
+msgstr "Tempore al plen:"
+
+msgid "Remaining Time:"
+msgstr "Tempore remanente:"
+
+msgid "Unknown"
+msgstr "Incognite"
+
+msgid "Show Energy Information…"
+msgstr "Monstra information de energia..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Monstra percentage de batteria sur Icone quando non completemente cargate"
+
+msgid "Configure Power Management…"
+msgstr "Configurar le Gestion de Energia…"
+
+msgid "Power Profile"
+msgstr "Profilo de energia"
+
+msgid "Battery Health:"
+msgstr "Sanitate de Batteria:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Manualmente Bloca Somno e Blocar(Serrar) de Schermo"
+
+msgid "This will result in higher energy consumption."
+msgstr "Isto resultara in un consumo plus alte de energia."
+
+msgid "Unblock"
+msgstr "Disbloca"
+
+msgid "Allow"
+msgstr "Permitte"

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ka\n"
+
+msgid "Battery at %1%"
+msgstr "ელემენტის მუხტია %1%"
+
+msgid "Power & Battery"
+msgstr "კვება და ელემენტი"
+
+msgid "%1 remaining"
+msgstr "დარჩენილია %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "ავტომატური დაძინება და ეკრანის ჩაკეტვა გამორთულია. შუა წკაპი თავიდან ჩასართავად"
+
+msgid "Unknown reason."
+msgstr "უცნობი მიზეზი."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1-ს სურს, დაბლოკოს ძილი და ეკრანის ჩაკეტვა (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1-ს სურს, ეკრანის ჩაკეტვა დაბლოკოს. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1-ს სურს ძილის დაბლოკვა. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 ასევე ბლოკავს ძილს და ეკრანის ჩაკეტვას. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 ასევე ბლოკავს ეკრანის ჩაკეტვას. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 ასევე ბლოკავს ძილს. (%2)"
+
+msgid "Balanced"
+msgstr "ბალანსირებული"
+
+msgid "Performance"
+msgstr "წარმადობა"
+
+msgid "Charging"
+msgstr "იტენება"
+
+msgid "Discharging"
+msgstr "იცლება"
+
+msgid "Fully Charged"
+msgstr "სრულად დატენილი"
+
+msgid "Not Charging"
+msgstr "არ იტენება"
+
+msgid "Time To Full:"
+msgstr "სრულ  დატენვამდე დარჩენილი დრო:"
+
+msgid "Remaining Time:"
+msgstr "დარჩენილი დრო:"
+
+msgid "Unknown"
+msgstr "უცნობი"
+
+msgid "Show Energy Information…"
+msgstr "კვების ინფორმაციის ჩვენება…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "ხატულაზე ელემენტის პროცენტულობის ჩვენება, როცა ელემენტი ბოლომდე არაა დატენილი"
+
+msgid "Configure Power Management…"
+msgstr "ენერგიის მართვის მორგება…"
+
+msgid "Power Profile"
+msgstr "კვების პროფილი"
+
+msgid "Battery Health:"
+msgstr "ელემენტის ჯანმრთელობა:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "ძილისა და ეკრანის ჩაკეტვის ხელით დაბლოკვა"
+
+msgid "This will result in higher energy consumption."
+msgstr "ეს ენერგიის უფრო დიდ დანახარჯს გამოიწვევს."
+
+msgid "Unblock"
+msgstr "განბლოკვა"
+
+msgid "Allow"
+msgstr "დაშვება"

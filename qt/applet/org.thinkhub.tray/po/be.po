@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: be\n"
+
+msgid "Battery at %1%"
+msgstr "Узровень зараду %1%"
+
+msgid "Power & Battery"
+msgstr "Сілкаванне і батарэя"
+
+msgid "%1 remaining"
+msgstr "Засталося %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Аўтаматычны пераход у рэжым сну і блакаванне экрана адключаныя; пстрыкніце сярэдняй кнопкай мышы, каб уключыць"
+
+msgid "Unknown reason."
+msgstr "Невядомая прычына."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 хоча заблакаваць прыпыненне ў RAM і блакаванне экрана. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 хоча заблакаваць блакаванне экрана. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 хоча заблакаваць прыпыненне ў RAM. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 таксама блакуе прыпыненне ў RAM і блакаванне экрана. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 таксама блакуе блакаванне экрана. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 таксама блакуе прыпыненне ў RAM. (%2)"
+
+msgid "Balanced"
+msgstr "Збалансаваны"
+
+msgid "Performance"
+msgstr "Прадукцыйны"
+
+msgid "Charging"
+msgstr "Зараджаецца"
+
+msgid "Discharging"
+msgstr "Разраджаецца"
+
+msgid "Fully Charged"
+msgstr "Поўнасцю зараджана"
+
+msgid "Not Charging"
+msgstr "Не зараджаецца"
+
+msgid "Time To Full:"
+msgstr "Часу да поўнага:"
+
+msgid "Remaining Time:"
+msgstr "Засталося часу:"
+
+msgid "Show Energy Information…"
+msgstr "Паказаць інфармацыю пра сілкаванне…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Паказваць на значку ўзровень зараду батарэі, калі яна зараджаная не поўнасцю"
+
+msgid "Configure Power Management…"
+msgstr "Наладжванне кіравання сілкаваннем…"
+
+msgid "Power Profile"
+msgstr "Профіль сілкавання"
+
+msgid "Battery Health:"
+msgstr "Узровень зараду батарэі:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Уручную заблакаваць прыпыненне ў RAM і блакаванне экрана"
+
+msgid "This will result in higher energy consumption."
+msgstr "Гэта прывядзе да павышанага спажывання энергіі."
+
+msgid "Unblock"
+msgstr "Разблакаваць"
+
+msgid "Allow"
+msgstr "Дазволіць"

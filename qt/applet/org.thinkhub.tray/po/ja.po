@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "Battery at %1%"
+msgstr "バッテリ %1%"
+
+msgid "Power & Battery"
+msgstr "電源 & バッテリ"
+
+msgid "%1 remaining"
+msgstr "残り時間 %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "自動的なスリープと画面ロックは無効化されています - 中クリックして再有効化"
+
+msgid "Unknown reason."
+msgstr "理由は不明です。"
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 がスリープと画面ロックの無効化を求めています。(%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 が画面ロックの無効化を求めています。(%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 がスリープの無効化を求めています。(%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 もスリープと画面ロックを妨げています。(%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 も画面ロックを妨げています。(%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 もスリープを妨げています。(%2)"
+
+msgid "Balanced"
+msgstr "バランス"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Charging"
+msgstr "充電中"
+
+msgid "Discharging"
+msgstr "放電中"
+
+msgid "Fully Charged"
+msgstr "フル充電"
+
+msgid "Not Charging"
+msgstr "充電していません"
+
+msgid "Time To Full:"
+msgstr "満充電まで:"
+
+msgid "Remaining Time:"
+msgstr "残り時間:"
+
+msgid "Show Energy Information…"
+msgstr "電力情報を表示(S)…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "フル充電されていないときバッテリ残量を数字で表示"
+
+msgid "Configure Power Management…"
+msgstr "電源管理を設定(C)..."
+
+msgid "Power Profile"
+msgstr "電源プロファイル"
+
+msgid "Battery Health:"
+msgstr "バッテリの充電能力:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "手動でスリープと画面ロックを無効化"
+
+msgid "This will result in higher energy consumption."
+msgstr "消費電力の増加につながります。"
+
+msgid "Unblock"
+msgstr "解除"
+
+msgid "Allow"
+msgstr "許可"

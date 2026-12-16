@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ast\n"
+
+msgid "Balanced"
+msgstr "Equilibriu"
+
+msgid "Performance"
+msgstr "Rindimientu"
+
+msgid "Remaining Time:"
+msgstr "Tiempu que queda:"
+
+msgid "Show Energy Information…"
+msgstr "Amosar la información d'enerxía…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Amosar el porcentaxe de batería nel iconu cuando nun ta cargada"
+
+msgid "Configure Power Management…"
+msgstr "Configurar la xestión d'enerxía…"
+
+msgid "Battery Health:"
+msgstr "Vída últil:"

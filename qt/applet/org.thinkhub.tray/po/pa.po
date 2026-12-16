@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pa\n"
+
+msgid "Battery at %1%"
+msgstr "ਬੈਟਰੀ %1 ਉੱਤੇ ਹੈ"
+
+msgid "Power & Battery"
+msgstr "ਪਾਵਰ ਅਤੇ ਬੈਟਰੀ"
+
+msgid "%1 remaining"
+msgstr "%1 ਬਾਕੀ"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "ਆਪਣੇ-ਆਪ ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਕਰਨਾ ਅਸਮਰੱਥ ਹੈ; ਮੁੜ-ਚਾਲੂ ਕਰਨ ਲਈ ਵਿਚਕਾਰਲਾ ਬਟਨ ਦੱਬੋ"
+
+msgid "Unknown reason."
+msgstr "ਅਣਪਛਾਤਾ ਕਾਰਨ ਹੈ।"
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 ਐਪ ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਹੋਣ ਤੋਂ ਰੋਕਣਾ ਚਾਹੁੰਦੀ ਹੈ। (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 ਐਪ ਸਕਰੀਨ ਲਾਕ ਹੋਣ ਤੋਂ ਰੋਕਣਾ ਚਾਹੁੰਦੀ ਹੈ। (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 ਐਪ ਸਲੀਪ ਹੋਣ ਤੋਂ ਰੋਕਣਾ ਚਾਹੁੰਦੀ ਹੈ। (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 ਐਪ ਵੀ ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਹੋਣ ਤੋਂ ਰੋਕ ਰਹੀ ਹੈ। (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 ਐਪ ਵੀ ਸਕਰੀਨ ਲਾਕ ਹੋਣ ਤੋਂ ਰੋਕ ਰਹੀ ਹੈ। (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 ਐਪ ਵੀ ਸਲੀਪ ਹੋਣ ਤੋਂ ਰੋਕ ਰਹੀ ਹੈ। (%2)"
+
+msgid "Balanced"
+msgstr "ਸੰਤੁਲਿਤ"
+
+msgid "Performance"
+msgstr "ਕਾਰਗੁਜ਼ਾਰੀ"
+
+msgid "Charging"
+msgstr "ਚਾਰਜ ਹੋ ਰਹੀ ਹੈ"
+
+msgid "Discharging"
+msgstr "ਡਿਸਚਾਰਜ ਹੋ ਰਹੀ ਹੈ"
+
+msgid "Fully Charged"
+msgstr "ਪੂਰੀ ਚਾਰਜ"
+
+msgid "Not Charging"
+msgstr "ਚਾਰਜ ਨਹੀਂ ਹੋ ਰਹੀ"
+
+msgid "Time To Full:"
+msgstr "ਪੂਰਾ ਹੋਣ ਲਈ ਸਮਾਂ:"
+
+msgid "Remaining Time:"
+msgstr "ਬਾਕੀ ਰਹਿੰਦਾ ਸਮਾਂ:"
+
+msgid "Show Energy Information…"
+msgstr "…ਊਰਜਾ ਜਾਣਕਾਰੀ ਵੇਖਾਓ(S)"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "ਜਦੋਂ ਬੈਟਰੀ ਪੂਰੀ ਚਾਰਜ ਨਾ ਹੋਵੇ ਤਾਂ ਆਈਕਾਨ ਉੱਤੇ ਬੈਟਰੀ ਫ਼ੀਸਦੀ ਵੇਖਾਓ"
+
+msgid "Configure Power Management…"
+msgstr "…ਪਾਵਰ ਬੱਚਤ ਦਾ ਇੰਤਜ਼ਾਮ(C)"
+
+msgid "Power Profile"
+msgstr "ਪਾਵਰ ਪਰੋਫਾਇਲ"
+
+msgid "Battery Health:"
+msgstr "ਬੈਟਰੀ ਦੀ ਹਾਲਤ:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "ਸਲੀਪ ਅਤੇ ਸਕਰੀਨ ਲਾਕ ਕਰਨ ਨੂੰ ਖੁਦ ਰੋਕੋ"
+
+msgid "This will result in higher energy consumption."
+msgstr "ਇਸ ਦੇ ਨਤੀਜੇ ਵਜੋਂ ਵੱਧ ਊਰਜਾ ਖ਼ਪਤ ਹੋਵੇਗੀ।"
+
+msgid "Unblock"
+msgstr "ਰੋਕ ਹਟਾਓ"
+
+msgid "Allow"
+msgstr "ਮਨਜ਼ੂਰ"

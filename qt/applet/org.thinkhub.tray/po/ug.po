@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ug\n"
+
+msgid "Battery at %1%"
+msgstr "توكدان توكى %1%"
+
+msgid "Power & Battery"
+msgstr "توك مەنبەسى ۋە توكدان"
+
+msgid "%1 remaining"
+msgstr "%1 قالدى"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "ئۆزلۈكىدىن ئۇيقۇ ھالىتىگە كىرىش ۋە ئېكران قۇلۇپلاش چەكلەنگەن؛ ئوتتۇرا توپچە چېكىلسە قايتا قوزغىتىدۇ"
+
+msgid "Unknown reason."
+msgstr "يوچۇن سەۋەب."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1ئۇيقۇ ھالىتىگە كېرىش ۋە ئېكران قۇلۇپلاشنى توسماقچى. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 ئېكران قۇلۇپلاشنى توسماقچى. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 ئۇيقۇ ھالىتىگە كېرىشنى توسماقچى. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 ئۇيقۇ ھالىتىگە كېرىش ۋە ئېكران قۇلۇپلاشنىمۇ توسۇۋاتىدۇ. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 ئېكران قۇلۇپلاشنىمۇ توسۇۋاتىدۇ. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 ئۇيقۇ ھالىتىگە كېرىشنىمۇ توسۇۋاتىدۇ. (%2)"
+
+msgid "Balanced"
+msgstr "تەڭپۇڭ"
+
+msgid "Performance"
+msgstr "ئۈنۈم"
+
+msgid "Charging"
+msgstr "توكلاۋاتىدۇ"
+
+msgid "Discharging"
+msgstr "توكسىزلاۋاتىدۇ"
+
+msgid "Fully Charged"
+msgstr "تولۇق توكلانغان"
+
+msgid "Not Charging"
+msgstr "توكلىمايۋاتىدۇ"
+
+msgid "Time To Full:"
+msgstr "لىق توشۇشقا كېرەكلىك ۋاقىت:"
+
+msgid "Remaining Time:"
+msgstr "قالغان ۋاقىت:"
+
+msgid "Show Energy Information…"
+msgstr "ئېنېرگىيە ئۇچۇرىنى كۆرسەت(S)…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "تولۇق توكلانمىغاندا سىنبەلگە توكدان توكىنىڭ پىرسەنتىنى كۆرسىتىدۇ"
+
+msgid "Configure Power Management…"
+msgstr "توك مەنبە باشقۇرغۇچنى سەپلە(C)…"
+
+msgid "Power Profile"
+msgstr "توك مەنبە سەپلىمە ھۆججەت"
+
+msgid "Battery Health:"
+msgstr "توكدان ساغلاملىق ئەھۋالى:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "ئۇيقۇ ۋە ئېكران قۇلۇپلاشنى قولدا توس"
+
+msgid "This will result in higher energy consumption."
+msgstr "بۇ مەشغۇلات ئېنېرگىيە سەرپىياتىنى ئۆرلىتىۋېتىدۇ."
+
+msgid "Unblock"
+msgstr "توسما"
+
+msgid "Allow"
+msgstr "يول قوي"

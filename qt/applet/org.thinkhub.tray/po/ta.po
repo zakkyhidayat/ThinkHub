@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ta\n"
+
+msgid "Battery at %1%"
+msgstr "மின்கலத்தில் %1% உள்ளது"
+
+msgid "Power & Battery"
+msgstr "ஆற்றலும் மின்கலமும்"
+
+msgid "%1 remaining"
+msgstr "மீதம் %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "தானியங்கி தூக்கம் மற்றும் திரை பூட்டுதல் முடங்கியுள்ளன; இயக்க நடு-கிளிக் செய்யவும்"
+
+msgid "Unknown reason."
+msgstr "தெரியாத காரணம்."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 தூக்கம் மற்றும் திரை பூட்டலை தடுக்க விரும்புகிறது (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 திரை பூட்டலை தடுக்க விரும்புகிறது (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 தூக்கத்தை தடுக்க விரும்புகிறது (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "இத்துடன் %1-உம் தூக்கம் மற்றும் திரை பூட்டலை தடுக்கிறது (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "இத்துடன் %1-உம் திரை பூட்டலை தடுக்கிறது (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "இத்துடன் %1-உம் தூக்கத்தை தடுக்கிறது (%2)"
+
+msgid "Balanced"
+msgstr "சமநிலை"
+
+msgid "Performance"
+msgstr "அதிவேகம்"
+
+msgid "Charging"
+msgstr "ஆற்றல் ஏறுகிறது"
+
+msgid "Discharging"
+msgstr "ஆற்றல் பயன்படுகிறது"
+
+msgid "Fully Charged"
+msgstr "முழு ஆற்றல் உள்ளது"
+
+msgid "Not Charging"
+msgstr "ஆற்றல் ஏறவில்லை"
+
+msgid "Time To Full:"
+msgstr "முழுமையடைவதற்கான நேரம்:"
+
+msgid "Remaining Time:"
+msgstr "மீதமுள்ள நேரம்:"
+
+msgid "Unknown"
+msgstr "தெரியாதது"
+
+msgid "Show Energy Information…"
+msgstr "ஆற்றல் விவரங்களை காட்டு…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "ஆற்றல் நிறைந்திராத பட்சத்தில் சின்னத்தில் மின்கல சதவீதத்தைக் காட்டு"
+
+msgid "Configure Power Management…"
+msgstr "ஆற்றல் மேலாண்மையை அமை…"
+
+msgid "Power Profile"
+msgstr "ஆற்றல் பயன்முறை"
+
+msgid "Battery Health:"
+msgstr "மின்கல ஆரோக்கியம்:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "தானாக தூங்குவதையும் திரைபூட்டுவதையும் தடு"
+
+msgid "This will result in higher energy consumption."
+msgstr "மின்சார பயன்பாட்டு இதனால் அதிகமாகும்."
+
+msgid "Unblock"
+msgstr "தடையை நீக்கு"
+
+msgid "Allow"
+msgstr "அனுமதி"

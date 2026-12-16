@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "Battery at %1%"
+msgstr "Acumulator la %1%"
+
+msgid "Power & Battery"
+msgstr "Alimentare și acumulator"
+
+msgid "%1 remaining"
+msgstr "%1 rămase"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Adormirea și blocarea ecranului automate sunt dezactivate; clic mijlociu pentru reactivare"
+
+msgid "Unknown reason."
+msgstr "Motiv necunoscut."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 vrea să blocheze adormirea și blocarea ecranului. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 vrea să blocheze blocarea ecranului. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 vrea să blocheze adormirea. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "Și %1 blochează adormirea și blocarea ecranului. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "Și %1 blochează blocarea ecranului. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "Și %1 blochează adormirea. (%2)"
+
+msgid "Balanced"
+msgstr "Echilibrat"
+
+msgid "Performance"
+msgstr "Performanță"
+
+msgid "Charging"
+msgstr "Se încarcă"
+
+msgid "Discharging"
+msgstr "Se descarcă"
+
+msgid "Fully Charged"
+msgstr "Încărcat deplin"
+
+msgid "Not Charging"
+msgstr "Nu se încarcă"
+
+msgid "Time To Full:"
+msgstr "Timp până la umplere:"
+
+msgid "Remaining Time:"
+msgstr "Timp rămas:"
+
+msgid "Show Energy Information…"
+msgstr "Arată informații despre energie…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Arată procentajul acumulatorului pe pictogramă când nu e încărcat complet"
+
+msgid "Configure Power Management…"
+msgstr "Configurează gestiunea alimentării…"
+
+msgid "Power Profile"
+msgstr "Profil de alimentare"
+
+msgid "Battery Health:"
+msgstr "Sănătate acumulator:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Blochează manual adormirea și blocarea ecranului"
+
+msgid "This will result in higher energy consumption."
+msgstr "Aceasta va duce la creșterea consumului de energie."
+
+msgid "Unblock"
+msgstr "Deblochează"
+
+msgid "Allow"
+msgstr "Permite"

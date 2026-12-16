@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nds\n"
+
+msgid "Charging"
+msgstr "Bi to laden"
+
+msgid "Discharging"
+msgstr "Bi to utladen"
+
+msgid "Fully Charged"
+msgstr "Heel laadt"
+
+msgid "Not Charging"
+msgstr "Nich bi to laden"
+
+msgid "Time To Full:"
+msgstr "Resttiet bet Vull:"

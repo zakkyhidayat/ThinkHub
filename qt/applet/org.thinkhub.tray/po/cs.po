@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "Battery at %1%"
+msgstr "Baterie je na %1%"
+
+msgid "Power & Battery"
+msgstr "Napájení a baterie"
+
+msgid "%1 remaining"
+msgstr "%1 zbývá"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatický spánek a zamčení obrazovky jsou vypnuty, znovu je povolíte kliknutím prostředním tlačítkem"
+
+msgid "Unknown reason."
+msgstr "Neznámý důvod."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 právě brání uspávání a uzamykání obrazovky. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 chce bránit uzamykání obrazovky. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 chce bránit uspávání. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 také brání uspávání počítače a uzamykání obrazovky. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 také brání uzamykání obrazovky. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 také brání uspávání počítače. (%2)"
+
+msgid "Balanced"
+msgstr "Vyvážený"
+
+msgid "Performance"
+msgstr "Výkon"
+
+msgid "Charging"
+msgstr "Nabíjí se"
+
+msgid "Discharging"
+msgstr "Vybíjí se"
+
+msgid "Fully Charged"
+msgstr "Plně nabitá"
+
+msgid "Not Charging"
+msgstr "Nenabíjí se"
+
+msgid "Time To Full:"
+msgstr "Čas do nabití:"
+
+msgid "Remaining Time:"
+msgstr "Zbývající čas:"
+
+msgid "Unknown"
+msgstr "Neznámé"
+
+msgid "Show Energy Information…"
+msgstr "Zobrazit informace o energii…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Zobrazovat ikonu procent baterie pokud není plně nabitá"
+
+msgid "Configure Power Management…"
+msgstr "Nastavit správu napájení…"
+
+msgid "Power Profile"
+msgstr "Profil napájení"
+
+msgid "Battery Health:"
+msgstr "Zdraví baterie:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ručně zablokovat uspávání a uzamykání obrazovky"
+
+msgid "This will result in higher energy consumption."
+msgstr "Toto povede k vyšší spotřebě energie."
+
+msgid "Unblock"
+msgstr "Odblokovat"
+
+msgid "Allow"
+msgstr "Povolit"

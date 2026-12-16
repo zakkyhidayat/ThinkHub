@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "Battery at %1%"
+msgstr "Заряд батареи %1 %"
+
+msgid "Power & Battery"
+msgstr "Питание и батарея"
+
+msgid "%1 remaining"
+msgstr "Осталось %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Автоматическое блокирование экрана и переход в спящий режим отключены; щёлкните средней кнопкой мыши для включения"
+
+msgid "Unknown reason."
+msgstr "Неизвестная причина."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "Приложение «%1» запрашивает отключение блокирования экрана и перехода в спящий режим. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "Приложение «%1» запрашивает отключение блокирования экрана. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "Приложение «%1» запрашивает отключение перехода в спящий режим. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "Приложение «%1» также отключило блокирование экрана и переход в спящий режим. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "Приложение «%1» также отключило блокирование экрана. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "Приложение «%1» также отключило переход в спящий режим. (%2)"
+
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+msgid "Performance"
+msgstr "Производительный"
+
+msgid "Charging"
+msgstr "Заряжается"
+
+msgid "Discharging"
+msgstr "Разряжается"
+
+msgid "Fully Charged"
+msgstr "Полностью заряжена"
+
+msgid "Not Charging"
+msgstr "Не заряжается"
+
+msgid "Time To Full:"
+msgstr "До полного заряда:"
+
+msgid "Remaining Time:"
+msgstr "Оставшееся время:"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Show Energy Information…"
+msgstr "Показать информацию об энергопотреблении…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Показывать на значке процент заряда при неполной зарядке"
+
+msgid "Configure Power Management…"
+msgstr "Настроить управление питанием…"
+
+msgid "Power Profile"
+msgstr "Профиль энергопотребления:"
+
+msgid "Battery Health:"
+msgstr "Состояние батареи:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Запретить блокирование экрана и переход в спящий режим"
+
+msgid "This will result in higher energy consumption."
+msgstr "Это приведёт к росту потребления электроэнергии."
+
+msgid "Unblock"
+msgstr "Отказать"
+
+msgid "Allow"
+msgstr "Разрешить"

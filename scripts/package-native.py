@@ -49,9 +49,15 @@ def stage(root, qt_binary):
     copy(ROOT / f'data/icons/{APP_ID}.svg', root, f'/usr/share/icons/hicolor/scalable/apps/{APP_ID}.svg')
     # The Plasma system tray applet ships with the Qt package.
     for source in sorted(APPLET.rglob('*')):
-        if source.is_file():
+        if source.is_file() and source.relative_to(APPLET).parts[0] != 'po':
             copy(source, root, '/usr/share/plasma/plasmoids/org.thinkhub.tray/' + source.relative_to(APPLET).as_posix(),
                  0o755 if source.suffix == '.sh' else 0o644)
+    # Applet translations: each PO file becomes the plasma_applet_<id> catalog for its language.
+    with tempfile.TemporaryDirectory(prefix='thinkhub-mo-') as mo_dir:
+        for po in sorted((APPLET / 'po').glob('*.po')):
+            mo = Path(mo_dir) / f'{po.stem}.mo'
+            subprocess.run(['msgfmt', '--check-format', '-o', str(mo), str(po)], check=True)
+            copy(mo, root, f'/usr/share/locale/{po.stem}/LC_MESSAGES/plasma_applet_org.thinkhub.tray.mo')
     desktop = root / f'usr/share/applications/{APP_ID}.desktop'
     copy(ROOT / f'qt/{APP_ID}.desktop', root, f'/usr/share/applications/{APP_ID}.desktop')
     subprocess.run(['desktop-file-validate', str(desktop)], check=True)

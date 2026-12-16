@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr@ijekavian\n"
+
+msgid "Battery at %1%"
+msgstr "Батерија на %1%"
+
+msgid "Power & Battery"
+msgstr "Напајање и батерија"
+
+msgid "%1 remaining"
+msgstr "Преостало %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Аутоматско спавање и закључавање екрана су искључени; средњи клик их поново укључује"
+
+msgid "Unknown reason."
+msgstr "Непознат разлог."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 жели да блокира спавање и закључавање екрана. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 жели да блокира закључавање екрана. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 жели да блокира спавање. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 такође блокира спавање и закључавање екрана. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 такође блокира закључавање екрана. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 такође блокира спавање. (%2)"
+
+msgid "Balanced"
+msgstr "Уравнотежено"
+
+msgid "Performance"
+msgstr "Перформансе"
+
+msgid "Charging"
+msgstr "Пуни се"
+
+msgid "Discharging"
+msgstr "Празни се"
+
+msgid "Fully Charged"
+msgstr "Скроз пуна"
+
+msgid "Not Charging"
+msgstr "Не пуни се"
+
+msgid "Time To Full:"
+msgstr "Пуна за:"
+
+msgid "Remaining Time:"
+msgstr "Преостало вријеме:"
+
+msgid "Unknown"
+msgstr "Непознато"
+
+msgid "Show Energy Information…"
+msgstr "Прикажи податке о енергији…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Прикажи проценат батерије на иконици када није скроз пуна"
+
+msgid "Configure Power Management…"
+msgstr "Подеси управљање напајањем…"
+
+msgid "Power Profile"
+msgstr "Профил напајања"
+
+msgid "Battery Health:"
+msgstr "Здравље батерије:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ручно блокирај спавање и закључавање екрана"
+
+msgid "This will result in higher energy consumption."
+msgstr "То ће довести до веће потрошње енергије."
+
+msgid "Unblock"
+msgstr "Одблокирај"
+
+msgid "Allow"
+msgstr "Дозволи"

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Battery at %1%"
+msgstr "البطارية عند %1٪"
+
+msgid "Power & Battery"
+msgstr "الطاقة والبطارية"
+
+msgid "%1 remaining"
+msgstr "تبقّى %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "وضع التعليق الآلي وقفل الشاشة معطلان؛ انقر بالزر الأوسط للفأرة لإعادة التفعيل"
+
+msgid "Unknown reason."
+msgstr "سبب مجهول."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "يريد %1 منع وضع التعليق وقفل الشاشة. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "يريد %1 منع قفل الشاشة. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "يريد ‏%1 منع وضع التعليق. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "يمنع ‏%1 وضع التعليق وقفل الشاشة أيضا. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "يمنع ‏%1 قفل الشاشة أيضا. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "يمنع ‏%1 وضع التعليق أيضا. (%2)"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Charging"
+msgstr "تشحن"
+
+msgid "Discharging"
+msgstr "تفرّغ الشّحن"
+
+msgid "Fully Charged"
+msgstr "مشحونة بالكامل"
+
+msgid "Not Charging"
+msgstr "لا تشحن"
+
+msgid "Time To Full:"
+msgstr "الوقت حتّى الامتلاء:"
+
+msgid "Remaining Time:"
+msgstr "الوقت المتبقي:"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Show Energy Information…"
+msgstr "أظهر معلومات الطاقة…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "أظهر نسبة البطارية على الأيقونة إن لم يكن مشحون بالكامل"
+
+msgid "Configure Power Management…"
+msgstr "اضبط إدارة الطّاقة…"
+
+msgid "Power Profile"
+msgstr "تشكيلة الطاقة"
+
+msgid "Battery Health:"
+msgstr "صحة البطارية:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "امنع وضع التعليق وقفل الشاشة يدويًا"
+
+msgid "This will result in higher energy consumption."
+msgstr "يؤدي هذا إلى استهلاك أعلى للطاقة."
+
+msgid "Unblock"
+msgstr "ألغِ الحظر"
+
+msgid "Allow"
+msgstr "اسمح"

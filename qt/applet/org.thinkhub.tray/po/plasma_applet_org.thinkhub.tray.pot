@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: org.thinkhub.tray\n"
+
+msgid "Battery at %1%"
+msgstr ""
+
+msgid "Power & Battery"
+msgstr ""
+
+msgid "%1 until full"
+msgstr ""
+
+msgid "%1 remaining"
+msgstr ""
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr ""
+
+msgid "Automatic sleep and screen locking are enabled; middle-click to disable"
+msgstr ""
+
+msgid "System is in %1 Power mode; scroll to change"
+msgstr ""
+
+msgid "Unknown reason."
+msgstr ""
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr ""
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr ""
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr ""
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr ""
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr ""
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr ""
+
+msgid "Power Saver"
+msgstr ""
+
+msgid "Balanced"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Could not change the sleep block."
+msgstr ""
+
+msgid "Could not read the battery status."
+msgstr ""
+
+msgid "Administrator approval was not given, so nothing was changed."
+msgstr ""
+
+msgid "The change failed."
+msgstr ""
+
+msgid "Charging"
+msgstr ""
+
+msgid "Discharging"
+msgstr ""
+
+msgid "Fully Charged"
+msgstr ""
+
+msgid "Not Charging"
+msgstr ""
+
+msgid "Time To Full:"
+msgstr ""
+
+msgid "Remaining Time:"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Power saver"
+msgstr ""
+
+msgid "Show Energy Information…"
+msgstr ""
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr ""
+
+msgid "Configure Power Management…"
+msgstr ""
+
+msgid "battery percentage below battery icon"
+msgstr ""
+
+msgid "Power Profile"
+msgstr ""
+
+msgid "Battery"
+msgstr ""
+
+msgid "No battery"
+msgstr ""
+
+msgid "Battery Health:"
+msgstr ""
+
+msgid "Charge limit"
+msgstr ""
+
+msgid "Start below %1%, stop at %2%"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Charging mode"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Paused while plugged in"
+msgstr ""
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr ""
+
+msgid "This will result in higher energy consumption."
+msgstr ""
+
+msgid "Unblock"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+msgid "Icon:"
+msgstr ""
+
+msgid "Show battery percentage on icon when not fully charged"
+msgstr ""
+
+msgid "General"
+msgstr ""

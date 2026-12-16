@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "Battery at %1%"
+msgstr "Batterij op %1%"
+
+msgid "Power & Battery"
+msgstr "Energie & batterij"
+
+msgid "%1 remaining"
+msgstr "%1 resterend"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatisch slapen en vergrendelen van scherm zijn uitgeschakeld; opnieuw inschakelen met midden-klik"
+
+msgid "Unknown reason."
+msgstr "Onbekende reden."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 wil slapen en scherm vergrendelen blokkeren. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 wil scherm vergrendelen blokkeren. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 wil slapen blokkeren. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 blokkeert ook slapen en scherm vergrendelen. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 blokkeert ook scherm vergrendelen. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 blokkeert ook slapen. (%2)"
+
+msgid "Balanced"
+msgstr "Evenwichtig"
+
+msgid "Performance"
+msgstr "Prestatie"
+
+msgid "Charging"
+msgstr "Bezig met opladen"
+
+msgid "Discharging"
+msgstr "Ontladen"
+
+msgid "Fully Charged"
+msgstr "Volledig opgeladen"
+
+msgid "Not Charging"
+msgstr "Niet bezig met laden"
+
+msgid "Time To Full:"
+msgstr "Tijd tot volledig geladen:"
+
+msgid "Remaining Time:"
+msgstr "Resterende tijd:"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Show Energy Information…"
+msgstr "Energie-informatie tonen…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Percentage batterij tonen op pictogram indien niet volledig geladen"
+
+msgid "Configure Power Management…"
+msgstr "Energiebeheer configureren…"
+
+msgid "Power Profile"
+msgstr "Energieprofiel"
+
+msgid "Battery Health:"
+msgstr "Gezondheid van batterij:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Blokkeer handmatig slapen en scherm vergrendelen"
+
+msgid "This will result in higher energy consumption."
+msgstr "Dit zal resulteren in hogere energieconsumptie."
+
+msgid "Unblock"
+msgstr "Deblokkeren"
+
+msgid "Allow"
+msgstr "Toestaan"

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+msgid "Battery at %1%"
+msgstr "Akun varaus %1 %"
+
+msgid "Power & Battery"
+msgstr "Virranhallinta"
+
+msgid "%1 remaining"
+msgstr "%1 jäljellä"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automaattinen valmiustila ja näytönlukitus on poistettu käytöstä; ota uudelleen käyttöön keskinapsautuksella"
+
+msgid "Unknown reason."
+msgstr "Tuntematon syy"
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 haluaa estää valmiustilan ja näytönlukituksen. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 haluaa estää näytönlukituksen. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 haluaa estää valmiustilan. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 estää myös valmiustilan ja näytönlukituksen. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 estää myös näytönlukituksen. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 estää myös valmiustilan. (%2)"
+
+msgid "Balanced"
+msgstr "Tasapainoinen"
+
+msgid "Performance"
+msgstr "Suorituskyky"
+
+msgid "Charging"
+msgstr "Latautuu"
+
+msgid "Discharging"
+msgstr "Käytössä"
+
+msgid "Fully Charged"
+msgstr "Täydessä latauksessa"
+
+msgid "Not Charging"
+msgstr "Ei lataudu"
+
+msgid "Time To Full:"
+msgstr "Aikaa latautumiseen:"
+
+msgid "Remaining Time:"
+msgstr "Aikaa jäljellä:"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Show Energy Information…"
+msgstr "Näytä virrankulutustiedot…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Näytä kuvakkeessa akun varaus, ellei varaus ole täysi"
+
+msgid "Configure Power Management…"
+msgstr "Virransäästön asetukset…"
+
+msgid "Power Profile"
+msgstr "Virranhallintaprofiili"
+
+msgid "Battery Health:"
+msgstr "Akun terveys:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Estä valmiustila ja näytönlukitus"
+
+msgid "This will result in higher energy consumption."
+msgstr "Tämä johtaa suurempaan virrankulutukseen."
+
+msgid "Unblock"
+msgstr "Poista esto"
+
+msgid "Allow"
+msgstr "Salli"

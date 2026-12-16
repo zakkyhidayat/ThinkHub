@@ -5,6 +5,9 @@ project(ThinkHubQt VERSION 0.6.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# Distro packages find Qt and Kirigami through the system linker paths. Without this,
+# Qt's rpath feature adds an empty RUNPATH, which Fedora's rpmbuild rejects.
+set(CMAKE_SKIP_RPATH ON)
 
 # Default backend path compiled into the app. Packages set /usr/bin; developer builds keep /usr/local/bin.
 set(THINKHUB_CLI_PATH "/usr/local/bin/thinkpad-dashboard" CACHE FILEPATH "Installed backend CLI")

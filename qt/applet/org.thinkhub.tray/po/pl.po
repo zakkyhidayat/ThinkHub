@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
+
+msgid "Battery at %1%"
+msgstr "Bateria na %1%"
+
+msgid "Power & Battery"
+msgstr "Zasilanie i bateria"
+
+msgid "%1 remaining"
+msgstr "Pozostało %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Usypianie i blokowanie ekranu są wyłączone; kliknij środkowym, aby je włączyć ponownie"
+
+msgid "Unknown reason."
+msgstr "Nieznana przyczyna."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 chce zapobiegać usypianiu i blokowaniu ekranu. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 chce zapobiegać blokowaniu ekranu. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 chce zapobiec uśpieniu. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 także zapobiega usypianiu i blokowaniu ekranu. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 także zapobiega blokowaniu ekranu. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 także zapobiega uśpieniu. (%2)"
+
+msgid "Balanced"
+msgstr "Zrównoważony"
+
+msgid "Performance"
+msgstr "Wydajność"
+
+msgid "Charging"
+msgstr "Ładuje się"
+
+msgid "Discharging"
+msgstr "Rozładowuje się"
+
+msgid "Fully Charged"
+msgstr "W pełni naładowana"
+
+msgid "Not Charging"
+msgstr "Nie ładuje się"
+
+msgid "Time To Full:"
+msgstr "Czas do naładowania:"
+
+msgid "Remaining Time:"
+msgstr "Pozostały czas:"
+
+msgid "Unknown"
+msgstr "Nieznany"
+
+msgid "Show Energy Information…"
+msgstr "Pokaż dane o energii..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Pokaż procent baterii na ikonie, gdy nie jest w pełni naładowana"
+
+msgid "Configure Power Management…"
+msgstr "Ustawienia oszczędzania energii…"
+
+msgid "Power Profile"
+msgstr "Tryb zasilania"
+
+msgid "Battery Health:"
+msgstr "Stan baterii:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ręcznie zablokuj usypianie i blokowanie ekranu"
+
+msgid "This will result in higher energy consumption."
+msgstr "Spowoduje to większy pobór energii."
+
+msgid "Unblock"
+msgstr "Odblokuj"
+
+msgid "Allow"
+msgstr "Zezwól"

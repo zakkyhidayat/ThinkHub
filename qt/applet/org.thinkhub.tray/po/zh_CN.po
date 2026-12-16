@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "Battery at %1%"
+msgstr "电量 %1%"
+
+msgid "Power & Battery"
+msgstr "电源和电池"
+
+msgid "%1 remaining"
+msgstr "剩余 %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "自动休眠和锁屏功能已禁用；点击中键以重新启用"
+
+msgid "Unknown reason."
+msgstr "未知原因。"
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 想要阻止睡眠和锁屏。(%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 想要阻止锁屏。(%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 想要阻止睡眠。(%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 也在阻止睡眠和锁屏。(%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 也在阻止锁屏。(%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 也在阻止睡眠。(%2)"
+
+msgid "Balanced"
+msgstr "平衡"
+
+msgid "Performance"
+msgstr "性能"
+
+msgid "Charging"
+msgstr "正在充电"
+
+msgid "Discharging"
+msgstr "正在耗电"
+
+msgid "Fully Charged"
+msgstr "完全充满"
+
+msgid "Not Charging"
+msgstr "不在充电"
+
+msgid "Time To Full:"
+msgstr "充满所需时间："
+
+msgid "Remaining Time:"
+msgstr "剩余时间："
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Show Energy Information…"
+msgstr "显示电量信息(S)…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "电池图标在未充满时显示电量百分比"
+
+msgid "Configure Power Management…"
+msgstr "配置电源管理(C)…"
+
+msgid "Power Profile"
+msgstr "电源管理方案"
+
+msgid "Battery Health:"
+msgstr "电池健康水平："
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "阻止自动锁屏和睡眠"
+
+msgid "This will result in higher energy consumption."
+msgstr "这将增加耗电量。"
+
+msgid "Unblock"
+msgstr "取消阻止"
+
+msgid "Allow"
+msgstr "允许"

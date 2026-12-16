@@ -59,7 +59,7 @@ PlasmoidItem {
 
     toolTipMainText: percent >= 0 ? i18n("Battery at %1%", percent) : i18n("Power & Battery")
     toolTipSubText: [
-        timeVisible ? timeText() + (battery && battery.status === "Charging" ? " until full" : " remaining") : "",
+        timeVisible ? (battery && battery.status === "Charging" ? i18n("%1 until full", timeText()) : i18n("%1 remaining", timeText())) : "",
         sleepBlockOn ? i18n("Automatic sleep and screen locking are disabled; middle-click to re-enable")
                         : i18n("Automatic sleep and screen locking are enabled; middle-click to disable"),
         i18n("System is in %1 Power mode; scroll to change", powerModeName())
@@ -141,7 +141,7 @@ PlasmoidItem {
 
     function powerModeName() {
         const id = st.power && st.power.state ? st.power.state.active : ""
-        return ({ "power-saver": "Power Saver", "balanced": "Balanced", "performance": "Performance" })[id] || id
+        return ({ "power-saver": i18n("Power Saver"), "balanced": i18n("Balanced"), "performance": i18n("Performance") })[id] || id
     }
 
     // Scroll on the tray icon moves one power profile at a time.
@@ -198,13 +198,26 @@ PlasmoidItem {
             enqueue("profile", cli + " power set " + profiles[pendingProfile])
             sent = true
         }
-        if (pendingStart >= 0 && (pendingStart !== startValue || pendingEnd !== endValue)) {
-            enqueue("range", cli + " apply '" + JSON.stringify({ kind: "battery_thresholds", battery: battery.id,
-                                                                start: pendingStart, end: pendingEnd }) + "'")
-            sent = true
-        }
         if (!sent && running === "")
             clearPending()
+    }
+
+    // True when the staged charge limit differs from the laptop's current values.
+    readonly property bool rangeChanged: pendingStart >= 0 && !!battery
+                                         && (pendingStart !== startValue || pendingEnd !== endValue)
+
+    // Drops the staged charge limit and returns the handles to the laptop's values.
+    function resetRange() {
+        pendingStart = -1
+        pendingEnd = -1
+    }
+
+    // Sends only the charge limit, when the user presses Apply.
+    function applyRange() {
+        if (!rangeChanged)
+            return
+        enqueue("range", cli + " apply '" + JSON.stringify({ kind: "battery_thresholds", battery: battery.id,
+                                                            start: pendingStart, end: pendingEnd }) + "'")
     }
 
     function setMode(index) {
@@ -271,10 +284,10 @@ PlasmoidItem {
                     st = JSON.parse(stdout)
                     loadError = ""
                 } catch (e) {
-                    loadError = "Could not read the battery status."
+                    loadError = i18n("Could not read the battery status.")
                 }
             } else {
-                loadError = stderr !== "" ? stderr : "Could not read the battery status."
+                loadError = stderr !== "" ? stderr : i18n("Could not read the battery status.")
             }
             if (awaitingStatus) {
                 awaitingStatus = false
@@ -292,7 +305,7 @@ PlasmoidItem {
             queue = []
             clearPending()
             errorText = stderr.indexOf("Not authorized") >= 0 || stderr.indexOf("cancelled") >= 0
-                ? "Administrator approval was not given, so nothing was changed." : (stderr || "The change failed.")
+                ? i18n("Administrator approval was not given, so nothing was changed.") : (stderr || i18n("The change failed."))
             refresh()
             return
         }
@@ -329,25 +342,32 @@ PlasmoidItem {
 
     // The status word the applet shows next to the battery level.
     function chargingText() {
-        return battery ? String(battery.status || "") : ""
+        return battery ? statusText(battery.status) : ""
+    }
+
+    // Translates the battery status word from the backend.
+    function statusText(status) {
+        const names = { "Charging": i18n("Charging"), "Discharging": i18n("Discharging"),
+                        "Full": i18n("Fully Charged"), "Not charging": i18n("Not Charging") }
+        return names[status] || String(status || "")
     }
 
     // Remaining time while discharging, or time to full while charging, from energy and power.
     readonly property bool timeVisible: !!battery && (battery.status === "Discharging" || battery.status === "Charging")
-    readonly property string timeLabel: battery && battery.status === "Charging" ? "Time To Full:" : "Remaining Time:"
+    readonly property string timeLabel: battery && battery.status === "Charging" ? i18n("Time To Full:") : i18n("Remaining Time:")
     function timeText() {
         if (!battery || !(battery.power_w > 0))
-            return "Unknown"
+            return i18n("Unknown")
         const energy = battery.status === "Charging"
             ? battery.energy_full_wh - battery.energy_now_wh : battery.energy_now_wh
         const minutes = Math.round(energy / battery.power_w * 60)
         if (!isFinite(minutes) || minutes < 0)
-            return "Unknown"
+            return i18n("Unknown")
         return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0")
     }
 
     function modeName(id) {
-        return ({ "power-saver": "Power saver", "balanced": "Balanced", "performance": "Performance" })[id] || id
+        return ({ "power-saver": i18n("Power saver"), "balanced": i18n("Balanced"), "performance": i18n("Performance") })[id] || id
     }
 
     function launch(command) {
@@ -456,7 +476,7 @@ PlasmoidItem {
                         Layout.fillWidth: true
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: "Power Profile"
+                            text: i18n("Power Profile")
                         }
                         QQC2.Label {
                             text: root.modeName(root.profiles[profileSlider.value] || "")
@@ -517,10 +537,10 @@ PlasmoidItem {
                         Layout.fillWidth: true
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: "Battery"
+                            text: i18n("Battery")
                         }
                         QQC2.Label {
-                            text: root.percent >= 0 ? root.chargingText() + "  " + root.percent + "%" : "No battery"
+                            text: root.percent >= 0 ? root.chargingText() + "  " + root.percent + "%" : i18n("No battery")
                         }
                     }
                     QQC2.ProgressBar {
@@ -529,32 +549,20 @@ PlasmoidItem {
                         to: 100
                         value: Math.max(0, root.percent)
                     }
-                    GridLayout {
+                    // Time and health share one line to keep the section short.
+                    RowLayout {
                         Layout.fillWidth: true
-                        columns: 2
                         visible: !!root.battery
                         QQC2.Label {
                             visible: root.timeVisible
                             font: Kirigami.Theme.smallFont
-                            text: root.timeLabel
+                            text: root.timeLabel + " " + root.timeText()
                         }
-                        QQC2.Label {
-                            visible: root.timeVisible
-                            Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignRight
-                            font: Kirigami.Theme.smallFont
-                            text: root.timeText()
-                        }
+                        Item { Layout.fillWidth: true }
                         QQC2.Label {
                             font: Kirigami.Theme.smallFont
-                            text: "Battery Health:"
-                        }
-                        QQC2.Label {
-                            Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignRight
-                            font: Kirigami.Theme.smallFont
-                            text: root.battery && root.battery.health_percent !== undefined
-                                  ? Math.round(root.battery.health_percent) + "%" : "Unknown"
+                            text: i18n("Battery Health:") + " " + (root.battery && root.battery.health_percent !== undefined
+                                  ? Math.round(root.battery.health_percent) + "%" : i18n("Unknown"))
                         }
                     }
                 }
@@ -574,16 +582,18 @@ PlasmoidItem {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.smallSpacing
-                    QQC2.Label {
+                    // The start and stop summary sits on the title line.
+                    RowLayout {
                         Layout.fillWidth: true
-                        text: "Charge limit"
-                    }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        wrapMode: Text.Wrap
-                        font: Kirigami.Theme.smallFont
-                        opacity: 0.8
-                        text: "Start charging below " + rangeSlider.first.value + "%, stop at " + rangeSlider.second.value + "%"
+                        QQC2.Label {
+                            Layout.fillWidth: true
+                            text: i18n("Charge limit")
+                        }
+                        QQC2.Label {
+                            font: Kirigami.Theme.smallFont
+                            opacity: 0.8
+                            text: i18n("Start below %1%, stop at %2%", rangeSlider.first.value, rangeSlider.second.value)
+                        }
                     }
                     QQC2.RangeSlider {
                         id: rangeSlider
@@ -604,18 +614,17 @@ PlasmoidItem {
                             value: root.endValue
                             when: root.pendingStart < 0
                         }
+                        // Moving the handles only stages the values; Apply sends them.
                         first.onValueChanged: {
                             if (first.value !== root.startValue || root.pendingStart >= 0) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
-                                applyTimer.restart()
                             }
                         }
                         second.onValueChanged: {
                             if (second.value !== root.endValue || root.pendingStart >= 0) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
-                                applyTimer.restart()
                             }
                         }
                     }
@@ -631,6 +640,22 @@ PlasmoidItem {
                                 opacity: 0.65
                                 text: index * 10
                             }
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Item { Layout.fillWidth: true }
+                        QQC2.Button {
+                            text: i18n("Reset")
+                            icon.name: "edit-undo-symbolic"
+                            enabled: root.rangeChanged
+                            onClicked: root.resetRange()
+                        }
+                        QQC2.Button {
+                            text: i18n("Apply")
+                            icon.name: "dialog-ok-apply-symbolic"
+                            enabled: root.rangeChanged && root.running === ""
+                            onClicked: root.applyRange()
                         }
                     }
                 }
@@ -649,11 +674,11 @@ PlasmoidItem {
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: "Charging mode"
+                    text: i18n("Charging mode")
                 }
                 QQC2.ComboBox {
                     id: modeBox
-                    model: ["Normal", "Paused while plugged in"]
+                    model: [i18n("Normal"), i18n("Paused while plugged in")]
                     Binding {
                         target: modeBox
                         property: "currentIndex"
@@ -692,7 +717,7 @@ PlasmoidItem {
                         QQC2.Label {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
-                            text: "Manually Block Sleep and Screen Locking"
+                            text: i18n("Manually Block Sleep and Screen Locking")
                         }
                     }
                     RowLayout {
@@ -707,7 +732,7 @@ PlasmoidItem {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             font: Kirigami.Theme.smallFont
-                            text: "This will result in higher energy consumption."
+                            text: i18n("This will result in higher energy consumption.")
                         }
                     }
                     Repeater {

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sr@latin\n"
+
+msgid "Battery at %1%"
+msgstr "Baterija na %1%"
+
+msgid "Power & Battery"
+msgstr "Napajanje i baterija"
+
+msgid "%1 remaining"
+msgstr "Preostalo %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatsko spavanje i zaključavanje ekrana su isključeni; srednji klik ih ponovo uključuje"
+
+msgid "Unknown reason."
+msgstr "Nepoznat razlog."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 želi da blokira spavanje i zaključavanje ekrana. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 želi da blokira zaključavanje ekrana. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 želi da blokira spavanje. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 takođe blokira spavanje i zaključavanje ekrana. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 takođe blokira zaključavanje ekrana. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 takođe blokira spavanje. (%2)"
+
+msgid "Balanced"
+msgstr "Uravnoteženo"
+
+msgid "Performance"
+msgstr "Performanse"
+
+msgid "Charging"
+msgstr "Puni se"
+
+msgid "Discharging"
+msgstr "Prazni se"
+
+msgid "Fully Charged"
+msgstr "Skroz puna"
+
+msgid "Not Charging"
+msgstr "Ne puni se"
+
+msgid "Time To Full:"
+msgstr "Puna za:"
+
+msgid "Remaining Time:"
+msgstr "Preostalo vreme:"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Show Energy Information…"
+msgstr "Prikaži podatke o energiji…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Prikaži procenat baterije na ikonici kada nije skroz puna"
+
+msgid "Configure Power Management…"
+msgstr "Podesi upravljanje napajanjem…"
+
+msgid "Power Profile"
+msgstr "Profil napajanja"
+
+msgid "Battery Health:"
+msgstr "Zdravlje baterije:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ručno blokiraj spavanje i zaključavanje ekrana"
+
+msgid "This will result in higher energy consumption."
+msgstr "To će dovesti do veće potrošnje energije."
+
+msgid "Unblock"
+msgstr "Odblokiraj"
+
+msgid "Allow"
+msgstr "Dozvoli"

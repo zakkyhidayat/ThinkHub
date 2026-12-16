@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+msgid "Charging"
+msgstr "Σε φόρτιση"
+
+msgid "Discharging"
+msgstr "Αποφόρτιση"
+
+msgid "Fully Charged"
+msgstr "Πλήρως φορτισμένη"
+
+msgid "Not Charging"
+msgstr "Εκτός φόρτισης"
+
+msgid "Time To Full:"
+msgstr "Χρόνος για πλήρη φόρτιση:"
+
+msgid "Power Profile"
+msgstr "Προφίλ ενέργειας"

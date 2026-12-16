@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+msgid "Battery at %1%"
+msgstr "Akumuliatorius ties %1%"
+
+msgid "Power & Battery"
+msgstr "Maitinimas ir akumuliatorius"
+
+msgid "%1 remaining"
+msgstr "Liko %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatinis pristabdymas ir ekrano užrakinimas yra išjungti; spustelėkite viduriniuoju pelės mygtuku norėdami įjungti iš naujo"
+
+msgid "Unknown reason."
+msgstr "Priežastis nežinoma."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 nori blokuoti kompiuterio pristabdymą ir ekrano užrakinimą. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 nori blokuoti ekrano užrakinimą. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 nori blokuoti kompiuterio pristabdymą. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "Be to, %1 blokuoja kompiuterio pristabdymą ir ekrano užrakinimą. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "Be to, %1 blokuoja ekrano užrakinimą. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "Be to, %1 blokuoja kompiuterio pristabdymą. (%2)"
+
+msgid "Balanced"
+msgstr "Subalansuotas"
+
+msgid "Performance"
+msgstr "Našumas"
+
+msgid "Charging"
+msgstr "Įkraunamas"
+
+msgid "Discharging"
+msgstr "Išsikrauna"
+
+msgid "Fully Charged"
+msgstr "Pilnai įkrautas"
+
+msgid "Not Charging"
+msgstr "Nekraunamas"
+
+msgid "Time To Full:"
+msgstr "Laikas iki pilno įkrovimo:"
+
+msgid "Remaining Time:"
+msgstr "Liko laiko:"
+
+msgid "Unknown"
+msgstr "Nežinoma"
+
+msgid "Show Energy Information…"
+msgstr "Rodyti energijos informaciją…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Kai akumuliatorius nėra pilnai įkrautas, rodyti piktogramoje jo įkrovos procentinę dalį"
+
+msgid "Configure Power Management…"
+msgstr "Konfigūruoti maitinimo valdymą…"
+
+msgid "Power Profile"
+msgstr "Maitinimo profilis"
+
+msgid "Battery Health:"
+msgstr "Akumuliatoriaus naudingumas:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Rankiniu būdu blokuoti kompiuterio pristabdymą ir ekrano užrakinimą"
+
+msgid "This will result in higher energy consumption."
+msgstr "Tai sąlygos didesnį energijos vartojimą."
+
+msgid "Unblock"
+msgstr "Atblokuoti"
+
+msgid "Allow"
+msgstr "Leisti"

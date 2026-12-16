@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+msgid "Battery at %1%"
+msgstr "Batéria na %1%"
+
+msgid "Power & Battery"
+msgstr "Napájanie a batéria"
+
+msgid "%1 remaining"
+msgstr "%1 zostáva"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatický režim spánku a uzamknutie obrazovky sú vypnuté; opätovným kliknutím stredným tlačidlom myši ich zapnete."
+
+msgid "Unknown reason."
+msgstr "Neznámy dôvod."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 aplikácia zabraňuje spánku a uzamknutiu obrazovky (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 aplikácia zabraňuje spánku a uzamknutiu obrazovky (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 wants to block sleep. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 aplikácia zabraňuje spánku a uzamknutiu obrazovky (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 aplikácia zabraňuje spánku a uzamknutiu obrazovky (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 aplikácia zabraňuje spánku a uzamknutiu obrazovky (%2)"
+
+msgid "Balanced"
+msgstr "Vyvážený"
+
+msgid "Performance"
+msgstr "Vysoký výkon"
+
+msgid "Charging"
+msgstr "Nabíja sa"
+
+msgid "Discharging"
+msgstr "Vybíja sa"
+
+msgid "Fully Charged"
+msgstr "Plne nabitá"
+
+msgid "Not Charging"
+msgstr "Nenabíja sa"
+
+msgid "Time To Full:"
+msgstr "Čas do nabitia:"
+
+msgid "Remaining Time:"
+msgstr "Zostávajúci čas:"
+
+msgid "Unknown"
+msgstr "Neznáme"
+
+msgid "Show Energy Information…"
+msgstr "Zobraziť informácie o energii…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Zobrazenie percenta batérie na ikone, keď nie je úplne nabitá"
+
+msgid "Configure Power Management…"
+msgstr "Nastaviť správu napájania..."
+
+msgid "Power Profile"
+msgstr "Profil napájania"
+
+msgid "Battery Health:"
+msgstr "Zdravie batérie:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ručne zakázať spánok a uzamknutie obrazovky"
+
+msgid "This will result in higher energy consumption."
+msgstr "Ručne zakázať spánok a uzamknutie obrazovky"
+
+msgid "Unblock"
+msgstr "Odblokovať"
+
+msgid "Allow"
+msgstr "Povoliť"

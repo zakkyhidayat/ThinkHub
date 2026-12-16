@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: kk\n"
+
+msgid "Charging"
+msgstr "Толтырылып жатыр"
+
+msgid "Discharging"
+msgstr "Толуын жоғалтып жатыр"
+
+msgid "Fully Charged"
+msgstr "Әбден толды"
+
+msgid "Not Charging"
+msgstr "Толтырылмай жатыр"
+
+msgid "Time To Full:"
+msgstr "Толуға қалған уақыт:"

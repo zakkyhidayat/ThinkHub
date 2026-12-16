@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "Battery at %1%"
+msgstr "배터리 %1%"
+
+msgid "Power & Battery"
+msgstr "전원과 배터리"
+
+msgid "%1 remaining"
+msgstr "%1 남음"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "자동 절전 모드 진입과 화면 잠금이 비활성화됨. 가운데 단추로 클릭하여 다시 활성화"
+
+msgid "Unknown reason."
+msgstr "알 수 없는 오류."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1에서 절전 모드 진입과 화면 잠금을 차단했습니다. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1에서 화면 잠금을 차단했습니다. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1에서 절전 모드 진입을 차단했습니다. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1에서도 절전 모드 진입과 화면 잠금을 차단했습니다. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1에서도 화면 잠금을 차단했습니다.(%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1에서도 절전 모드 진입을 차단했습니다. (%2)"
+
+msgid "Balanced"
+msgstr "균형 조정"
+
+msgid "Performance"
+msgstr "성능"
+
+msgid "Charging"
+msgstr "충전 중"
+
+msgid "Discharging"
+msgstr "방전 중"
+
+msgid "Fully Charged"
+msgstr "완전히 충전됨"
+
+msgid "Not Charging"
+msgstr "충전하지 않음"
+
+msgid "Time To Full:"
+msgstr "완충까지 남은 시간:"
+
+msgid "Remaining Time:"
+msgstr "남은 시간:"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Show Energy Information…"
+msgstr "에너지 정보 표시(S)…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "완전히 충전되지 않았을 때 아이콘에 배터리 백분율 표시"
+
+msgid "Configure Power Management…"
+msgstr "전원 관리 설정(C)…"
+
+msgid "Power Profile"
+msgstr "전원 프로필"
+
+msgid "Battery Health:"
+msgstr "배터리 수명:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "절전 모드 진입과 화면 잠금 수동으로 차단"
+
+msgid "This will result in higher energy consumption."
+msgstr "에너지를 더 많이 소모합니다."
+
+msgid "Unblock"
+msgstr "차단 해제"
+
+msgid "Allow"
+msgstr "허용"

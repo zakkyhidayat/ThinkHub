@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+
+msgid "Battery at %1%"
+msgstr "Акумулятор заряджено на %1%"
+
+msgid "Power & Battery"
+msgstr "Живлення і акумулятор"
+
+msgid "%1 remaining"
+msgstr "Лишилося %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Автоматичне присипляння та блокування екрана вимкнено; клацніть середньою кнопкою миші, щоб увімкнути знову"
+
+msgid "Unknown reason."
+msgstr "Невідома причина."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 бажає вимкнути присипляння і блокування екрана. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 бажає вимкнути блокування екрана. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 бажає заблокувати присипляння. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 також блокує присипляння і блокування екрана (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 також вимикає блокування екрана. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 також вимикає присипляння. (%2)"
+
+msgid "Balanced"
+msgstr "Збалансований"
+
+msgid "Performance"
+msgstr "Швидкодія"
+
+msgid "Charging"
+msgstr "Заряджання"
+
+msgid "Discharging"
+msgstr "Розряджання"
+
+msgid "Fully Charged"
+msgstr "Повністю заряджено"
+
+msgid "Not Charging"
+msgstr "Не заряджається"
+
+msgid "Time To Full:"
+msgstr "Час до заряджання:"
+
+msgid "Remaining Time:"
+msgstr "Час, що залишився:"
+
+msgid "Unknown"
+msgstr "Невідомий"
+
+msgid "Show Energy Information…"
+msgstr "Показати дані щодо енергоспоживання…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Показувати заряд у відсотках на піктограмі, якщо заряджено не повністю"
+
+msgid "Configure Power Management…"
+msgstr "Налаштувати керування живленням…"
+
+msgid "Power Profile"
+msgstr "Профіль живлення"
+
+msgid "Battery Health:"
+msgstr "Залишкова місткість:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Блокування вручну присипляння і блокування екрана"
+
+msgid "This will result in higher energy consumption."
+msgstr "Це призведе до підвищеного споживання енергії."
+
+msgid "Unblock"
+msgstr "Розблокувати"
+
+msgid "Allow"
+msgstr "Дозволити"

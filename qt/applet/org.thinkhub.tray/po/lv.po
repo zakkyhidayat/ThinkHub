@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+msgid "Battery at %1%"
+msgstr "Baterijas līmenis ir %1 %"
+
+msgid "Power & Battery"
+msgstr "Energokontrole un baterija"
+
+msgid "%1 remaining"
+msgstr "%1 atlicis"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automātiskā ekrāna slēgšana un iesnaudināšana ir izslēgta. Ieslēdziet ar peles vidējo pogu."
+
+msgid "Unknown reason."
+msgstr "Nezināms iemesls."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "„%1“ vēlas bloķēt iesnaudināšanu un ekrāna slēgšanu. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "„%1“ vēlas bloķēt ekrāna slēgšanu. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "„%1“ vēlas bloķēt iesnaudināšanu. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "„%1“ arī bloķē iesnaudināšanu un ekrāna slēgšanu. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "„%1“ arī bloķē ekrāna slēgšanu. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "„%1“ arī bloķē iesnaudināšanu. (%2)"
+
+msgid "Balanced"
+msgstr "Balansēta"
+
+msgid "Performance"
+msgstr "Veiktspēja"
+
+msgid "Charging"
+msgstr "Uzlādējas"
+
+msgid "Discharging"
+msgstr "Izlādējas"
+
+msgid "Fully Charged"
+msgstr "Pilnībā uzlādēta"
+
+msgid "Not Charging"
+msgstr "Nelādē"
+
+msgid "Time To Full:"
+msgstr "Laiks līdz pilnai:"
+
+msgid "Remaining Time:"
+msgstr "Atlikušais laiks:"
+
+msgid "Show Energy Information…"
+msgstr "Rādīt energopatēriņa informāciju..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Rādīt baterijas atlikumu procentos uz ikonas, kad nav pilnībā uzlādēta"
+
+msgid "Configure Power Management…"
+msgstr "Konfigurēt energokontroli..."
+
+msgid "Power Profile"
+msgstr "Energokontroles profils"
+
+msgid "Battery Health:"
+msgstr "Baterijas veselība:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Manuāli bloķēt iesnaudināšanu un ekrāna slēgšanu"
+
+msgid "This will result in higher energy consumption."
+msgstr "Tas novedīs pie augstāka elektroenerģijas patēriņa."
+
+msgid "Unblock"
+msgstr "Atbloķēt"
+
+msgid "Allow"
+msgstr "Atļaut"

@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: vi\n"
+
+msgid "Battery at %1%"
+msgstr "Pin ở mức %1%"
+
+msgid "%1 remaining"
+msgstr "Còn được %1"
+
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgid "Performance"
+msgstr "Hiệu năng"
+
+msgid "Charging"
+msgstr "Đang sạc"
+
+msgid "Discharging"
+msgstr "Đang xả"
+
+msgid "Fully Charged"
+msgstr "Đã sạc đầy"
+
+msgid "Not Charging"
+msgstr "Đang không sạc"
+
+msgid "Time To Full:"
+msgstr "Thời gian đến khi đầy:"
+
+msgid "Remaining Time:"
+msgstr "Thời gian còn lại"
+
+msgid "Show Energy Information…"
+msgstr "Hiện thông tin năng lượng…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Hiện phần trăm pin trên biểu tượng khi chưa sạc đầy"
+
+msgid "Power Profile"
+msgstr "Hồ sơ nguồn điện"
+
+msgid "Battery Health:"
+msgstr "Sức chứa của pin:"

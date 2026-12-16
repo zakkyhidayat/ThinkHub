@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Battery at %1%"
+msgstr "bateria %%1(e)an"
+
+msgid "Power & Battery"
+msgstr "Energia eta bateria"
+
+msgid "%1 remaining"
+msgstr "%1 geratzen zaio"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Lokartze eta pantaila-giltzatze automatikoa ezgaituta daude; erdiko klik berriz gaitzeko"
+
+msgid "Unknown reason."
+msgstr "Arrazoi ezezaguna."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1(e)k lokartzea eta pantaila giltzatzea oztopatu nahi ditu. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1(e)k pantaila-giltzatzea oztopatu nahi du. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1(e)k lokartzea oztopatu nahi du. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 lokartzea eta pantaila-giltzatzea ere oztopatzen ari da. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 pantaila-giltzatzea ere oztopatzen ari da. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 lokartzea ere oztopatzen ari da. (%2)"
+
+msgid "Balanced"
+msgstr "Orekatua"
+
+msgid "Performance"
+msgstr "Errendimendua"
+
+msgid "Charging"
+msgstr "Kargatzen"
+
+msgid "Discharging"
+msgstr "Deskargatzen"
+
+msgid "Fully Charged"
+msgstr "Erabat kargatuta"
+
+msgid "Not Charging"
+msgstr "Ez da kargatzen ari"
+
+msgid "Time To Full:"
+msgstr "Betetzeko denbora:"
+
+msgid "Remaining Time:"
+msgstr "Geratzen den denbora:"
+
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+msgid "Show Energy Information…"
+msgstr "Erakutsi energiari buruzko informazioa..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Erakutsi bateriaren ehunekoa ikonoan, osorik kargatu gabe dagoenean"
+
+msgid "Configure Power Management…"
+msgstr "Konfiguratu energia-kudeaketa..."
+
+msgid "Power Profile"
+msgstr "Energia profila"
+
+msgid "Battery Health:"
+msgstr "Bateriaren osasuna:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Eskuz oztopatu lokartzea eta pantaila-giltzatzea"
+
+msgid "This will result in higher energy consumption."
+msgstr "Horrek energiaren kontsumoa handitzea eragingo du."
+
+msgid "Unblock"
+msgstr "Desblokeatu"
+
+msgid "Allow"
+msgstr "Baimendu"

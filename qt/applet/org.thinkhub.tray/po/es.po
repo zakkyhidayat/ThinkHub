@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "Battery at %1%"
+msgstr "Batería al %1 %"
+
+msgid "Power & Battery"
+msgstr "Energía y batería"
+
+msgid "%1 remaining"
+msgstr "%1 restante"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "La suspensión automática y el bloqueo de pantalla están desactivados. Clic central para volver a activarlos."
+
+msgid "Unknown reason."
+msgstr "Motivo desconocido."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 quiere bloquear la entrada en el modo de reposo y el bloqueo de la pantalla. (%2)."
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 quiere bloquear el bloqueo de la pantalla. (%2)."
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 quiere bloquear la entrada en el modo de reposo. (%2)."
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 también está bloqueando la entrada en el modo de suspensión y el bloqueo de la pantalla. (%2)."
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 también está bloqueando el bloqueo de la pantalla. (%2)."
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 también está bloqueando la entrada en el modo de reposo. (%2)."
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "Charging"
+msgstr "Cargando"
+
+msgid "Discharging"
+msgstr "Descargando"
+
+msgid "Fully Charged"
+msgstr "Completamente cargada"
+
+msgid "Not Charging"
+msgstr "No está cargando"
+
+msgid "Time To Full:"
+msgstr "Tiempo hasta que esté cargada:"
+
+msgid "Remaining Time:"
+msgstr "Tiempo restante:"
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "Show Energy Information…"
+msgstr "Mostrar información sobre la energía…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Mostrar el porcentaje de la batería en el icono cuando no está completamente cargada"
+
+msgid "Configure Power Management…"
+msgstr "Configurar la gestión de energía…"
+
+msgid "Power Profile"
+msgstr "Perfil de energía"
+
+msgid "Battery Health:"
+msgstr "Estado de salud de la batería:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Bloquear manualmente el modo de reposo y el bloqueo de pantalla"
+
+msgid "This will result in higher energy consumption."
+msgstr "Esto provocará que se consuma más energía."
+
+msgid "Unblock"
+msgstr "Desbloquear"
+
+msgid "Allow"
+msgstr "Permitir"

@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Battery at %1%"
+msgstr "बैटरी %1% पर है"
+
+msgid "%1 remaining"
+msgstr "%1 बाकी"
+
+msgid "Balanced"
+msgstr "संतुलित"
+
+msgid "Performance"
+msgstr "निष्पादन"
+
+msgid "Charging"
+msgstr "चार्ज कर रहा है"
+
+msgid "Discharging"
+msgstr "चार्ज कम हो रहा है"
+
+msgid "Fully Charged"
+msgstr "पूर्णता: चार्ज"
+
+msgid "Not Charging"
+msgstr "चार्ज नहीं हो रहा है"
+
+msgid "Time To Full:"
+msgstr "पूरा हाने को समय:"
+
+msgid "Remaining Time:"
+msgstr "बकाया समय :"
+
+msgid "Show Energy Information…"
+msgstr "ऊर्जा की जानकारी दिखाएं…"
+
+msgid "Power Profile"
+msgstr "पावर प्रोफाइल"
+
+msgid "Battery Health:"
+msgstr "बैटरी स्वास्थ्य:"

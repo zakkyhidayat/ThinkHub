@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+
+msgid "Battery at %1%"
+msgstr "Батерия на %1%"
+
+msgid "Power & Battery"
+msgstr "Захранване и батерия"
+
+msgid "%1 remaining"
+msgstr "Остават %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Автоматичното приспиване и заключване на екрана са деактивирани, натиснете среден бутон на мишката за активиране"
+
+msgid "Unknown reason."
+msgstr "Неизвестна причина."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 иска да блокира приспиването и заключването на екрана. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 иска да блокира заключването на екрана. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 иска да блокира приспиването. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 блокира и приспиването и заключването на екрана. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 предотвратява и заключването на екрана. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 блокира и приспиването. (%2)"
+
+msgid "Balanced"
+msgstr "Балансирано"
+
+msgid "Performance"
+msgstr "Производителност"
+
+msgid "Charging"
+msgstr "Зареждане"
+
+msgid "Discharging"
+msgstr "Разтоварване"
+
+msgid "Fully Charged"
+msgstr "Напълно заредена"
+
+msgid "Not Charging"
+msgstr "Не се зарежда"
+
+msgid "Time To Full:"
+msgstr "Време до пълно зареждане:"
+
+msgid "Remaining Time:"
+msgstr "Оставащо време:"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Show Energy Information…"
+msgstr "Показване на информация за енергията…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Показване на проценти в иконата на батерията при непълно зареждане"
+
+msgid "Configure Power Management…"
+msgstr "Настройки на управление на енергията…"
+
+msgid "Power Profile"
+msgstr "Енергиен профил"
+
+msgid "Battery Health:"
+msgstr "Техническо състояние на батерията:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Ръчно блокиране на приспиване и заключване на екрана"
+
+msgid "This will result in higher energy consumption."
+msgstr "Това ще доведе до повишена консумация на енергия."
+
+msgid "Unblock"
+msgstr "Отблокиране"
+
+msgid "Allow"
+msgstr "Разрешаване"

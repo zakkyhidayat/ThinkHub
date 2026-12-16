@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+
+msgid "Battery at %1%"
+msgstr "Baterai di %1%"
+
+msgid "%1 remaining"
+msgstr "Tersisa %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Otomatis tidur dan penguncian layar dinonfungsikan; klik tengah untuk memfungsikan ulang"
+
+msgid "Balanced"
+msgstr "Seimbang"
+
+msgid "Performance"
+msgstr "Performa"
+
+msgid "Charging"
+msgstr "Mengecas"
+
+msgid "Discharging"
+msgstr "Menguras"
+
+msgid "Fully Charged"
+msgstr "Tercas Penuh"
+
+msgid "Not Charging"
+msgstr "Tidak Mengecas"
+
+msgid "Time To Full:"
+msgstr "Waktu Hingga Penuh:"
+
+msgid "Remaining Time:"
+msgstr "Waktu Tersisa:"
+
+msgid "Show Energy Information…"
+msgstr "Tampilkan Informasi Energi..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Tampilkan Persentase Baterai pada Ikon Ketika Belum Terisi Penuh"
+
+msgid "Configure Power Management…"
+msgstr "Konfigurasi Pengelolaan Daya..."
+
+msgid "Power Profile"
+msgstr "Profil Daya"
+
+msgid "Battery Health:"
+msgstr "Kesehatan Baterai:"
+
+msgid "Unblock"
+msgstr "Buka blokir"

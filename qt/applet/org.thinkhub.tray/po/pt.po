@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+msgid "Battery at %1%"
+msgstr "Bateria está a %1%"
+
+msgid "Power & Battery"
+msgstr "Energia & Bateria"
+
+msgid "%1 remaining"
+msgstr "Faltam %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "A suspensão e o bloqueio do ecrã automáticos estão desativados; clique no botão do meio do rato para reativar"
+
+msgid "Unknown reason."
+msgstr "Razão desconhecida."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "O %1 quer impedir a suspensão e o bloqueio do ecrã. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "O %1 quer a impedir o bloqueio do ecrã. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "O %1 quer a impedir a suspensão. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "O %1 está também a impedir a suspensão e o bloqueio do ecrã. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "O %1 está também a impedir o bloqueio do ecrã. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "O %1 está também a impedir a suspensão. (%2)"
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Performance"
+msgstr "Melhor desempenho"
+
+msgid "Charging"
+msgstr "A carregar"
+
+msgid "Discharging"
+msgstr "A descarregar"
+
+msgid "Fully Charged"
+msgstr "Completamente carregada"
+
+msgid "Not Charging"
+msgstr "Não está a carregar"
+
+msgid "Time To Full:"
+msgstr "Tempo até carregamento total:"
+
+msgid "Remaining Time:"
+msgstr "Tempo restante:"
+
+msgid "Show Energy Information…"
+msgstr "Mostrar a informação de energia…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Mostrar percentagem da Bateria no ícone quando não carregada completamente"
+
+msgid "Configure Power Management…"
+msgstr "Configurar a Gestão de Energia..."
+
+msgid "Power Profile"
+msgstr "Perfil de energia"
+
+msgid "Battery Health:"
+msgstr "Saúde da Bateria:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Bloquear manualmente a suspensão e o bloqueio do ecrã"
+
+msgid "This will result in higher energy consumption."
+msgstr "Isto vai resultar num maior consumo de energia."
+
+msgid "Unblock"
+msgstr "Desbloquear"
+
+msgid "Allow"
+msgstr "Permitir"

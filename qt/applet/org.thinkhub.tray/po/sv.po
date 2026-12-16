@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+msgid "Battery at %1%"
+msgstr "Batteri %1 %"
+
+msgid "Power & Battery"
+msgstr "Ström och batteri"
+
+msgid "%1 remaining"
+msgstr "%1 återstår"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatiskt viloläge och skärmlåsning är inaktiverade. Mittenklicka för att aktivera igen."
+
+msgid "Unknown reason."
+msgstr "Okänd orsak."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 vill förhindra viloläge och skärmlåsning (%2)."
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 vill förhindra skärmlåsning (%2)."
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 vill förhindra viloläge (%2)."
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 förhindrar också viloläge och skärmlåsning (%2)."
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 förhindrar också skärmlåsning (%2)."
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 förhindrar också viloläge (%2)."
+
+msgid "Balanced"
+msgstr "balanserad"
+
+msgid "Performance"
+msgstr "Prestanda"
+
+msgid "Charging"
+msgstr "Laddas"
+
+msgid "Discharging"
+msgstr "Laddas ur"
+
+msgid "Fully Charged"
+msgstr "Fulladdat"
+
+msgid "Not Charging"
+msgstr "Laddas inte"
+
+msgid "Time To Full:"
+msgstr "Tid till fulladdat:"
+
+msgid "Remaining Time:"
+msgstr "Återstående tid:"
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Show Energy Information…"
+msgstr "Visa information om energi…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Visa batteriets procentvärde på ikon om inte fulladdat"
+
+msgid "Configure Power Management…"
+msgstr "Anpassa strömsparhantering…"
+
+msgid "Power Profile"
+msgstr "Strömsparprofil"
+
+msgid "Battery Health:"
+msgstr "Batterikapacitet:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Förhindra viloläge och skärmlåsning manuellt"
+
+msgid "This will result in higher energy consumption."
+msgstr "Det resulterar i högre energiförbrukning."
+
+msgid "Unblock"
+msgstr "Sluta blockera"
+
+msgid "Allow"
+msgstr "Tillåt"

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "Battery at %1%"
+msgstr "Akku bei %1 %"
+
+msgid "Power & Battery"
+msgstr "Energie & Akku"
+
+msgid "%1 remaining"
+msgstr "%1 verbleibend"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatischer Standby-Modus und Bildschirmsperre sind deaktiviert – mit der mittleren Maustaste wieder aktivieren"
+
+msgid "Unknown reason."
+msgstr "Unbekannter Grund."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 möchte den Standby-Modus und die Bildschirmsperre verhindern. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 möchte die Bildschirmsperre verhindern. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 möchte den Standby-Modus verhindern. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 verhindert ebenfalls den Standby-Modus und die Bildschirmsperre. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 verhindert ebenfalls die Bildschirmsperre. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 verhindert ebenfalls den Standby-Modus. (%2)"
+
+msgid "Balanced"
+msgstr "Ausgeglichen"
+
+msgid "Performance"
+msgstr "Leistung"
+
+msgid "Charging"
+msgstr "Wird geladen"
+
+msgid "Discharging"
+msgstr "Wird entladen"
+
+msgid "Fully Charged"
+msgstr "Vollständig geladen"
+
+msgid "Not Charging"
+msgstr "Wird nicht geladen"
+
+msgid "Time To Full:"
+msgstr "Zeit bis Akku voll:"
+
+msgid "Remaining Time:"
+msgstr "Verbleibende Zeit:"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "Show Energy Information…"
+msgstr "Energie-Informationen anzeigen …"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Prozentualen Ladestand auf Symbol anzeigen, wenn nicht voll geladen"
+
+msgid "Configure Power Management…"
+msgstr "Energieverwaltung einrichten …"
+
+msgid "Power Profile"
+msgstr "Energieprofil"
+
+msgid "Battery Health:"
+msgstr "Akkugesundheit:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Standby-Modus und Bildschirmsperre manuell verhindern"
+
+msgid "This will result in higher energy consumption."
+msgstr "Das verursacht einen höheren Energieverbrauch."
+
+msgid "Unblock"
+msgstr "Nicht mehr verhindern"
+
+msgid "Allow"
+msgstr "Zulassen"

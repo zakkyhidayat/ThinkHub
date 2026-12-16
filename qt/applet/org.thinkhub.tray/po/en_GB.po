@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgid "Battery at %1%"
+msgstr "Battery at %1%"
+
+msgid "%1 remaining"
+msgstr "%1 remaining"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+
+msgid "Balanced"
+msgstr "Balanced"
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Charging"
+msgstr "Charging"
+
+msgid "Discharging"
+msgstr "Discharging"
+
+msgid "Fully Charged"
+msgstr "Fully Charged"
+
+msgid "Not Charging"
+msgstr "Not Charging"
+
+msgid "Time To Full:"
+msgstr "Time To Full:"
+
+msgid "Remaining Time:"
+msgstr "Remaining Time:"
+
+msgid "Show Energy Information…"
+msgstr "Show Energy Information…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Show Battery Percentage on Icon When Not Fully Charged"
+
+msgid "Configure Power Management…"
+msgstr "Configure Power Management…"
+
+msgid "Power Profile"
+msgstr "Power Profile"
+
+msgid "Battery Health:"
+msgstr "Battery Health:"
+
+msgid "Unblock"
+msgstr "Unblock"

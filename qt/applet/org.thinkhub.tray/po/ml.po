@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "Battery at %1%"
+msgstr "ബാറ്ററി %1%"
+
+msgid "%1 remaining"
+msgstr "%1 ശേഷിക്കുന്നു"
+
+msgid "Charging"
+msgstr "ചാർജ് ചെയ്യുന്നു"
+
+msgid "Fully Charged"
+msgstr "മുഴുവനും ചാര്‍ജ്ജ് ചെയ്തിരിയ്ക്കുന്നു"
+
+msgid "Not Charging"
+msgstr "ചാർജ് ആകുന്നില്ല"
+
+msgid "Time To Full:"
+msgstr "പൂർണ്ണമാകാനുള്ള സമയം:"
+
+msgid "Remaining Time:"
+msgstr "ശേഷിക്കുന്ന സമയം:"
+
+msgid "Show Energy Information…"
+msgstr "ഊർജ്ജ വിവരങ്ങൾ കാണിക്കുക… (S)"
+
+msgid "Battery Health:"
+msgstr "ബാറ്ററി ആരോഗ്യം:"

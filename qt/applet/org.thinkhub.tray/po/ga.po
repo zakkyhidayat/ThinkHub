@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ga\n"
+
+msgid "Battery at %1%"
+msgstr "Cadhnra ag %1"
+
+msgid "Power & Battery"
+msgstr "Cumhachta & Cadhnra"
+
+msgid "%1 remaining"
+msgstr "%1 fagtha"
+
+msgid "Unknown reason."
+msgstr "Cúis anaithnid."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "Tá %1 ag iarraidh codladh agus glas scáileáin a bhlocáil. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "Tá %1 ag iarraidh glas scáileáin a bhlocáil. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "Tá %1 ag iarraidh codladh a bhlocáil. (%2)"
+
+msgid "Performance"
+msgstr "Feidhmíocht"
+
+msgid "Charging"
+msgstr "Á Luchtú"
+
+msgid "Discharging"
+msgstr "Á Díluchtú"
+
+msgid "Fully Charged"
+msgstr "Luchtaithe Go hIomlán "
+
+msgid "Not Charging"
+msgstr "Níl Á Luchtú"
+
+msgid "Remaining Time:"
+msgstr "Am Fagtha:"
+
+msgid "Show Energy Information…"
+msgstr "Taispeáin eolas faoin lucht"
+
+msgid "Configure Power Management…"
+msgstr "Cumraigh Bainisteoireacht Cumhachta..."
+
+msgid "Power Profile"
+msgstr "Próifíl Chumhachta"
+
+msgid "Battery Health:"
+msgstr "Riocht an Chadhnra:"
+
+msgid "Unblock"
+msgstr "Díbhlocáil"
+
+msgid "Allow"
+msgstr "Ceadaigh"

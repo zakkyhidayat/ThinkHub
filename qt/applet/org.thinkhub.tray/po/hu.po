@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "Battery at %1%"
+msgstr "Akkumulátor %1%-on"
+
+msgid "Power & Battery"
+msgstr "Energia és akkumulátor"
+
+msgid "%1 remaining"
+msgstr "%1 van hátra"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Automatikus felfüggesztés és képernyőzárolás kikapcsolva; kattintson a középső gombbal a bekapcsoláshoz"
+
+msgid "Unknown reason."
+msgstr "Ismeretlen ok."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "A(z) %1 meg akarja tiltani az altatást és a képernyőzárolást. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "A(z) %1 meg akarja tiltani a képernyőzárolást. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "A(z) %1 meg akarja tiltani az altatást. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "A(z) %1 emellett tiltja az altatást és a képernyőzárolást. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "A(z) %1 emellett tiltja a képernyőzárolást. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "A(z) %1 emellett tiltja az altatást. (%2)"
+
+msgid "Balanced"
+msgstr "Kiegyensúlyozott"
+
+msgid "Performance"
+msgstr "Teljesítmény"
+
+msgid "Charging"
+msgstr "Töltés"
+
+msgid "Discharging"
+msgstr "Kisütés"
+
+msgid "Fully Charged"
+msgstr "Teljesen feltöltve"
+
+msgid "Not Charging"
+msgstr "Nincs töltés"
+
+msgid "Time To Full:"
+msgstr "Idő a feltöltésig:"
+
+msgid "Remaining Time:"
+msgstr "Hátralévő idő:"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Show Energy Information…"
+msgstr "Energiakezelési jellemzők megjelenítése…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Százalékos érték megjelenítése az ikonon, ha nincs teljesen feltöltve"
+
+msgid "Configure Power Management…"
+msgstr "Energiakezelési beállítások…"
+
+msgid "Power Profile"
+msgstr "Energiakezelési profil"
+
+msgid "Battery Health:"
+msgstr "Akkumulátor állapota:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Altatás és képernyőzárolás letiltása kézzel"
+
+msgid "This will result in higher energy consumption."
+msgstr "Ez magasabb energiafogyasztást eredményez."
+
+msgid "Unblock"
+msgstr "Tiltás feloldása"
+
+msgid "Allow"
+msgstr "Engedélyezés"

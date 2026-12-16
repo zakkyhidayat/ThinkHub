@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+msgid "Battery at %1%"
+msgstr "Aku %1%"
+
+msgid "%1 remaining"
+msgstr "%1 jäänud"
+
+msgid "Charging"
+msgstr "Laeb"
+
+msgid "Discharging"
+msgstr "Mahalaadimisel"
+
+msgid "Fully Charged"
+msgstr "Täielikult laetud"
+
+msgid "Not Charging"
+msgstr "Ei lae"
+
+msgid "Time To Full:"
+msgstr "Aeg täitumiseni:"
+
+msgid "Remaining Time:"
+msgstr "Järelejäänud aeg:"
+
+msgid "Battery Health:"
+msgstr "Aku korrasolek:"

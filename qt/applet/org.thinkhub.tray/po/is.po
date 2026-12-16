@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+msgid "Battery at %1%"
+msgstr "Rafhlaða í %1%"
+
+msgid "Power & Battery"
+msgstr "Orka og rafhlaða"
+
+msgid "%1 remaining"
+msgstr "%1 eftir"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Sjálfvirk svæfing og skjálæsing eru óvirk; miðjusmelltu til að gera þau virk"
+
+msgid "Unknown reason."
+msgstr "Óþekktar ástæður."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 vill koma í veg fyrir svæfingu og skjálæsingu. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 vill koma í veg fyrir skjálæsingu. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 vill koma í veg fyrir svæfingu. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 kemur einnig í veg fyrir svæfingu og skjálæsingu. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 kemur einnig í veg fyrir skjálæsingu. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 kemur einnig í veg fyrir svæfingu. (%2)"
+
+msgid "Balanced"
+msgstr "Jafnvægi"
+
+msgid "Performance"
+msgstr "Afköst"
+
+msgid "Charging"
+msgstr "Í hleðslu"
+
+msgid "Discharging"
+msgstr "Afhleðst"
+
+msgid "Fully Charged"
+msgstr "Fullhlaðin"
+
+msgid "Not Charging"
+msgstr "Ekki í hleðslu"
+
+msgid "Time To Full:"
+msgstr "Tími að fullri hleðslu:"
+
+msgid "Remaining Time:"
+msgstr "Tími sem eftir er:"
+
+msgid "Show Energy Information…"
+msgstr "Sýna orkuupplýsingar…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Sýna hleðsluprósentu rafhlöðu á tákni þegar hún er ekki með fulla hleðslu"
+
+msgid "Configure Power Management…"
+msgstr "Grunnstilla gangstýringu…"
+
+msgid "Power Profile"
+msgstr "Orkuprófíll"
+
+msgid "Battery Health:"
+msgstr "Ástand rafhlöðu:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Loka handvirkt á svæfingu og skjálæsingu"
+
+msgid "This will result in higher energy consumption."
+msgstr "Þetta hefur í för með sér meiri orkunotkun."
+
+msgid "Unblock"
+msgstr "Opna á"
+
+msgid "Allow"
+msgstr "Leyfa"

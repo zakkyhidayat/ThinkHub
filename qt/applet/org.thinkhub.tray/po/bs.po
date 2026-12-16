@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bs\n"
+
+msgid "Charging"
+msgstr "Puni se"
+
+msgid "Discharging"
+msgstr "Prazni se"
+
+msgid "Fully Charged"
+msgstr "Potpuno napunjeno"
+
+msgid "Not Charging"
+msgstr "Ne puni se"
+
+msgid "Time To Full:"
+msgstr "Vrijeme za punjenje:"

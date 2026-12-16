@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: az\n"
+
+msgid "Battery at %1%"
+msgstr "Batareya %1%-dir"
+
+msgid "Power & Battery"
+msgstr "Güc və batareya"
+
+msgid "%1 remaining"
+msgstr "%1 qaldı"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "Avtomatik yuxu və ekran kilidlənməsi söndürülüb, aktiv etmək üçün orta düyməyə vurun"
+
+msgid "Unknown reason."
+msgstr "Naməlum səbəb."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 yuxu rejiminə keçidi və ekranın kilidlənməsini əngəlləmək istəyir. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 ekranın kilidlənməsini əngəlləmək istəyir (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 yuxu rejiminə keçidi əngəlləmək istəyir. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "Həmçinin %1 yuxu rejimini və ekranın kilidlənməsini əngəlləyir. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "Həmçinin %1 ekranın kilidlənməsini əngəlləyir. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "Həmçinin %1 yuxu rejimini əngəlləyir (%2)"
+
+msgid "Balanced"
+msgstr "Tarazlaşdırılmış"
+
+msgid "Performance"
+msgstr "Məhsuldar"
+
+msgid "Charging"
+msgstr "Yüklənir"
+
+msgid "Discharging"
+msgstr "Boşalır"
+
+msgid "Fully Charged"
+msgstr "Tam Dolmuş"
+
+msgid "Not Charging"
+msgstr "Dolmur"
+
+msgid "Time To Full:"
+msgstr "Dolma müddəti:"
+
+msgid "Remaining Time:"
+msgstr "Qalan vaxt:"
+
+msgid "Show Energy Information…"
+msgstr "Enerji məlumatlarını göstərmək..."
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "Tam dolmadıqda batareyanın faizi nişanda göstərilsin"
+
+msgid "Configure Power Management…"
+msgstr "Enerjiyə qənaət rejimini tənzimləyin..."
+
+msgid "Power Profile"
+msgstr "Enerji profili"
+
+msgid "Battery Health:"
+msgstr "Batareyanın vəziyyəti:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "Avtomatik yuxu rejiminə keçidi və ekranın kilidlənməsini əngəlləyin"
+
+msgid "This will result in higher energy consumption."
+msgstr "Bu yüksək enerji sərfiyyatına səbəb olacaq."
+
+msgid "Unblock"
+msgstr "Ləğv edin"
+
+msgid "Allow"
+msgstr "İcazə verin"

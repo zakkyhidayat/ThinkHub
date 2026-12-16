@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+
+msgid "Battery at %1%"
+msgstr "הסוללה טעונה ב־%1%"
+
+msgid "Power & Battery"
+msgstr "צריכת חשמל וסוללה"
+
+msgid "%1 remaining"
+msgstr "נותרו %1"
+
+msgid "Automatic sleep and screen locking are disabled; middle-click to re-enable"
+msgstr "שינה ונעילת מסך אוטומטית מושבתות, לחיצת עכבר אמצעית תפעיל מחדש"
+
+msgid "Unknown reason."
+msgstr "סיבה לא ידועה."
+
+msgid "%1 wants to block sleep and screen locking. (%2)"
+msgstr "%1 רוצה לחסום שינה ונעילת מסך. (%2)"
+
+msgid "%1 wants to block screen locking. (%2)"
+msgstr "%1 רוצה לחסום נעילת מסך. (%2)"
+
+msgid "%1 wants to block sleep. (%2)"
+msgstr "%1 רוצה לחסום שינה. (%2)"
+
+msgid "%1 is also blocking sleep and screen locking. (%2)"
+msgstr "%1 גם חוסם שינה ונעילת מסך. (%2)"
+
+msgid "%1 is also blocking screen locking. (%2)"
+msgstr "%1 גם חוסם נעילת מסך. (%2)"
+
+msgid "%1 is also blocking sleep. (%2)"
+msgstr "%1 גם חוסם שינה. (%2)"
+
+msgid "Balanced"
+msgstr "מאוזן"
+
+msgid "Performance"
+msgstr "ביצועים משופרים"
+
+msgid "Charging"
+msgstr "בטעינה"
+
+msgid "Discharging"
+msgstr "נפרקת"
+
+msgid "Fully Charged"
+msgstr "טעונה במלואה"
+
+msgid "Not Charging"
+msgstr "לא בטעינה"
+
+msgid "Time To Full:"
+msgstr "זמן לסיום הטעינה:"
+
+msgid "Remaining Time:"
+msgstr "זמן שנותר:"
+
+msgid "Unknown"
+msgstr "לא ידוע"
+
+msgid "Show Energy Information…"
+msgstr "הצגת פרטי אנרגיה…"
+
+msgid "Show Battery Percentage on Icon When Not Fully Charged"
+msgstr "הצגת אחוזי הטעונה על הסמל כשהסוללה טעונה חלקית"
+
+msgid "Configure Power Management…"
+msgstr "ניהול צריכת חשמל…"
+
+msgid "Power Profile"
+msgstr "פרופיל צריכת חשמל"
+
+msgid "Battery Health:"
+msgstr "בריאות הסוללה:"
+
+msgid "Manually Block Sleep and Screen Locking"
+msgstr "חסימת שינה ונעילת מסך ידנית"
+
+msgid "This will result in higher energy consumption."
+msgstr "הפעולה הזאת תגביר את צריכת החשמל."
+
+msgid "Unblock"
+msgstr "שחרור חסימה"
+
+msgid "Allow"
+msgstr "לאפשר"
