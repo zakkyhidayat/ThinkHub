@@ -17,15 +17,27 @@
 
 <p align="center"><sub>Screenshots: ThinkPad X13 Gen 2i, openSUSE Tumbleweed with Breeze and Plasma 6.</sub></p>
 
-**Release 0.6.1.** One package, `thinkhub-qt`. It is unsigned and has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
+**Release 0.6.1.** One app, `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10 and Debian 13. The RPM packages are signed; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
 
 ## Install
 
-Build the package on openSUSE Tumbleweed or Fedora 43 and install it:
+Download the package for your distro from the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub/releases/tag/v0.6.1), then install it:
 
 ```bash
-sudo zypper install ./dist/thinkhub-qt-0.6.1-1.tumbleweed.x86_64.rpm
+# openSUSE Tumbleweed
+sudo zypper install ./thinkhub-qt-0.6.1-1.tumbleweed.x86_64.rpm
+
+# Fedora 44 (use the fedora45 file on Fedora 45)
+sudo dnf install ./thinkhub-qt-0.6.1-1.fedora44.x86_64.rpm
+
+# Ubuntu 26.10
+sudo apt install ./thinkhub-qt_0.6.1-1_ubuntu2610_amd64.deb
+
+# Debian 13
+sudo apt install ./thinkhub-qt_0.6.1-1_debian13_amd64.deb
 ```
+
+Check the RPM signature with `rpm -K` after importing `thinkhub-release-key.asc` from the release, and verify every file with `sha256sum -c SHA256SUMS`.
 
 Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery tray applet, add **ThinkHub Power & Battery** in the Plasma system tray settings. Package installation requires administrator authorization; simply opening the dashboard does not.
 
@@ -59,14 +71,16 @@ Manual fan curves, general BIOS editing from the app, automatic startup/resume a
 
 Requires Linux and **Rust 1.85+**. The backend builds with `cargo build --release --locked` and needs no GUI libraries.
 
-**Qt 6 app:** needs Qt 6.5+ (Widgets, Qml, Quick), CMake 3.21+, and KDE Frameworks' Kirigami (`kf6-kirigami-imports` on openSUSE). See [qt/README.md](qt/README.md).
+**Qt 6 app:** needs Qt 6.5+ (Widgets, Qml, Quick), CMake 3.21+, and KDE Frameworks' Kirigami 6 (`kf6-kirigami-imports` on openSUSE, `kf6-kirigami` on Fedora, `qml6-module-org-kde-kirigami` on Debian and Ubuntu). See [qt/README.md](qt/README.md).
 
 ```sh
 cargo build --release --locked
 cmake -S qt -B dist/qt-build -DCMAKE_BUILD_TYPE=Release -DTHINKHUB_CLI_PATH=/usr/bin/thinkpad-dashboard
 cmake --build dist/qt-build -j
-python3 scripts/package-native.py --baseline tumbleweed
+python3 scripts/package-native.py --baseline tumbleweed   # or fedora44, fedora45, ubuntu2610, debian13
 ```
+
+Run the packaging step on the distro the package is for. The script writes into `dist/`.
 
 Use `THINKHUB_CLI_PATH=/usr/bin/thinkpad-dashboard` for builds that are packaged, so the app finds the installed CLI.
 
