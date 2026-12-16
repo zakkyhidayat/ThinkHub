@@ -98,6 +98,10 @@ Reports from more ThinkPad generations, Intel/AMD platforms and desktops are wel
 
 Developer references: [architecture](docs/ARCHITECTURE.md), [backend CLI](docs/CLI.md) and [roadmap](docs/PLAN.md).
 
-## License and independence
+## Origin, license and independence
+
+ThinkHub was started by [marioyordanov20039-debug](https://github.com/marioyordanov20039-debug/ThinkHub), whose commits make up the project's early history. This repository, [zakkyhidayat/ThinkHub](https://github.com/zakkyhidayat/ThinkHub), carries the work forward, including the Qt 6 app and the tray applet.
+
+This is a personal hobby project, built with help from AI tools. It is updated when needed, not on a fixed schedule.
 
 ThinkHub code and its original TH icon are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; the app links the distro's Qt and KDE Frameworks libraries. ThinkHub is an independent community project, not affiliated with or endorsed by Lenovo. ThinkPad is a Lenovo trademark.
