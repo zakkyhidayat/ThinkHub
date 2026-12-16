@@ -4,7 +4,7 @@
 
 # ThinkHub
 
-**Your ThinkPad, at a glance.** ThinkHub shows the battery, temperatures, fan, hardware and supported controls of a ThinkPad on Linux, in plain language. One Rust backend serves a **Qt 6** app and a **KDE Plasma system tray applet** with the same battery controls.
+**Your ThinkPad, at a glance.** ThinkHub shows the battery, temperatures, fan, hardware and supported controls of a ThinkPad on Linux, in plain language. A Rust backend serves a **Qt 6** app and a **KDE Plasma system tray applet**, and both offer the same battery controls.
 
 <p align="center">
   <img src="docs/images/qt-home.png" width="48%" alt="ThinkHub Qt: Home page">
@@ -39,7 +39,7 @@ sudo apt install ./thinkhub-qt_0.6.1-1_debian13_amd64.deb
 
 Check the RPM signature with `rpm -K` after importing `thinkhub-release-key.asc` from the release, and verify every file with `sha256sum -c SHA256SUMS`.
 
-Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery tray applet, add **ThinkHub Power & Battery** in the Plasma system tray settings. Package installation requires administrator authorization; simply opening the dashboard does not.
+Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery tray applet, add **ThinkHub Power & Battery** in the Plasma system tray settings. Installing the package asks for administrator approval. Opening the dashboard does not.
 
 **[Full installation guide](docs/INSTALL.md)** covers the build steps, optional fwupd and power services, upgrades, removal and troubleshooting.
 
@@ -57,7 +57,7 @@ Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery t
 
 Battery and performance changes always ask for confirmation first and then ask for administrator approval. Nothing changes on the laptop until you press Apply or confirm a change. Saved settings are stored in ThinkHub only and are never applied to the laptop automatically.
 
-No telemetry, account or cloud service is required. Normal monitoring reads local data. Missing readings stay unavailable instead of being guessed.
+ThinkHub has no telemetry and needs no account or cloud service. Monitoring reads local data. When a reading is missing, ThinkHub shows it as unavailable instead of guessing.
 
 ## Controls and BIOS safety
 
