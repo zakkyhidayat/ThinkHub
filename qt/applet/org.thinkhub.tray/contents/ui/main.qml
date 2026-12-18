@@ -453,7 +453,11 @@ PlasmoidItem {
         implicitHeight: body.implicitHeight + Kirigami.Units.largeSpacing * 2
 
         // Puts the charge limit handles back on the laptop's values, without treating it as a user change.
+        // Handles only hold real values once the slider has a width, so this waits for layout and never
+        // overwrites a staged change.
         function syncRange() {
+            if (root.pendingStart >= 0 || rangeSlider.width <= 0)
+                return
             root.syncingRange = true
             rangeSlider.first.value = root.startValue
             rangeSlider.second.value = root.endValue
@@ -462,8 +466,8 @@ PlasmoidItem {
 
         Connections {
             target: root
-            function onStartValueChanged() { if (root.pendingStart < 0) syncRange() }
-            function onEndValueChanged() { if (root.pendingStart < 0) syncRange() }
+            function onStartValueChanged() { syncRange() }
+            function onEndValueChanged() { syncRange() }
             function onPendingStartChanged() { if (root.pendingStart < 0) syncRange() }
         }
 
@@ -618,17 +622,18 @@ PlasmoidItem {
                         to: 100
                         stepSize: 5
                         snapMode: QQC2.RangeSlider.SnapAlways
+                        onWidthChanged: syncRange()
                         Component.onCompleted: syncRange()
-                        // Moving a handle only stages the values, and only the handle the user moved
-                        // decides what is staged; Apply sends them. Programmatic moves are ignored.
+                        // Only a handle the user is holding or has focus on stages a change; Apply sends it.
+                        // Programmatic moves from the laptop's values are ignored.
                         first.onValueChanged: {
-                            if (!root.syncingRange) {
+                            if (!root.syncingRange && (first.pressed || second.pressed || first.activeFocus || second.activeFocus)) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
                             }
                         }
                         second.onValueChanged: {
-                            if (!root.syncingRange) {
+                            if (!root.syncingRange && (first.pressed || second.pressed || first.activeFocus || second.activeFocus)) {
                                 root.pendingStart = first.value
                                 root.pendingEnd = second.value
                             }
