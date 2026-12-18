@@ -17,7 +17,7 @@
 
 <p align="center"><sub>Screenshots: ThinkPad X13 Gen 2i, openSUSE Tumbleweed with Breeze and Plasma 6.</sub></p>
 
-**Release 0.6.1.** One app, `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10 and Debian 13. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
+**Release 0.6.1.** One app, `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10, Debian 13 and Arch Linux. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
 
 ## Install
 
@@ -35,6 +35,9 @@ sudo apt install ./thinkhub-qt_0.6.1-1_ubuntu2610_amd64.deb
 
 # Debian 13
 sudo apt install ./thinkhub-qt_0.6.1-1_debian13_amd64.deb
+
+# Arch Linux
+sudo pacman -U ./thinkhub-qt-0.6.1-1-x86_64.pkg.tar.zst
 ```
 
 For the RPM packages, import the release key first with `sudo rpm --import thinkhub-release-key.asc`, and check the signature with `rpm -K`. Verify every download with `sha256sum -c SHA256SUMS`. To build packages yourself, see the build section below.

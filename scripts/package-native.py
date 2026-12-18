@@ -64,10 +64,12 @@ def stage(root, qt_binary):
 
 
 # Runtime package names differ per distro; the build itself is the same.
+# Each entry: (required packages, recommended icon theme). kf6-qqc2-desktop-style provides the
+# org.kde.desktop QML module that the app's Kirigami/QQC2 controls import.
 RPM_REQUIRES = {
-    'tumbleweed': ('qt6-declarative-imports', 'kf6-kirigami-imports', 'kf6-breeze-icons'),
-    'fedora44': ('qt6-qtdeclarative', 'kf6-kirigami', 'breeze-icon-theme'),
-    'fedora45': ('qt6-qtdeclarative', 'kf6-kirigami', 'breeze-icon-theme'),
+    'tumbleweed': (('qt6-declarative-imports', 'kf6-kirigami-imports', 'kf6-qqc2-desktop-style'), 'kf6-breeze-icons'),
+    'fedora44': (('qt6-qtdeclarative', 'kf6-kirigami', 'kf6-qqc2-desktop-style'), 'breeze-icon-theme'),
+    'fedora45': (('qt6-qtdeclarative', 'kf6-kirigami', 'kf6-qqc2-desktop-style'), 'breeze-icon-theme'),
 }
 DEB_BASELINES = ('ubuntu2610', 'debian13')
 
@@ -86,9 +88,8 @@ Summary: Native Rust ThinkPad dashboard for Linux
 License: MIT
 URL: {URL}
 Requires: polkit
-Requires: {requires[0]}
-Requires: {requires[1]}
-Recommends: {requires[2]}
+{chr(10).join('Requires: ' + r for r in requires[0])}
+Recommends: {requires[1]}
 Recommends: fwupd
 Obsoletes: thinkhub < 0.6.2
 Obsoletes: thinkhub-gtk < 0.6.2
@@ -136,7 +137,8 @@ def deb(root, out, baseline):
         'Maintainer: ThinkHub contributors\n'
         f'Installed-Size: {size}\n'
         f'Depends: {shlibs}, polkitd | policykit-1, qml6-module-qtquick-controls, '
-        'qml6-module-qtquick-layouts, qml6-module-org-kde-kirigami\n'
+        'qml6-module-qtquick-layouts, qml6-module-qtquick-dialogs, qml6-module-org-kde-kirigami, '
+        'qml6-module-org-kde-desktop\n'
         'Recommends: fwupd\n'
         f'Section: utils\nPriority: optional\nHomepage: {URL}\n'
         'Description: ThinkPad dashboard for Linux (Qt)\n'
@@ -155,7 +157,7 @@ def arch(root, out):
         'packager = ThinkHub contributors\n'
         f'size = {sum(p.stat().st_size for p in files)}\narch = x86_64\nlicense = MIT\n'
         'depend = qt6-base\ndepend = qt6-declarative\ndepend = kirigami\ndepend = breeze-icons\n'
-        'depend = polkit\ndepend = glibc\ndepend = gcc-libs\n'
+        'depend = polkit\ndepend = glibc\ndepend = gcc-libs\ndepend = qqc2-desktop-style\n'
         'optdepend = fwupd: BIOS information and supported update preparation\n'
         'optdepend = systemd: busctl transport for power profiles\n')
     mtree = subprocess.check_output(['bsdtar', '--format=mtree', '--uid', '0', '--gid', '0',
