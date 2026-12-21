@@ -28,7 +28,7 @@ Download the package for your distro from the release, then install it:
 sudo zypper install ./thinkhub-qt-0.6.2-1.tumbleweed.x86_64.rpm
 ```
 
-For other distros, use the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub/releases/tag/v0.6.1):
+For other distros, use the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub-qt/releases/tag/v0.6.1):
 
 ```bash
 # Fedora 44 (use the fedora45 file on Fedora 45)
@@ -107,7 +107,7 @@ Developer references: [architecture](docs/ARCHITECTURE.md), [backend CLI](docs/C
 
 ## Origin, license and independence
 
-ThinkHub was started by [marioyordanov20039-debug](https://github.com/marioyordanov20039-debug/ThinkHub), whose commits make up the project's early history. This repository, [zakkyhidayat/ThinkHub](https://github.com/zakkyhidayat/ThinkHub), carries the work forward, including the Qt 6 app and the tray applet.
+ThinkHub was started by [marioyordanov20039-debug](https://github.com/marioyordanov20039-debug/ThinkHub), whose commits make up the project's early history. This repository, [zakkyhidayat/ThinkHub-qt](https://github.com/zakkyhidayat/ThinkHub-qt), carries the work forward, including the Qt 6 app and the tray applet.
 
 This is a personal hobby project, built with help from AI tools. It is updated when needed, not on a fixed schedule.
 

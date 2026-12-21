@@ -12,7 +12,7 @@
         "License": "MIT",
         "Name": "ThinkHub Power & Battery",
         "Version": "0.6.2",
-        "Website": "https://github.com/zakkyhidayat/ThinkHub"
+        "Website": "https://github.com/zakkyhidayat/ThinkHub-qt"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-MainScript": "ui/main.qml",
