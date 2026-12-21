@@ -11,7 +11,7 @@
         "Id": "org.thinkhub.tray",
         "License": "MIT",
         "Name": "ThinkHub Power & Battery",
-        "Version": "0.6.1",
+        "Version": "0.6.2",
         "Website": "https://github.com/zakkyhidayat/ThinkHub"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

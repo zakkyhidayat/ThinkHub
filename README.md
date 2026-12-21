@@ -17,16 +17,20 @@
 
 <p align="center"><sub>Screenshots: ThinkPad X13 Gen 2i, openSUSE Tumbleweed with Breeze and Plasma 6.</sub></p>
 
-**Release 0.6.1.** One app, `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10, Debian 13 and Arch Linux. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
+**Release 0.6.2** is a test build for openSUSE Tumbleweed. Packages for Fedora, Ubuntu, Debian and Arch are still the 0.6.1 release. One app, `thinkhub-qt`, with a Plasma tray applet. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
 
 ## Install
 
-Download the package for your distro from the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub/releases/tag/v0.6.1), then install it:
+Download the package for your distro from the release, then install it:
 
 ```bash
-# openSUSE Tumbleweed
-sudo zypper install ./thinkhub-qt-0.6.1-1.tumbleweed.x86_64.rpm
+# openSUSE Tumbleweed (0.6.2 test build)
+sudo zypper install ./thinkhub-qt-0.6.2-1.tumbleweed.x86_64.rpm
+```
 
+For other distros, use the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub/releases/tag/v0.6.1):
+
+```bash
 # Fedora 44 (use the fedora45 file on Fedora 45)
 sudo dnf install ./thinkhub-qt-0.6.1-1.fedora44.x86_64.rpm
 

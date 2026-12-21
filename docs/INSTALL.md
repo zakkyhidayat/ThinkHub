@@ -19,7 +19,7 @@ The RPM is written to `dist/thinkhub-qt-<version>-1.tumbleweed.x86_64.rpm`. Buil
 ## 2. Install
 
 ```sh
-sudo zypper install ./dist/thinkhub-qt-0.6.1-1.tumbleweed.x86_64.rpm
+sudo zypper install ./dist/thinkhub-qt-0.6.2-1.tumbleweed.x86_64.rpm
 ```
 
 Upgrading from the earlier 0.6.0 `thinkhub` package is automatic. The package also replaces an installed `thinkhub-gtk` package, because the GTK app is no longer part of ThinkHub.
