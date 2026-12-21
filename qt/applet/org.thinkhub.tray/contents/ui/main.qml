@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
+import Qt.labs.settings
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
@@ -371,6 +372,13 @@ PlasmoidItem {
         return ({ "power-saver": i18n("Power saver"), "balanced": i18n("Balanced"), "performance": i18n("Performance") })[id] || id
     }
 
+    // Stored in the user's own settings file. The applet has no settings page, so there is no KConfigXT schema.
+    Settings {
+        id: prefs
+        category: "ThinkHubPowerBattery"
+        property bool showPercentage: false
+    }
+
     function launch(command) {
         executable.connectSource(command)
     }
@@ -390,8 +398,8 @@ PlasmoidItem {
             text: i18n("Show Battery Percentage on Icon When Not Fully Charged")
             icon.name: "format-number-percent-symbolic"
             checkable: true
-            checked: Plasmoid.configuration.showPercentage
-            onTriggered: Plasmoid.configuration.showPercentage = checked
+            checked: prefs.showPercentage
+            onTriggered: prefs.showPercentage = checked
         },
         PlasmaCore.Action {
             text: i18n("Configure Power Management…")
@@ -436,7 +444,7 @@ PlasmoidItem {
             id: badge
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            visible: Plasmoid.configuration.showPercentage && root.percent >= 0
+            visible: prefs.showPercentage && root.percent >= 0
                      && !(root.battery && root.battery.status === "Full")
             text: i18nc("battery percentage below battery icon", "%1%", root.percent)
             // Centered when the badge is wider than the icon, as in the applet.
