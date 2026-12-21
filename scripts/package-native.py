@@ -16,7 +16,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 APP_ID = 'io.github.thinkhub.ThinkHub'
 VERSION = tomllib.loads((ROOT / 'Cargo.toml').read_text())['package']['version']
-URL = 'https://github.com/marioyordanov20039-debug/ThinkHub'
+URL = 'https://github.com/zakkyhidayat/ThinkHub'
 APPLET = ROOT / 'qt/applet/org.thinkhub.tray'
 
 
