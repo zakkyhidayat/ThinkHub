@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="ThinkHub separated TH monogram with red dot">
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#17191c" stroke="#34383f"/>
-  <path d="M22 36h38v11H47v45H35V47H22z M68 36h12v23h14V36h12v56H94V71H80v21H68z" fill="#f5f5f6"/>
-  <circle cx="100" cy="23" r="6" fill="#e42c40"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <circle cx="256.0" cy="256.0" r="230.0" fill="#e23b26"/>
+  <g fill="#ffffff">
+    <path id="T" d="M130.64 103V142.97H170.61V409H216.17V142.97H255.71V103Z"/>
+    <path id="H" d="M310.44 409V260.3H335.8V409H381.36V103H335.8V220.33H310.44V103H264.89V409Z"/>
+  </g>
 </svg>
