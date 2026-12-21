@@ -17,34 +17,31 @@
 
 <p align="center"><sub>Screenshots: ThinkPad X13 Gen 2i, openSUSE Tumbleweed with Breeze and Plasma 6.</sub></p>
 
-**Release 0.6.2** is a test build for openSUSE Tumbleweed. Packages for Fedora, Ubuntu, Debian and Arch are still the 0.6.1 release. One app, `thinkhub-qt`, with a Plasma tray applet. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
+**Release 0.6.2** is a test build of `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10, Debian 13 and Arch Linux. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
 
 ## Install
 
-Download the package for your distro from the release, then install it:
+Download the package for your distro from the [0.6.2 release](https://github.com/zakkyhidayat/ThinkHub-qt/releases/tag/v0.6.2), then install it:
 
 ```bash
-# openSUSE Tumbleweed (0.6.2 test build)
+# openSUSE Tumbleweed
 sudo zypper install ./thinkhub-qt-0.6.2-1.tumbleweed.x86_64.rpm
-```
 
-For other distros, use the [0.6.1 release](https://github.com/zakkyhidayat/ThinkHub-qt/releases/tag/v0.6.1):
-
-```bash
 # Fedora 44 (use the fedora45 file on Fedora 45)
-sudo dnf install ./thinkhub-qt-0.6.1-1.fedora44.x86_64.rpm
+sudo dnf install ./thinkhub-qt-0.6.2-1.fedora44.x86_64.rpm
 
 # Ubuntu 26.10
-sudo apt install ./thinkhub-qt_0.6.1-1_ubuntu2610_amd64.deb
+sudo apt install ./thinkhub-qt_0.6.2-1_ubuntu2610_amd64.deb
 
 # Debian 13
-sudo apt install ./thinkhub-qt_0.6.1-1_debian13_amd64.deb
+sudo apt install ./thinkhub-qt_0.6.2-1_debian13_amd64.deb
 
 # Arch Linux
-sudo pacman -U ./thinkhub-qt-0.6.1-1-x86_64.pkg.tar.zst
+sudo pacman -U ./thinkhub-qt-0.6.2-1-x86_64.pkg.tar.zst
 ```
 
 For the RPM packages, import the release key first with `sudo rpm --import thinkhub-release-key.asc`, and check the signature with `rpm -K`. Verify every download with `sha256sum -c SHA256SUMS`. To build packages yourself, see the build section below.
+
 
 Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery tray applet, add **ThinkHub Power & Battery** in the Plasma system tray settings. Installing the package asks for administrator approval. Opening the dashboard does not.
 
