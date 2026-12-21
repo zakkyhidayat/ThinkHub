@@ -377,6 +377,11 @@ PlasmoidItem {
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
+            text: i18n("Open ThinkHub")
+            icon.name: "io.github.thinkhub.ThinkHub"
+            onTriggered: root.launch("thinkhub-qt")
+        },
+        PlasmaCore.Action {
             text: i18n("Show Energy Information…")
             icon.name: "info-symbolic"
             onTriggered: root.launch("kinfocenter kcm_energyinfo")
