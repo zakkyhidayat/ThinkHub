@@ -4,7 +4,11 @@
 
 # ThinkHub
 
-**Your ThinkPad, at a glance.** ThinkHub shows the battery, temperatures, fan, hardware and supported controls of a ThinkPad on Linux, in plain language. A Rust backend serves a **Qt 6** app and a **KDE Plasma system tray applet**, and both offer the same battery controls.
+ThinkHub-qt is a fork of ThinkHub. The original app used GTK. This fork replaces it with a Qt 6 app and a KDE Plasma tray applet, and the GTK version is no longer in this repository. Both the Qt app and the applet offer the same battery controls, with a Rust backend doing the work underneath.
+
+ThinkHub shows the battery, temperatures, fan, and hardware details of a ThinkPad on Linux, in plain language, and lets you change the controls your model supports.
+
+I built it with AI help as a personal hobby project and keep it updated when I can. It was developed on a ThinkPad X13 Gen 2i running openSUSE Tumbleweed, the only machine it has been tested on. On other models, what you see depends on the kernel, firmware, and installed services.
 
 <p align="center">
   <img src="docs/images/qt-home.png" width="48%" alt="ThinkHub Qt: Home page">
