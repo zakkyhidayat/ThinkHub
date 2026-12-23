@@ -21,7 +21,7 @@ I built it with AI help as a personal hobby project and keep it updated when I c
 
 <p align="center"><sub>Screenshots: ThinkPad X13 Gen 2i, openSUSE Tumbleweed with Breeze and Plasma 6.</sub></p>
 
-**Release 0.6.2** is a test build of `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10, Debian 13 and Arch Linux. The RPM packages are signed with the project's release key; the `.deb` packages are not. It has been tested only on a ThinkPad X13 Gen 2i. Support depends on the model, kernel, firmware and installed services. See the [compatibility record](docs/COMPATIBILITY.md).
+**Release 0.6.2** is a test build of `thinkhub-qt`, packaged for openSUSE Tumbleweed, Fedora 44 and 45, Ubuntu 26.10, Debian 13 and Arch Linux. The RPM packages are signed with the project's release key; the `.deb` packages are not. See the [compatibility record](docs/COMPATIBILITY.md) for what has been tested.
 
 ## Install
 
@@ -46,7 +46,6 @@ sudo pacman -U ./thinkhub-qt-0.6.2-1-x86_64.pkg.tar.zst
 
 For the RPM packages, import the release key first with `sudo rpm --import thinkhub-release-key.asc`, and check the signature with `rpm -K`. Verify every download with `sha256sum -c SHA256SUMS`. To build packages yourself, see the build section below.
 
-
 Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery tray applet, add **ThinkHub Power & Battery** in the Plasma system tray settings. Installing the package asks for administrator approval. Opening the dashboard does not.
 
 **[Full installation guide](docs/INSTALL.md)** covers the build steps, optional fwupd and power services, upgrades, removal and troubleshooting.
@@ -61,7 +60,7 @@ Open **ThinkHub** from your app menu, or run `thinkhub-qt`. To use the battery t
 - **BIOS & Updates:** BIOS version and settings. Current values are read with administrator approval. Choice-based options can be changed with the command line; changes take effect after a restart.
 - **Health Check:** detected features, notices that could not be read, your saved settings, and a diagnostic report to share (program names that hold power modes are removed).
 - **Notifications:** a warning when the battery is low and unplugged, and a message when it is fully charged on the charger (needs `notify-send`).
-- **Tray applet:** the battery icon follows the charge level, charging state and power profile. Scroll on it to change the power profile, middle-click to block or allow sleep and screen locking, and turn on the battery percentage on the icon from its right-click menu.
+- **Tray applet:** the battery icon follows the charge level, charging state and power profile. Scroll on it to change the power profile and middle-click to block or allow sleep and screen locking. Right-click for **Open ThinkHub** and for the option to show the battery percentage on the icon.
 
 Battery and performance changes always ask for confirmation first and then ask for administrator approval. Nothing changes on the laptop until you press Apply or confirm a change. Saved settings are stored in ThinkHub only and are never applied to the laptop automatically.
 
@@ -109,7 +108,5 @@ Developer references: [architecture](docs/ARCHITECTURE.md), [backend CLI](docs/C
 ## Origin, license and independence
 
 ThinkHub was started by [marioyordanov20039-debug](https://github.com/marioyordanov20039-debug/ThinkHub), whose commits make up the project's early history. This repository, [zakkyhidayat/ThinkHub-qt](https://github.com/zakkyhidayat/ThinkHub-qt), carries the work forward, including the Qt 6 app and the tray applet.
-
-This is a personal hobby project, built with help from AI tools. It is updated when needed, not on a fixed schedule.
 
 ThinkHub code and its original TH icon are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; the app links the distro's Qt and KDE Frameworks libraries. ThinkHub is an independent community project, not affiliated with or endorsed by Lenovo. ThinkPad is a Lenovo trademark.
